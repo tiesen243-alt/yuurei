@@ -1,0 +1,39 @@
+{
+  "name": "yuurei",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "expo-router/entry",
+  "scripts": {
+    "android": "expo start --android",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "ios": "expo start --ios",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "start": "expo start",
+    "typecheck": "bun check"
+  },
+  "dependencies": {
+    "@expo-google-fonts/geist": "^0.4.2",
+    "cn": "^0.5.2",
+    "cva": "^1.0.0-beta.12",
+    "expo": "^58.1.5",
+    "expo-router": "~58.1.2",
+    "expo-splash-screen": "~58.0.16",
+    "expo-symbols": "~58.0.5",
+    "lucide-react-native": "^1.96.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "tailwindcss": "^4.3.5",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "uniwind": "^1.14.1"
+  }
+}

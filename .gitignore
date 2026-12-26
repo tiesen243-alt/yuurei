@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Expo local state and build output
+.expo/
+dist/
+out/
+expo-env.d.ts
+
+# Generated native projects (Expo prebuild)
+/android/
+/ios/
+
+# Native signing and generated files
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro
+.metro-health-check*
+
+# Coverage
+coverage/
+*.lcov
+
+# Logs and reports
+logs/
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# Local environment and secrets
+.env*
+!.env.example
+
+# Caches and build artifacts
+.cache/
+*.tsbuildinfo
+*.tgz
+
+# IDE and OS files
+.idea/
+.DS_Store
