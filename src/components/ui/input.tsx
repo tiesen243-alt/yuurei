@@ -179,7 +179,8 @@ function Input({
             data-slot='input'
             className={cn(
               'min-w-0 flex-1 px-4 text-base leading-6 text-foreground outline-none',
-              hasFloatingLabel ? 'mt-4 h-6 min-h-6' : 'min-h-14',
+              hasFloatingLabel ? 'h-6 min-h-6 pt-5' : 'min-h-14',
+              props.multiline && 'mt-3',
               className
             )}
             value={value ?? uncontrolledValue}
