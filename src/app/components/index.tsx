@@ -1,4 +1,5 @@
 import { Link } from 'expo-router'
+import { ScrollView } from 'react-native'
 
 import {
   Card,
@@ -6,47 +7,58 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Showcase } from '@/components/ui/showcase'
 
 const COMPONENTS = [
   {
-    name: 'Floating action buttons',
-    description: 'Material 3 Expressive primary actions',
-    href: '/components/fabs' as const,
-  },
-  {
-    name: 'Cards',
-    description: 'Material 3 Expressive surface styles',
-    href: '/components/cards' as const,
+    name: 'Avatars',
+    description: 'Material 3 Expressive images and fallback initials',
+    href: '/components/avatars' as const,
   },
   {
     name: 'Buttons',
     description: 'Material 3 Expressive button styles',
-    href: '/components/buttons' as const,
+    href: '/components/buttons',
   },
   {
-    name: 'Typography',
-    description: 'Material 3 Expressive type scale',
-    href: '/components/typography' as const,
+    name: 'Cards',
+    description: 'Material 3 Expressive surface styles',
+    href: '/components/cards',
   },
   {
-    name: 'Text fields',
-    description: 'Material 3 Expressive input styles and states',
-    href: '/components/inputs' as const,
+    name: 'Checkboxes',
+    description: 'Material 3 selection and mixed states',
+    href: '/components/checkboxes',
+  },
+  {
+    name: 'Floating action buttons',
+    description: 'Material 3 Expressive primary actions',
+    href: '/components/fabs',
   },
   {
     name: 'Radio groups',
     description: 'Material 3 single-choice selection controls',
-    href: '/components/radio-groups' as const,
+    href: '/components/radio-groups',
+  },
+  {
+    name: 'Switches',
+    description: 'Material 3 Expressive on and off controls',
+    href: '/components/switches',
+  },
+  {
+    name: 'Text fields',
+    description: 'Material 3 Expressive input styles and states',
+    href: '/components/inputs',
+  },
+  {
+    name: 'Typography',
+    description: 'Material 3 Expressive type scale',
+    href: '/components/typography',
   },
 ] as const
 
 export default function ComponentsIndexScreen() {
   return (
-    <Showcase
-      title='Components'
-      description='Browse reusable interface components.'
-    >
+    <ScrollView contentContainerClassName='container gap-6 py-4'>
       {COMPONENTS.map((component) => (
         <Link key={component.name} href={component.href} asChild>
           <Card variant='outlined' isPressable>
@@ -57,6 +69,6 @@ export default function ComponentsIndexScreen() {
           </Card>
         </Link>
       ))}
-    </Showcase>
+    </ScrollView>
   )
 }

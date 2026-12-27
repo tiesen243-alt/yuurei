@@ -4,6 +4,7 @@ export default function ComponentsLayout() {
   return (
     <Stack activityEnabled>
       <Stack.Screen name='index' options={{ title: 'Components' }} />
+      <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />
       <Stack.Screen
         name='fabs'
         options={{ title: 'Floating action buttons' }}
@@ -13,6 +14,8 @@ export default function ComponentsLayout() {
       <Stack.Screen name='typography' options={{ title: 'Typography' }} />
       <Stack.Screen name='inputs' options={{ title: 'Text fields' }} />
       <Stack.Screen name='radio-groups' options={{ title: 'Radio groups' }} />
+      <Stack.Screen name='switches' options={{ title: 'Switches' }} />
+      <Stack.Screen name='checkboxes' options={{ title: 'Checkboxes' }} />
     </Stack>
   )
 }
