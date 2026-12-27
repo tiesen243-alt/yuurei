@@ -5,7 +5,6 @@ import { cn } from 'cn'
 import { cva } from 'cva'
 import * as React from 'react'
 import { TextInput, View } from 'react-native'
-import { useCSSVariable } from 'uniwind'
 
 import { Typography, TypographyContext } from '@/components/ui/typography'
 
@@ -69,7 +68,7 @@ function InputSupportingText({
   return (
     <Typography
       variant='bodySmall'
-      className={cn('px-4', errorMessage && 'text-destructive')}
+      className={errorMessage ? 'text-destructive' : ''}
     >
       {text}
     </Typography>
@@ -121,14 +120,14 @@ function Input({
   accessibilityLabel,
   accessibilityState,
 
-  placeholderTextColor,
+  placeholderTextColor: _,
+  placeholderTextColorClassName: __,
   ...props
 }: InputProps) {
   const [focused, setFocused] = React.useState(false)
   const [uncontrolledValue, setUncontrolledValue] = React.useState(
     defaultValue ?? ''
   )
-  const mutedForeground = useCSSVariable('--color-muted-foreground') as string
   const invalid = Boolean(errorMessage)
   const hasValue = (value ?? uncontrolledValue).length > 0
   const hasFloatingLabel = Boolean(label && (focused || hasValue))
@@ -155,6 +154,8 @@ function Input({
     [onBlur]
   )
 
+  const iconClasName = invalid ? 'text-destructive' : 'text-muted-foreground'
+
   return (
     <View className='w-full gap-1'>
       <View
@@ -163,14 +164,11 @@ function Input({
           containerClassName
         )}
       >
-        <InputAdornment
-          className='pl-4'
-          iconClassName={invalid ? 'text-destructive' : 'text-muted-foreground'}
-        >
+        <InputAdornment className='pl-4' iconClassName={iconClasName}>
           {leading}
         </InputAdornment>
 
-        <View className='min-h-14 flex-1 justify-center gap-1'>
+        <View className={cn('min-h-14 flex-1 justify-center gap-1')}>
           <InputFloatingLabel
             invalid={invalid}
             label={label}
@@ -188,8 +186,9 @@ function Input({
             onChangeText={handleChangeText}
             onFocus={handleFocus}
             onBlur={handleBlur}
+            textAlignVertical={props.multiline ? 'top' : 'center'}
             placeholder={hasFloatingLabel ? undefined : (placeholder ?? label)}
-            placeholderTextColor={placeholderTextColor ?? mutedForeground}
+            placeholderTextColorClassName='accent-muted-foreground'
             accessibilityLabel={accessibilityLabel ?? label ?? placeholder}
             accessibilityHint={
               accessibilityHint ?? errorMessage ?? supportingText
@@ -203,10 +202,7 @@ function Input({
           />
         </View>
 
-        <InputAdornment
-          className='pr-4'
-          iconClassName={invalid ? 'text-destructive' : 'text-muted-foreground'}
-        >
+        <InputAdornment className='pr-4' iconClassName={iconClasName}>
           {trailing}
         </InputAdornment>
       </View>
