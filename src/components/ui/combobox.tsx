@@ -1,8 +1,11 @@
+import type { TextInputInstance, ViewInstance } from 'react-native'
+
 import { cn } from 'cn'
-import { CheckIcon, ChevronDownIcon } from 'lucide-react-native'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react-native'
 import * as React from 'react'
 import {
   Animated,
+  Keyboard,
   Modal,
   Pressable,
   ScrollView,
@@ -13,6 +16,7 @@ import {
 } from 'react-native'
 
 import { Icon } from '@/components/ui/icon'
+import { Input } from '@/components/ui/input'
 import { Typography } from '@/components/ui/typography'
 
 interface ComboboxOption {
@@ -44,7 +48,7 @@ interface AnchorLayout {
 }
 
 const MENU_ITEM_HEIGHT = 48
-const MENU_FILTER_HEIGHT = 56
+const MENU_FILTER_HEIGHT = 72
 const SCREEN_GUTTER = 16
 
 interface ComboboxMenuOptionProps {
@@ -88,32 +92,69 @@ function ComboboxMenuOption({
 
 interface ComboboxMenuProps {
   anchor: AnchorLayout
+  label: string
   onClose: () => void
   onSelect: (value: string) => void
   open: boolean
+  openSession: number
+  optionCount: number
   options: readonly ComboboxOption[]
+  selectedLabel?: string
   selectedValue?: string
 }
 
 function ComboboxMenu({
   anchor,
+  label,
   onClose,
   onSelect,
   open,
+  openSession,
+  optionCount,
   options,
+  selectedLabel,
   selectedValue,
 }: ComboboxMenuProps) {
   const menuOpacity = useAnimatedValue(0)
   const { height: windowHeight } = useWindowDimensions()
+  const filterRef = React.useRef<TextInputInstance>(null)
+  const [queryState, setQueryState] = React.useState({
+    session: openSession,
+    value: '',
+    dirty: false,
+  })
+  const isCurrentSession = queryState.session === openSession
+  let query = ''
+  if (open && isCurrentSession) query = queryState.value
+  else if (open) query = selectedLabel ?? ''
+  const shouldFilter = open && isCurrentSession && queryState.dirty
+
+  const filteredOptions = React.useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase()
+
+    if (!shouldFilter || !normalizedQuery) return options
+
+    return options.filter((option) =>
+      option.label.toLocaleLowerCase().includes(normalizedQuery)
+    )
+  }, [options, query, shouldFilter])
+  const handleQueryChange = React.useCallback(
+    (nextQuery: string) => {
+      setQueryState({ session: openSession, value: nextQuery, dirty: true })
+    },
+    [openSession]
+  )
+
   const maxMenuHeight = Math.min(
-    MENU_FILTER_HEIGHT + Math.max(options.length, 1) * MENU_ITEM_HEIGHT,
+    MENU_FILTER_HEIGHT + Math.max(optionCount, 1) * MENU_ITEM_HEIGHT,
     windowHeight - SCREEN_GUTTER * 2
   )
-  const belowTop = anchor.top + anchor.height + 56
+
+  const belowTop = anchor.top + anchor.height - 6
   const menuTop =
     belowTop + maxMenuHeight <= windowHeight - SCREEN_GUTTER
       ? belowTop
-      : Math.max(SCREEN_GUTTER, anchor.top - maxMenuHeight - 4)
+      : Math.max(SCREEN_GUTTER, anchor.top - maxMenuHeight - 8)
 
   React.useEffect(() => {
     menuOpacity.stopAnimation()
@@ -133,6 +174,7 @@ function ComboboxMenu({
       animationType='none'
       statusBarTranslucent
       onRequestClose={onClose}
+      onShow={() => filterRef.current?.focus()}
     >
       <View className='flex-1'>
         <Pressable
@@ -140,10 +182,11 @@ function ComboboxMenu({
           onPress={onClose}
           accessible={false}
         />
+
         <Animated.View
           data-slot='combobox-menu'
           accessibilityRole='menu'
-          className='absolute overflow-hidden rounded-md border border-border bg-card pb-1 shadow-lg'
+          className='absolute gap-1 overflow-hidden'
           style={{
             left: anchor.left,
             maxHeight: maxMenuHeight,
@@ -152,15 +195,45 @@ function ComboboxMenu({
             opacity: menuOpacity,
           }}
         >
-          <ScrollView keyboardShouldPersistTaps='handled'>
-            {options.map((option) => (
-              <ComboboxMenuOption
-                key={option.value}
-                onSelect={onSelect}
-                option={option}
-                selected={option.value === selectedValue}
-              />
-            ))}
+          <Input
+            ref={filterRef}
+            variant='outlined'
+            label={label}
+            value={query}
+            onChangeText={handleQueryChange}
+            returnKeyType='search'
+            selectTextOnFocus
+            accessibilityLabel='Filter options'
+            containerClassName='bg-background'
+            trailing={
+              <Icon as={ChevronUpIcon} className='text-muted-foreground' />
+            }
+          />
+
+          <ScrollView
+            keyboardShouldPersistTaps='always'
+            className='rounded-md border border-border'
+            contentContainerClassName='bg-popover rounded-md'
+          >
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
+                <ComboboxMenuOption
+                  key={option.value}
+                  onSelect={onSelect}
+                  option={option}
+                  selected={option.value === selectedValue}
+                />
+              ))
+            ) : (
+              <View className='items-center justify-center px-4 py-6'>
+                <Typography
+                  variant='bodyMedium'
+                  className='text-muted-foreground'
+                >
+                  No results found.
+                </Typography>
+              </View>
+            )}
           </ScrollView>
         </Animated.View>
       </View>
@@ -182,30 +255,35 @@ function Combobox({
   supportingText,
   value,
 }: ComboboxProps) {
-  const triggerRef =
-    React.useRef<React.ComponentRef<typeof TouchableOpacity>>(null)
+  const triggerRef = React.useRef<ViewInstance>(null)
+
   const [open, setOpen] = React.useState(false)
+  const [openSession, setOpenSession] = React.useState(0)
   const [anchor, setAnchor] = React.useState<AnchorLayout>({
     height: 0,
     left: 0,
     top: 0,
     width: 0,
   })
+
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
+
   const selectedValue = value ?? uncontrolledValue
   const selectedOption = options.find(
     (option) => option.value === selectedValue
   )
+
   const invalid = Boolean(errorMessage)
 
   const openMenu = React.useCallback(() => {
-    if (disabled) return
+    if (disabled || open) return
 
     triggerRef.current?.measureInWindow((left, top, width, height) => {
       setAnchor({ left, top, width, height })
+      setOpenSession((session) => session + 1)
       setOpen(true)
     })
-  }, [disabled])
+  }, [disabled, open])
 
   const closeMenu = React.useCallback(() => {
     setOpen(false)
@@ -213,7 +291,9 @@ function Combobox({
 
   const chooseOption = React.useCallback(
     (optionValue: string) => {
+      Keyboard.dismiss()
       if (value === undefined) setUncontrolledValue(optionValue)
+
       onValueChange?.(optionValue)
       closeMenu()
     },
@@ -222,47 +302,35 @@ function Combobox({
 
   return (
     <View className='w-full gap-1'>
-      <TouchableOpacity
+      <Pressable
         ref={triggerRef}
-        data-slot='combobox-trigger'
-        activeOpacity={0.8}
-        className={cn(
-          'min-h-14 flex-row items-center gap-3 rounded-md px-4',
-          'border border-input bg-transparent',
-          open && !invalid && 'border-2 border-primary',
-          invalid && 'border-destructive',
-          disabled && 'opacity-50',
-          className
-        )}
+        collapsable={false}
+        className={className}
         onPress={openMenu}
         disabled={disabled}
         accessibilityRole='combobox'
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={accessibilityHint ?? errorMessage ?? supportingText}
-        accessibilityState={{
-          expanded: open,
-          ...(disabled === undefined ? {} : { disabled }),
-        }}
+        accessibilityState={{ disabled: Boolean(disabled), expanded: open }}
       >
-        <View className='min-w-0 flex-1 gap-0.5'>
-          <Typography variant='labelSmall' className='text-muted-foreground'>
-            {label}
-          </Typography>
-          <Typography
-            variant='bodyLarge'
-            numberOfLines={1}
-            className={
-              selectedOption ? 'text-foreground' : 'text-muted-foreground'
-            }
-          >
-            {selectedOption?.label ?? placeholder}
-          </Typography>
-        </View>
-        <Icon
-          as={ChevronDownIcon}
-          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        <Input
+          variant='outlined'
+          label={label}
+          value={selectedOption?.label ?? ''}
+          placeholder={placeholder}
+          pointerEvents='none'
+          editable={false}
+          trailing={
+            <Icon
+              as={ChevronDownIcon}
+              className={cn(
+                invalid ? 'text-destructive' : 'text-muted-foreground',
+                open && 'text-primary'
+              )}
+            />
+          }
         />
-      </TouchableOpacity>
+      </Pressable>
 
       {errorMessage || supportingText ? (
         <Typography
@@ -274,12 +342,15 @@ function Combobox({
       ) : null}
 
       <ComboboxMenu
-        key={open ? 'open' : 'closed'}
         anchor={anchor}
+        label={label}
         onClose={closeMenu}
         onSelect={chooseOption}
         open={open}
+        openSession={openSession}
+        optionCount={options.length}
         options={options}
+        selectedLabel={selectedOption?.label}
         selectedValue={selectedValue}
       />
     </View>

@@ -21,11 +21,7 @@ const inputVariants = cva({
     disabled: { true: 'opacity-50', false: '' },
   },
   compoundVariants: [
-    {
-      variant: 'outlined',
-      focused: true,
-      className: 'border-2 border-primary',
-    },
+    { variant: 'outlined', focused: true, className: 'border-primary' },
     { variant: 'filled', focused: true, className: '' },
     { variant: 'outlined', invalid: true, className: 'border-destructive' },
     { variant: 'filled', invalid: true, className: 'bg-destructive/20' },
@@ -40,6 +36,7 @@ interface InputProps extends React.ComponentProps<typeof TextInput> {
   leading?: React.ReactNode
   trailing?: React.ReactNode
   variant?: VariantProps<typeof inputVariants>['variant']
+  containerClassName?: string
 }
 
 interface InputAdornmentProps {
@@ -102,6 +99,7 @@ function InputFloatingLabel({
 function Input({
   variant = 'filled',
   className,
+  containerClassName,
 
   label,
   errorMessage,
@@ -160,7 +158,10 @@ function Input({
   return (
     <View className='w-full gap-1'>
       <View
-        className={cn(inputVariants({ variant, focused, invalid, disabled }))}
+        className={cn(
+          inputVariants({ variant, focused, invalid, disabled }),
+          containerClassName
+        )}
       >
         <InputAdornment
           className='pl-4'
@@ -198,7 +199,7 @@ function Input({
               ...(disabled === undefined ? {} : { disabled }),
               ...(invalid ? { invalid: true } : {}),
             }}
-            editable={!disabled}
+            editable={props.editable ?? !disabled}
           />
         </View>
 

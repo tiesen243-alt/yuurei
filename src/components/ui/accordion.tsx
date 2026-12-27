@@ -189,7 +189,7 @@ function AccordionTrigger({
         className='size-10 items-center justify-center rounded-full'
         style={{ transform: [{ rotate: rotateInterpolate }] }}
       >
-        <Icon as={ChevronDownIcon} className="text-muted-foreground" />
+        <Icon as={ChevronDownIcon} className='text-muted-foreground' />
       </Animated.View>
     </Pressable>
   )
