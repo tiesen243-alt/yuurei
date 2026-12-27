@@ -24,6 +24,15 @@ const BottomSheetContext = React.createContext<BottomSheetContextValue | null>(
   null
 )
 
+function useBottomSheetContext() {
+  const context = React.use(BottomSheetContext)
+  if (!context)
+    throw new Error(
+      'BottomSheet components must be rendered inside BottomSheet.'
+    )
+  return context
+}
+
 interface BottomSheetProps {
   children: React.ReactNode
   defaultOpen?: boolean
@@ -38,17 +47,20 @@ function BottomSheet({
   open,
 }: BottomSheetProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+
   const isOpen = open ?? uncontrolledOpen
+
   const handleOpenChange = React.useCallback(
     (nextOpen: boolean) => {
       if (open === undefined) setUncontrolledOpen(nextOpen)
       onOpenChange?.(nextOpen)
     },
-    [onOpenChange, open]
+    [open, onOpenChange]
   )
+
   const contextValue = React.useMemo(
     () => ({ open: isOpen, onOpenChange: handleOpenChange }),
-    [handleOpenChange, isOpen]
+    [isOpen, handleOpenChange]
   )
 
   return (
@@ -60,9 +72,7 @@ function BottomSheetTrigger({
   onPress,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const ctx = React.use(BottomSheetContext)
-  if (!ctx)
-    throw new Error('BottomSheetTrigger must be rendered inside BottomSheet.')
+  const ctx = useBottomSheetContext()
 
   return (
     <Button
@@ -80,19 +90,29 @@ interface BottomSheetContentProps extends React.ComponentProps<typeof View> {
   children: React.ReactNode
   contentContainerClassName?: string
   snapPoints?: readonly number[]
-  showHandle?: boolean
 }
 
 const DEFAULT_BOTTOM_SHEET_SNAP_POINTS = [0.33, 0.67, 0.9] as const
 
-function findNearestSnapIndex(snapHeights: number[], targetHeight: number) {
+function findNearestSnapIndex(
+  snapHeights: readonly number[],
+  targetHeight: number
+) {
+  if (snapHeights.length === 0) return 0
+
   let nearestIndex = 0
-  for (let index = 1; index < snapHeights.length; index += 1) {
-    const candidate = snapHeights[index] ?? 0
-    const nearest = snapHeights[nearestIndex] ?? 0
-    if (Math.abs(candidate - targetHeight) < Math.abs(nearest - targetHeight))
+  let nearestDistance = Infinity
+
+  for (let index = 0; index < snapHeights.length; index += 1) {
+    const height = snapHeights[index] ?? 0
+    const distance = Math.abs(height - targetHeight)
+
+    if (distance < nearestDistance) {
+      nearestDistance = distance
       nearestIndex = index
+    }
   }
+
   return nearestIndex
 }
 
@@ -101,41 +121,56 @@ function BottomSheetContent({
   className,
   contentContainerClassName,
   snapPoints = DEFAULT_BOTTOM_SHEET_SNAP_POINTS,
-  showHandle = true,
   ...props
 }: BottomSheetContentProps) {
-  const ctx = React.use(BottomSheetContext)
-  if (!ctx)
-    throw new Error('BottomSheetContent must be rendered inside BottomSheet.')
+  const ctx = useBottomSheetContext()
 
   const insets = useSafeAreaInsets()
   const { height: windowHeight, width: windowWidth } = useWindowDimensions()
-  const wideWindow = windowWidth > 640
-  const validSnapPoints = React.useMemo(
-    () =>
-      snapPoints
-        .filter((point) => point > 0 && point <= 0.95)
-        .sort((left, right) => left - right),
-    [snapPoints]
-  )
-  const snapHeights = validSnapPoints.map((point) => windowHeight * point)
-  const initialHeight = snapHeights[0] ?? windowHeight * 0.33
-  const maximumHeight = snapHeights.at(-1) ?? windowHeight * 0.9
-  const animatedHeight = useAnimatedValue(initialHeight)
-  const longPressRef = React.useRef(false)
 
-  const [rendered, setRendered] = React.useState(ctx.open)
+  const wideWindow = windowWidth > 640
+
+  const validSnapPoints = React.useMemo(() => {
+    const points = [
+      ...new Set(
+        snapPoints.filter(
+          (point) => Number.isFinite(point) && point > 0 && point <= 0.95
+        )
+      ),
+    ].sort((a, b) => a - b)
+
+    return points.length > 0 ? points : [...DEFAULT_BOTTOM_SHEET_SNAP_POINTS]
+  }, [snapPoints])
+
+  const snapHeights = React.useMemo(
+    () => validSnapPoints.map((point) => windowHeight * point),
+    [validSnapPoints, windowHeight]
+  )
+
+  const initialHeight = snapHeights[0] ?? windowHeight * 0.33
+  const maximumHeight =
+    snapHeights[snapHeights.length - 1] ?? windowHeight * 0.9
+
+  const animatedHeight = useAnimatedValue(initialHeight)
   const overlayOpacity = useAnimatedValue(0)
   const translateY = useAnimatedValue(initialHeight)
 
+  const [rendered, setRendered] = React.useState(ctx.open)
+  const renderedRef = React.useRef(ctx.open)
+
+  const longPressRef = React.useRef(false)
+
   React.useEffect(() => {
     if (ctx.open) {
+      renderedRef.current = true
+      // oxlint-disable-next-line react/set-state-in-effect
       setRendered(true)
 
+      animatedHeight.setValue(initialHeight)
       overlayOpacity.setValue(0)
       translateY.setValue(initialHeight)
 
-      requestAnimationFrame(() => {
+      const frame = requestAnimationFrame(() => {
         Animated.parallel([
           Animated.timing(overlayOpacity, {
             toValue: 1,
@@ -151,10 +186,14 @@ function BottomSheetContent({
         ]).start()
       })
 
-      return
+      return () => {
+        cancelAnimationFrame(frame)
+        overlayOpacity.stopAnimation()
+        translateY.stopAnimation()
+      }
     }
 
-    if (!rendered) return
+    if (!renderedRef.current) return
 
     Animated.parallel([
       Animated.timing(overlayOpacity, {
@@ -168,13 +207,22 @@ function BottomSheetContent({
         useNativeDriver: false,
       }),
     ]).start(({ finished }) => {
-      if (finished) setRendered(false)
+      if (!finished) return
+
+      renderedRef.current = false
+      setRendered(false)
     })
-  }, [ctx.open, rendered, initialHeight, overlayOpacity, translateY])
+
+    return () => {
+      overlayOpacity.stopAnimation()
+      translateY.stopAnimation()
+    }
+  }, [ctx.open, initialHeight, animatedHeight, overlayOpacity, translateY])
 
   const animateToHeight = React.useCallback(
     (height: number) => {
       animatedHeight.stopAnimation()
+
       Animated.spring(animatedHeight, {
         toValue: height,
         speed: 24,
@@ -188,12 +236,15 @@ function BottomSheetContent({
   const advanceSnapPoint = React.useCallback(
     (closeAtMaximum: boolean) => {
       animatedHeight.stopAnimation((currentHeight) => {
-        const nextIndex = findNearestSnapIndex(snapHeights, currentHeight) + 1
-        const nextHeight = snapHeights[nextIndex]
+        const currentIndex = findNearestSnapIndex(snapHeights, currentHeight)
+
+        const nextHeight = snapHeights[currentIndex + 1]
+
         if (nextHeight === undefined) {
           if (closeAtMaximum) ctx.onOpenChange(false)
           return
         }
+
         animateToHeight(nextHeight)
       })
     },
@@ -202,35 +253,44 @@ function BottomSheetContent({
 
   const panResponder = React.useMemo(() => {
     let startHeight = initialHeight
+
     return PanResponder.create({
       onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 4,
+
       onMoveShouldSetPanResponderCapture: (_, gesture) =>
         Math.abs(gesture.dy) > 4,
+
       onPanResponderGrant: () => {
         animatedHeight.stopAnimation((currentHeight) => {
           startHeight = currentHeight
         })
       },
+
       onPanResponderMove: (_, gesture) => {
+        const minimumHeight = snapHeights[0] ?? initialHeight
+
         const nextHeight = Math.max(
-          snapHeights[0] ?? initialHeight,
+          minimumHeight,
           Math.min(maximumHeight, startHeight - gesture.dy)
         )
+
         animatedHeight.setValue(nextHeight)
       },
+
       onPanResponderRelease: (_, gesture) => {
         const projectedHeight = startHeight - gesture.dy - gesture.vy * 100
         const nearestIndex = findNearestSnapIndex(snapHeights, projectedHeight)
         animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
       },
+
       onPanResponderTerminate: () => {
         const nearestIndex = findNearestSnapIndex(snapHeights, startHeight)
         animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
       },
     })
   }, [
-    animateToHeight,
     animatedHeight,
+    animateToHeight,
     initialHeight,
     maximumHeight,
     snapHeights,
@@ -276,27 +336,29 @@ function BottomSheetContent({
             },
           ]}
         >
-          {showHandle ? (
-            <View {...panResponder.panHandlers}>
-              <Pressable
-                className='-mt-4 h-12 items-center justify-center'
-                onPress={() => {
-                  if (longPressRef.current)
-                    return (longPressRef.current = false)
-                  advanceSnapPoint(true)
-                }}
-                onLongPress={() => {
-                  longPressRef.current = true
-                  advanceSnapPoint(false)
-                }}
-                accessibilityRole='button'
-                accessibilityLabel='Expand or dismiss bottom sheet'
-                accessibilityHint='Tap to expand through snap points or close. Drag up or down to resize.'
-              >
-                <View className='h-1 w-8 rounded-full bg-muted-foreground' />
-              </Pressable>
-            </View>
-          ) : null}
+          <View {...panResponder.panHandlers}>
+            <Pressable
+              className='-mt-4 h-12 items-center justify-center'
+              onPress={() => {
+                if (longPressRef.current) {
+                  longPressRef.current = false
+                  return
+                }
+
+                advanceSnapPoint(true)
+              }}
+              onLongPress={() => {
+                longPressRef.current = true
+                advanceSnapPoint(false)
+              }}
+              accessibilityRole='button'
+              accessibilityLabel='Expand or dismiss bottom sheet'
+              accessibilityHint='Tap to expand through snap points or close. Drag up or down to resize.'
+            >
+              <View className='h-1 w-8 rounded-full bg-muted-foreground' />
+            </Pressable>
+          </View>
+
           <ScrollView
             className='shrink'
             contentContainerClassName={cn(
@@ -330,7 +392,7 @@ interface BottomSheetTitleProps extends Omit<
   'variant'
 > {}
 
-function BottomSheetTitle({ className, ...props }: BottomSheetTitleProps) {
+function BottomSheetTitle({ ...props }: BottomSheetTitleProps) {
   return (
     <Typography
       {...props}
