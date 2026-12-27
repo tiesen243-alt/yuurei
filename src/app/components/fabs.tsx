@@ -2,13 +2,14 @@ import { MessageCircleIcon, PencilIcon, PlusIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
 import { Fab } from '@/components/ui/fab'
+import { Icon } from '@/components/ui/icon'
 import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const FAB_SIZES = [
   { size: 'default', label: 'FAB · 56 dp', icon: PlusIcon },
-  { size: 'medium', label: 'Medium · 80 dp', icon: PencilIcon },
-  { size: 'large', label: 'Large · 96 dp', icon: MessageCircleIcon },
+  { size: 'md', label: 'Medium · 80 dp', icon: PencilIcon },
+  { size: 'lg', label: 'Large · 96 dp', icon: MessageCircleIcon },
 ] as const
 
 const FAB_VARIANTS = [
@@ -25,7 +26,7 @@ export default function FabsScreen() {
     >
       <ShowcaseSection title='Sizes'>
         <View className='gap-4'>
-          {FAB_SIZES.map(({ size, label, icon: Icon }) => (
+          {FAB_SIZES.map(({ size, label, icon }) => (
             <View key={size} className='flex-row items-center justify-between'>
               <Typography
                 variant='labelMedium'
@@ -34,7 +35,7 @@ export default function FabsScreen() {
                 {label}
               </Typography>
               <Fab size={size} accessibilityLabel={`Create · ${label}`}>
-                <Icon />
+                <Icon as={icon} />
               </Fab>
             </View>
           ))}
@@ -49,7 +50,7 @@ export default function FabsScreen() {
                 variant={variant}
                 accessibilityLabel={`Create · ${label.toLowerCase()}`}
               >
-                <PlusIcon />
+                <Icon as={PlusIcon} />
               </Fab>
               <Typography variant='labelSmall'>{label}</Typography>
             </View>
