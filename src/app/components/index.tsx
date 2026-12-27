@@ -34,6 +34,11 @@ const COMPONENTS = [
     description: 'Material 3 Expressive input styles and states',
     href: '/components/inputs' as const,
   },
+  {
+    name: 'Radio groups',
+    description: 'Material 3 single-choice selection controls',
+    href: '/components/radio-groups' as const,
+  },
 ] as const
 
 export default function ComponentsIndexScreen() {

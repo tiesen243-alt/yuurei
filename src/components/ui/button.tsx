@@ -11,7 +11,7 @@ import { useResolveClassNames } from 'uniwind'
 import { Typography, TypographyContext } from '@/components/ui/typography'
 
 const buttonVariants = cva({
-  base: 'group/button inline-flex shrink-0 flex-row items-center justify-center gap-2 border outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+  base: 'group/button inline-flex shrink-0 flex-row items-center justify-center gap-2 border border-transparent outline-none select-none focus:border-ring focus:ring-3 focus:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
   variants: {
     variant: {
       elevated: 'bg-card shadow-sm',

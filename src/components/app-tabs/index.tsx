@@ -31,6 +31,10 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Label>Components</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf='square.grid.2x2' md='widgets' />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='settings'>
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf='gear' md='settings' />
+      </NativeTabs.Trigger>
     </NativeTabs>
   )
 }

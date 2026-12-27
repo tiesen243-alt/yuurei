@@ -11,15 +11,17 @@ import { ThemeProvider, SplashScreen } from 'expo-router'
 import { LucideProvider } from 'lucide-react-native'
 import { useEffect } from 'react'
 import { StatusBar } from 'react-native'
+import { Uniwind } from 'uniwind'
 
 import AppTabs from '@/components/app-tabs'
 import { useAppTheme } from '@/hooks/use-app-theme'
+import { getTheme } from '@/lib/secure-store'
 
 void SplashScreen.preventAutoHideAsync()
 
 export default function Root() {
   const theme = useAppTheme()
-  const [loaded, error] = useFonts({
+  const [fontLoaded, fontError] = useFonts({
     Geist_400Regular,
     Geist_500Medium,
     Geist_700Bold,
@@ -27,9 +29,15 @@ export default function Root() {
   })
 
   useEffect(() => {
-    if (loaded || error) void SplashScreen.hideAsync()
-  }, [error, loaded])
-  if (!loaded && !error) return null
+    void (async () => {
+      if (!fontLoaded && fontError) return
+      const colorscheme = await getTheme()
+      Uniwind.setTheme(colorscheme)
+
+      await SplashScreen.hideAsync()
+    })()
+  }, [fontError, fontLoaded])
+  if (!fontLoaded && !fontError) return null
 
   return (
     <ThemeProvider value={theme}>

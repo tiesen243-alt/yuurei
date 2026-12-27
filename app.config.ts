@@ -25,7 +25,7 @@ export default ({ config }: ConfigContext) =>
       supportsTablet: true,
     },
 
-    plugins: ['expo-router', 'expo-splash-screen'],
+    plugins: ['expo-router', 'expo-splash-screen', 'expo-secure-store'],
 
     experiments: {
       reactCompiler: true,

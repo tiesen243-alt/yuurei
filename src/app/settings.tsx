@@ -1,0 +1,22 @@
+import { ScrollView, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+
+import { ThemeSwitcher } from '@/components/theme-switcher'
+import { Typography } from '@/components/ui/typography'
+
+export default function SettingsScreen() {
+  const insets = useSafeAreaInsets()
+
+  return (
+    <ScrollView
+      className='flex-1'
+      contentContainerClassName='container gap-6 py-4'
+      contentContainerStyle={{ paddingTop: insets.top }}
+    >
+      <View>
+        <Typography variant='headlineSmall'>Dark Mode</Typography>
+        <ThemeSwitcher />
+      </View>
+    </ScrollView>
+  )
+}
