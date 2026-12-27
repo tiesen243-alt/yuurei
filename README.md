@@ -1,22 +1,6 @@
 # Yuurei
 
-Yuurei is a cross-platform notes app built with Expo, Expo Router, React Native, and TypeScript. The app uses a Material 3 Expressive-inspired UI and includes a component gallery for its shared design primitives.
-
-## Getting Started
-
-Install dependencies with Bun and start the Expo development server:
-
-```sh
-bun install
-bun run start
-```
-
-Use the Expo terminal shortcuts to open iOS, Android, or web. You can also start a platform directly:
-
-```sh
-bun run ios
-bun run android
-```
+Yuurei is a shadcn-style component registry for React Native. It provides source-owned UI components that you can adapt in your app, with a live Expo showcase for browsing their variants and behavior. Some components follow Material 3 Expressive (M3E) design; the collection also includes components following the project's shared styling and interaction patterns.
 
 ## License
 

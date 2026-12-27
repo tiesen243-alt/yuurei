@@ -5,6 +5,7 @@ export default function ComponentsLayout() {
     <Stack activityEnabled>
       <Stack.Screen name='index' options={{ title: 'Components' }} />
       <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />
+      <Stack.Screen name='bottom-sheets' options={{ title: 'Bottom sheets' }} />
       <Stack.Screen
         name='fabs'
         options={{ title: 'Floating action buttons' }}

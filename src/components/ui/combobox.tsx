@@ -13,7 +13,6 @@ import {
 } from 'react-native'
 import { useCSSVariable } from 'uniwind'
 
-import { Input } from '@/components/ui/input'
 import { Typography } from '@/components/ui/typography'
 
 interface ComboboxOption {
@@ -91,17 +90,6 @@ function ComboboxMenuOption({
   )
 }
 
-function ComboboxNoResults() {
-  return (
-    <Typography
-      variant='bodyMedium'
-      className='px-4 py-3 text-muted-foreground'
-    >
-      No options found
-    </Typography>
-  )
-}
-
 interface ComboboxMenuProps {
   anchor: AnchorLayout
   mutedForeground: string
@@ -121,17 +109,13 @@ function ComboboxMenu({
   options,
   selectedValue,
 }: ComboboxMenuProps) {
-  const [filter, setFilter] = React.useState('')
   const menuOpacity = useAnimatedValue(0)
   const { height: windowHeight } = useWindowDimensions()
-  const filteredOptions = options.filter((option) =>
-    option.label.toLowerCase().includes(filter.trim().toLowerCase())
-  )
   const maxMenuHeight = Math.min(
-    MENU_FILTER_HEIGHT + Math.max(filteredOptions.length, 1) * MENU_ITEM_HEIGHT,
+    MENU_FILTER_HEIGHT + Math.max(options.length, 1) * MENU_ITEM_HEIGHT,
     windowHeight - SCREEN_GUTTER * 2
   )
-  const belowTop = anchor.top + anchor.height + 32
+  const belowTop = anchor.top + anchor.height + 56
   const menuTop =
     belowTop + maxMenuHeight <= windowHeight - SCREEN_GUTTER
       ? belowTop
@@ -139,10 +123,7 @@ function ComboboxMenu({
 
   React.useEffect(() => {
     menuOpacity.stopAnimation()
-    if (!open) {
-      menuOpacity.setValue(0)
-      return
-    }
+    if (!open) return menuOpacity.setValue(0)
 
     Animated.timing(menuOpacity, {
       toValue: 1,
@@ -168,7 +149,7 @@ function ComboboxMenu({
         <Animated.View
           data-slot='combobox-menu'
           accessibilityRole='menu'
-          className='absolute overflow-hidden rounded-md border border-border bg-card py-1 shadow-lg'
+          className='absolute overflow-hidden rounded-md border border-border bg-card pb-1 shadow-lg'
           style={{
             left: anchor.left,
             maxHeight: maxMenuHeight,
@@ -177,18 +158,8 @@ function ComboboxMenu({
             opacity: menuOpacity,
           }}
         >
-          <View className='border-b border-border'>
-            <Input
-              variant='outlined'
-              placeholder='Filter options'
-              value={filter}
-              onChangeText={setFilter}
-              accessibilityLabel='Filter options'
-            />
-          </View>
           <ScrollView keyboardShouldPersistTaps='handled'>
-            {filteredOptions.length === 0 ? <ComboboxNoResults /> : null}
-            {filteredOptions.map((option) => (
+            {options.map((option) => (
               <ComboboxMenuOption
                 key={option.value}
                 mutedForeground={mutedForeground}

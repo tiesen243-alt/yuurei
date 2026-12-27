@@ -20,6 +20,11 @@ const COMPONENTS = [
     href: '/components/buttons',
   },
   {
+    name: 'Bottom sheets',
+    description: 'Material 3 Expressive modal surfaces',
+    href: '/components/bottom-sheets' as const,
+  },
+  {
     name: 'Cards',
     description: 'Material 3 Expressive surface styles',
     href: '/components/cards',

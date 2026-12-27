@@ -2,35 +2,20 @@
 
 ## Project Structure & Module Organization
 
-This is an Expo Router application built with React Native and TypeScript. Routes and layouts live in `src/app/`; the component catalog and component showcases are in `src/app/components/`. Reusable UI primitives, including the shared showcase shell, live in `src/components/ui/`. Shared hooks are in `src/hooks/`, global styles and Uniwind declarations are in `src/globals.css` and `src/uniwind-types.d.ts`, and static files belong in `assets/`.
-
-## Build, Test, and Development Commands
-
-Use Bun for dependencies and scripts. Update `bun.lock` when dependencies change.
-
-- `bun install` installs dependencies.
-- `bun run start` launches the Expo development server.
-- `bun run ios`, `bun run android`, or `bun run web` starts the app for that platform.
-- `bun run typecheck` runs the configured TypeScript check.
-- `bun run lint` checks source with Oxlint; `bun run lint:fix` applies available fixes.
-- `bun run format` checks formatting; `bun run format:fix` formats files with Oxfmt.
-
-No test runner is configured. Before submitting changes, run typecheck, lint, and formatting checks.
+Yuurei is a shadcn-style registry of React Native UI source, with selected components built around Material 3 Expressive (M3E) design. It also includes an Expo app for component previews and an integrated notes-workspace example. Reusable components live in `src/components/ui/`; Expo Router screens and the component gallery live in `src/app/` and `src/app/components/`. Shared hooks are in `src/hooks/`, supporting code in `src/lib/`, and images and platform assets in `assets/`.
 
 ## Coding Style & Naming Conventions
 
-Follow Oxfmt: two spaces, single quotes, no semicolons, trailing commas where supported, and an 80-character print width. Use PascalCase for component names, kebab-case for component directories, and `use-*.ts` for hooks. Name fixed module-level constants in UPPER_CASE; keep local variables and React component or context names in their normal casing. Keep platform-specific files suffixed with `.web.tsx` or the appropriate platform suffix. Prefer the existing `@/` aliases and follow the configured import sorting.
-
-For component galleries, use the shared `Showcase` and `ShowcaseSection` layout so page padding, heading, and section spacing stay consistent. Keep each component's examples in its corresponding route under `src/app/components/`.
+Follow Oxfmt: two-space indentation, single quotes, no semicolons, trailing commas where supported, and an 80-character print width. Use PascalCase for components, kebab-case for component filenames, and `use-*.ts` for hooks. Write fixed module-level constants in `UPPER_CASE`. Prefer the `@/` alias and follow existing import ordering and platform suffixes. Use Tailwind-style classes through Uniwind for component styling; preserve shared theme tokens and avoid changing `src/globals.css` for component-specific work. Keep M3E styling and accessibility behavior consistent with the component being changed. Build galleries with `Showcase` and `ShowcaseSection` from `src/components/ui/showcase.tsx`.
 
 ## Testing Guidelines
 
-When adding tests, first establish a suitable test runner and package script. Use descriptive test names that state the behavior checked. Until then, validate changes with `bun run typecheck`, `bun run lint`, and `bun run format`.
+There is no configured test framework. If adding tests, establish a runner and package script first, then use descriptive names for the behavior under test. Until then, validate code changes with the commands above.
 
 ## Commit & Pull Request Guidelines
 
-Git history is unavailable in this checkout, so no repository-specific commit convention could be confirmed. Use concise subjects such as `Add settings route`. Pull requests should explain user-visible changes, list validation commands and results, include screenshots for visual changes, and link related issues when applicable.
+No repository-specific commit convention is documented. Use concise imperative subjects, such as `Add combobox showcase`. Pull requests should summarize user-visible changes, list validation results, include screenshots for visual changes, and link related issues when applicable.
 
 ## Configuration & Secrets
 
-Keep local environment files and credentials out of version control; `.env*` files are ignored. Add only non-secret configuration to tracked project files and use `app.config.ts` for Expo configuration.
+Keep credentials and local environment values out of version control. Store Expo configuration in `app.config.ts` and never add secrets to tracked files.
