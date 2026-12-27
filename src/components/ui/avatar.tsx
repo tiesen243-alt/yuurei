@@ -69,11 +69,10 @@ function AvatarImage({
   source,
   ...props
 }: AvatarImageProps) {
-  const avatar = React.use(AvatarContext)
-  if (!avatar) {
-    throw new Error('AvatarImage must be rendered inside Avatar.')
-  }
-  const { imageLoaded, setImageLoaded } = avatar
+  const ctx = React.use(AvatarContext)
+  if (!ctx) throw new Error('AvatarImage must be rendered inside Avatar.')
+
+  const { imageLoaded, setImageLoaded } = ctx
 
   return (
     <Image
@@ -107,11 +106,10 @@ function AvatarFallback({
   className,
   ...props
 }: AvatarFallbackProps) {
-  const avatar = React.use(AvatarContext)
-  if (!avatar) {
-    throw new Error('AvatarFallback must be rendered inside Avatar.')
-  }
-  if (avatar.imageLoaded) return null
+  const ctx = React.use(AvatarContext)
+  if (!ctx) throw new Error('AvatarFallback must be rendered inside Avatar.')
+
+  if (ctx.imageLoaded) return null
 
   return (
     <View
@@ -120,7 +118,7 @@ function AvatarFallback({
       className={cn('absolute inset-0 items-center justify-center', className)}
     >
       <Typography
-        variant={avatar.size === 'sm' ? 'labelMedium' : 'titleSmall'}
+        variant={ctx.size === 'sm' ? 'labelMedium' : 'titleSmall'}
         className='text-secondary-foreground'
       >
         {children}

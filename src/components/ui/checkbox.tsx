@@ -1,11 +1,11 @@
 import type { GestureResponderEvent } from 'react-native'
 
 import { cn } from 'cn'
-import { CheckIcon, LucideProvider, MinusIcon } from 'lucide-react-native'
+import { CheckIcon, MinusIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
-import { useCSSVariable } from 'uniwind'
 
+import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
 
 interface CheckboxProps extends React.ComponentProps<typeof TouchableOpacity> {
@@ -35,9 +35,6 @@ function Checkbox({
 }: CheckboxProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
   const checked = value ?? uncontrolledValue
-  const primaryForeground = useCSSVariable(
-    '--color-primary-foreground'
-  ) as string
 
   const handlePress = React.useCallback(
     (event: GestureResponderEvent) => {
@@ -80,9 +77,11 @@ function Checkbox({
           )}
         >
           {checked || indeterminate ? (
-            <LucideProvider color={primaryForeground} size={14}>
-              {indeterminate ? <MinusIcon /> : <CheckIcon />}
-            </LucideProvider>
+            <Icon
+              as={indeterminate ? MinusIcon : CheckIcon}
+              className='text-primary-foreground'
+              size={14}
+            />
           ) : null}
         </View>
       </View>

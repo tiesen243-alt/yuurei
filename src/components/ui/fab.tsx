@@ -3,9 +3,9 @@ import type React from 'react'
 
 import { cn } from 'cn'
 import { cva } from 'cva'
-import { LucideProvider } from 'lucide-react-native'
 import { TouchableOpacity } from 'react-native'
-import { useResolveClassNames } from 'uniwind'
+
+import { TypographyContext } from '@/components/ui/typography'
 
 const fabVariants = cva({
   base: 'items-center justify-center shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50',
@@ -17,8 +17,8 @@ const fabVariants = cva({
     },
     size: {
       default: 'size-14 rounded-2xl',
-      medium: 'size-20 rounded-4xl',
-      large: 'size-24 rounded-6xl',
+      md: 'size-20 rounded-4xl',
+      lg: 'size-24 rounded-6xl',
     },
   },
   defaultVariants: {
@@ -27,17 +27,24 @@ const fabVariants = cva({
   },
 })
 
-const FAB_ICON_SIZES = {
-  default: 24,
-  medium: 28,
-  large: 36,
-} as const
-
-const FAB_ICON_VARIANTS = {
-  primary: 'text-primary-foreground',
-  secondary: 'text-secondary-foreground',
-  tertiary: 'text-accent-foreground',
-} as const
+const fabIconVariants = cva({
+  variants: {
+    variant: {
+      primary: 'text-primary-foreground',
+      secondary: 'text-secondary-foreground',
+      tertiary: 'text-accent-foreground',
+    },
+    size: {
+      default: 'size-6',
+      md: 'size-7',
+      lg: 'size-9',
+    },
+  },
+  defaultVariants: {
+    variant: 'primary',
+    size: 'default',
+  },
+})
 
 interface FabProps
   extends
@@ -58,11 +65,8 @@ function Fab({
 
   ...props
 }: FabProps) {
-  const iconClassName = FAB_ICON_VARIANTS[variant]
-  const { color } = useResolveClassNames(iconClassName) as { color: string }
-
   return (
-    <LucideProvider color={color} size={FAB_ICON_SIZES[size]}>
+    <TypographyContext value={fabIconVariants({ variant, size })}>
       <TouchableOpacity
         {...props}
         data-slot='fab'
@@ -76,7 +80,7 @@ function Fab({
         }}
         disabled={disabled}
       />
-    </LucideProvider>
+    </TypographyContext>
   )
 }
 

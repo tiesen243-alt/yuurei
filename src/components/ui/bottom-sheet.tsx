@@ -56,9 +56,10 @@ function BottomSheet({
   )
 }
 
-type BottomSheetTriggerProps = React.ComponentProps<typeof Button>
-
-function BottomSheetTrigger({ onPress, ...props }: BottomSheetTriggerProps) {
+function BottomSheetTrigger({
+  onPress,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   const ctx = React.use(BottomSheetContext)
   if (!ctx)
     throw new Error('BottomSheetTrigger must be rendered inside BottomSheet.')

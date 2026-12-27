@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { CheckIcon, ChevronDownIcon, LucideProvider } from 'lucide-react-native'
+import { CheckIcon, ChevronDownIcon } from 'lucide-react-native'
 import * as React from 'react'
 import {
   Animated,
@@ -11,8 +11,8 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import { useCSSVariable } from 'uniwind'
 
+import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
 
 interface ComboboxOption {
@@ -48,14 +48,12 @@ const MENU_FILTER_HEIGHT = 56
 const SCREEN_GUTTER = 16
 
 interface ComboboxMenuOptionProps {
-  mutedForeground: string
   onSelect: (value: string) => void
   option: ComboboxOption
   selected: boolean
 }
 
 function ComboboxMenuOption({
-  mutedForeground,
   onSelect,
   option,
   selected,
@@ -82,9 +80,7 @@ function ComboboxMenuOption({
         {option.label}
       </Typography>
       {selected ? (
-        <LucideProvider color={mutedForeground} size={20}>
-          <CheckIcon />
-        </LucideProvider>
+        <Icon as={CheckIcon} className='text-muted-foreground' />
       ) : null}
     </TouchableOpacity>
   )
@@ -92,7 +88,6 @@ function ComboboxMenuOption({
 
 interface ComboboxMenuProps {
   anchor: AnchorLayout
-  mutedForeground: string
   onClose: () => void
   onSelect: (value: string) => void
   open: boolean
@@ -102,7 +97,6 @@ interface ComboboxMenuProps {
 
 function ComboboxMenu({
   anchor,
-  mutedForeground,
   onClose,
   onSelect,
   open,
@@ -162,7 +156,6 @@ function ComboboxMenu({
             {options.map((option) => (
               <ComboboxMenuOption
                 key={option.value}
-                mutedForeground={mutedForeground}
                 onSelect={onSelect}
                 option={option}
                 selected={option.value === selectedValue}
@@ -203,10 +196,6 @@ function Combobox({
   const selectedOption = options.find(
     (option) => option.value === selectedValue
   )
-  const [mutedForeground, destructive] = useCSSVariable([
-    '--color-muted-foreground',
-    '--color-destructive',
-  ]) as [string, string]
   const invalid = Boolean(errorMessage)
 
   const openMenu = React.useCallback(() => {
@@ -269,12 +258,10 @@ function Combobox({
             {selectedOption?.label ?? placeholder}
           </Typography>
         </View>
-        <LucideProvider
-          color={invalid ? destructive : mutedForeground}
-          size={20}
-        >
-          <ChevronDownIcon />
-        </LucideProvider>
+        <Icon
+          as={ChevronDownIcon}
+          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        />
       </TouchableOpacity>
 
       {errorMessage || supportingText ? (
@@ -289,7 +276,6 @@ function Combobox({
       <ComboboxMenu
         key={open ? 'open' : 'closed'}
         anchor={anchor}
-        mutedForeground={mutedForeground}
         onClose={closeMenu}
         onSelect={chooseOption}
         open={open}

@@ -3,12 +3,11 @@ import type { FocusEvent } from 'react-native'
 
 import { cn } from 'cn'
 import { cva } from 'cva'
-import { LucideProvider } from 'lucide-react-native'
 import * as React from 'react'
 import { TextInput, View } from 'react-native'
 import { useCSSVariable } from 'uniwind'
 
-import { Typography } from '@/components/ui/typography'
+import { Typography, TypographyContext } from '@/components/ui/typography'
 
 const inputVariants = cva({
   base: 'min-h-14 flex-row items-center rounded-md',
@@ -46,17 +45,19 @@ interface InputProps extends React.ComponentProps<typeof TextInput> {
 interface InputAdornmentProps {
   children?: React.ReactNode
   className: string
-  color: string
+  iconClassName: string
 }
 
-function InputAdornment({ children, className, color }: InputAdornmentProps) {
+function InputAdornment({
+  children,
+  className,
+  iconClassName,
+}: InputAdornmentProps) {
   if (!children) return null
 
   return (
     <View className={className}>
-      <LucideProvider color={color} size={20}>
-        {children}
-      </LucideProvider>
+      <TypographyContext value={iconClassName}>{children}</TypographyContext>
     </View>
   )
 }
@@ -130,9 +131,7 @@ function Input({
     defaultValue ?? ''
   )
   const mutedForeground = useCSSVariable('--color-muted-foreground') as string
-  const destructive = useCSSVariable('--color-destructive') as string
   const invalid = Boolean(errorMessage)
-  const color = invalid ? destructive : mutedForeground
   const hasValue = (value ?? uncontrolledValue).length > 0
   const hasFloatingLabel = Boolean(label && (focused || hasValue))
 
@@ -163,7 +162,10 @@ function Input({
       <View
         className={cn(inputVariants({ variant, focused, invalid, disabled }))}
       >
-        <InputAdornment className='pl-4' color={color}>
+        <InputAdornment
+          className='pl-4'
+          iconClassName={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        >
           {leading}
         </InputAdornment>
 
@@ -200,7 +202,10 @@ function Input({
           />
         </View>
 
-        <InputAdornment className='pr-4' color={color}>
+        <InputAdornment
+          className='pr-4'
+          iconClassName={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        >
           {trailing}
         </InputAdornment>
       </View>
