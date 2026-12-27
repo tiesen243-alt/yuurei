@@ -29,6 +29,11 @@ const COMPONENTS = [
     description: 'Material 3 Expressive type scale',
     href: '/components/typography' as const,
   },
+  {
+    name: 'Text fields',
+    description: 'Material 3 Expressive input styles and states',
+    href: '/components/inputs' as const,
+  },
 ] as const
 
 export default function ComponentsIndexScreen() {

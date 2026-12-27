@@ -11,6 +11,7 @@ export default function ComponentsLayout() {
       <Stack.Screen name='cards' options={{ title: 'Cards' }} />
       <Stack.Screen name='buttons' options={{ title: 'Buttons' }} />
       <Stack.Screen name='typography' options={{ title: 'Typography' }} />
+      <Stack.Screen name='inputs' options={{ title: 'Text fields' }} />
     </Stack>
   )
 }

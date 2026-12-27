@@ -5,13 +5,13 @@
   "type": "module",
   "main": "expo-router/entry",
   "scripts": {
-    "android": "expo start --android",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
-    "ios": "expo start --ios",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "start": "expo start",
+    "start:android": "expo run:android",
+    "start:ios": "expo run:ios",
     "typecheck": "bun check"
   },
   "dependencies": {
@@ -35,5 +35,12 @@
     "tsrs": "^7.1.0",
     "typescript": "^7.1.2",
     "uniwind": "^1.14.1"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "typescript"
+      ]
+    }
   }
 }
