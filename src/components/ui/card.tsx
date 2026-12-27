@@ -7,7 +7,7 @@ import { TouchableOpacity, View } from 'react-native'
 
 import { Typography, TypographyContext } from '@/components/ui/typography'
 
-const CARD_VARIANTS = cva({
+const cardVariants = cva({
   base: 'group/card flex flex-col gap-4 overflow-hidden rounded-xl py-4',
   variants: {
     variant: {
@@ -22,9 +22,7 @@ const CARD_VARIANTS = cva({
 })
 
 interface CardProps
-  extends
-    React.ComponentProps<typeof View>,
-    VariantProps<typeof CARD_VARIANTS> {
+  extends React.ComponentProps<typeof View>, VariantProps<typeof cardVariants> {
   isPressable?: boolean
 }
 
@@ -47,7 +45,7 @@ function Card({
         {...props}
         data-slot='card'
         activeOpacity={0.8}
-        className={cn(CARD_VARIANTS({ variant }), className)}
+        className={cn(cardVariants({ variant }), className)}
       />
     </TypographyContext>
   )
@@ -117,12 +115,4 @@ function CardFooter({
   )
 }
 
-export {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  CARD_VARIANTS,
-}
+export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }

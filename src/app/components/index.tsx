@@ -30,6 +30,11 @@ const COMPONENTS = [
     href: '/components/checkboxes',
   },
   {
+    name: 'Comboboxes',
+    description: 'Material 3 Expressive dropdown selection fields',
+    href: '/components/comboboxes' as const,
+  },
+  {
     name: 'Floating action buttons',
     description: 'Material 3 Expressive primary actions',
     href: '/components/fabs',

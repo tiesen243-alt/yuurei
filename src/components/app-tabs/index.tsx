@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-var-requires typescript/no-require-imports node/global-require
 import { NativeTabs } from 'expo-router/native-tabs'
 
 import { useAppTheme } from '@/hooks/use-app-theme'
@@ -25,15 +26,24 @@ export default function AppTabs() {
     >
       <NativeTabs.Trigger name='index'>
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='house' md='home' />
+        <NativeTabs.Trigger.Icon
+          src={require('@assets/tab-icons/house.png')}
+          renderingMode='template'
+        />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name='components'>
         <NativeTabs.Trigger.Label>Components</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='square.grid.2x2' md='widgets' />
+        <NativeTabs.Trigger.Icon
+          src={require('@assets/tab-icons/component.png')}
+          renderingMode='template'
+        />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name='settings'>
         <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='gear' md='settings' />
+        <NativeTabs.Trigger.Icon
+          src={require('@assets/tab-icons/settings.png')}
+          renderingMode='template'
+        />
       </NativeTabs.Trigger>
     </NativeTabs>
   )

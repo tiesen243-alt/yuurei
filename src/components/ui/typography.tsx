@@ -7,7 +7,7 @@ import { Text } from 'react-native'
 
 const TypographyContext = React.createContext('')
 
-const TYPOGRAPHY_VARIANTS = cva({
+const typographyVariants = cva({
   base: 'font-normal text-foreground',
   variants: {
     variant: {
@@ -36,7 +36,7 @@ const TYPOGRAPHY_VARIANTS = cva({
 interface TypographyProps
   extends
     React.ComponentProps<typeof Text>,
-    VariantProps<typeof TYPOGRAPHY_VARIANTS> {}
+    VariantProps<typeof typographyVariants> {}
 
 function Typography({
   variant = 'bodyMedium',
@@ -50,7 +50,7 @@ function Typography({
     <Text
       {...props}
       data-slot='typography'
-      className={cn(TYPOGRAPHY_VARIANTS({ variant }), ctxClassName, className)}
+      className={cn(typographyVariants({ variant }), ctxClassName, className)}
       accessibilityRole={
         accessibilityRole ??
         (variant.startsWith('display') || variant.startsWith('headline')
@@ -62,4 +62,4 @@ function Typography({
 }
 
 export { TypographyContext }
-export { Typography, TYPOGRAPHY_VARIANTS }
+export { Typography, typographyVariants as TYPOGRAPHY_VARIANTS }

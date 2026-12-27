@@ -16,6 +16,7 @@ export default function ComponentsLayout() {
       <Stack.Screen name='radio-groups' options={{ title: 'Radio groups' }} />
       <Stack.Screen name='switches' options={{ title: 'Switches' }} />
       <Stack.Screen name='checkboxes' options={{ title: 'Checkboxes' }} />
+      <Stack.Screen name='comboboxes' options={{ title: 'Comboboxes' }} />
     </Stack>
   )
 }

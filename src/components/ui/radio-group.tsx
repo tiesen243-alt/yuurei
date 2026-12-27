@@ -127,4 +127,3 @@ function RadioGroupItem({
 }
 
 export { RadioGroup, RadioGroupItem }
-export type { RadioGroupItemProps, RadioGroupProps }

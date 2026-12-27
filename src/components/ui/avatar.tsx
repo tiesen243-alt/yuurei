@@ -130,4 +130,3 @@ function AvatarFallback({
 }
 
 export { Avatar, AvatarFallback, AvatarImage }
-export type { AvatarFallbackProps, AvatarImageProps, AvatarProps, AvatarSize }
