@@ -1,3 +1,4 @@
+// oxlint-disable react/set-state-in-effect react/refs
 import { cn } from 'cn'
 import * as React from 'react'
 import {
@@ -129,6 +130,7 @@ function BottomSheetContent({
   const { height: windowHeight, width: windowWidth } = useWindowDimensions()
 
   const wideWindow = windowWidth > 640
+  const maxHeight = windowHeight - insets.top
 
   const validSnapPoints = React.useMemo(() => {
     const points = [
@@ -143,68 +145,64 @@ function BottomSheetContent({
   }, [snapPoints])
 
   const snapHeights = React.useMemo(
-    () => validSnapPoints.map((point) => windowHeight * point),
-    [validSnapPoints, windowHeight]
+    () => validSnapPoints.map((point) => maxHeight * point),
+    [validSnapPoints, maxHeight]
   )
 
-  const initialHeight = snapHeights[0] ?? windowHeight * 0.33
-  const maximumHeight =
-    snapHeights[snapHeights.length - 1] ?? windowHeight * 0.9
+  const initialHeight = snapHeights[0] ?? maxHeight * 0.33
+  const maximumHeight = snapHeights[snapHeights.length - 1] ?? maxHeight * 0.9
 
-  const animatedHeight = useAnimatedValue(initialHeight)
+  const animatedHeight = useAnimatedValue(0)
   const overlayOpacity = useAnimatedValue(0)
-  const translateY = useAnimatedValue(initialHeight)
 
   const [rendered, setRendered] = React.useState(ctx.open)
-  const renderedRef = React.useRef(ctx.open)
 
+  const renderedRef = React.useRef(ctx.open)
   const longPressRef = React.useRef(false)
+  const startHeightRef = React.useRef(0)
 
   React.useEffect(() => {
     if (ctx.open) {
       renderedRef.current = true
-      // oxlint-disable-next-line react/set-state-in-effect
       setRendered(true)
 
-      animatedHeight.setValue(initialHeight)
+      animatedHeight.setValue(0)
       overlayOpacity.setValue(0)
-      translateY.setValue(initialHeight)
 
       const frame = requestAnimationFrame(() => {
         Animated.parallel([
+          Animated.timing(animatedHeight, {
+            toValue: initialHeight,
+            duration: 300,
+            useNativeDriver: false,
+          }),
           Animated.timing(overlayOpacity, {
             toValue: 1,
             duration: 200,
             useNativeDriver: true,
-          }),
-          Animated.spring(translateY, {
-            toValue: 0,
-            speed: 24,
-            bounciness: 3,
-            useNativeDriver: false,
           }),
         ]).start()
       })
 
       return () => {
         cancelAnimationFrame(frame)
+        animatedHeight.stopAnimation()
         overlayOpacity.stopAnimation()
-        translateY.stopAnimation()
       }
     }
 
     if (!renderedRef.current) return
 
     Animated.parallel([
+      Animated.timing(animatedHeight, {
+        toValue: 0,
+        duration: 220,
+        useNativeDriver: false,
+      }),
       Animated.timing(overlayOpacity, {
         toValue: 0,
         duration: 180,
         useNativeDriver: true,
-      }),
-      Animated.timing(translateY, {
-        toValue: initialHeight,
-        duration: 220,
-        useNativeDriver: false,
       }),
     ]).start(({ finished }) => {
       if (!finished) return
@@ -214,10 +212,10 @@ function BottomSheetContent({
     })
 
     return () => {
+      animatedHeight.stopAnimation()
       overlayOpacity.stopAnimation()
-      translateY.stopAnimation()
     }
-  }, [ctx.open, initialHeight, animatedHeight, overlayOpacity, translateY])
+  }, [ctx.open, initialHeight, animatedHeight, overlayOpacity])
 
   const animateToHeight = React.useCallback(
     (height: number) => {
@@ -226,7 +224,7 @@ function BottomSheetContent({
       Animated.spring(animatedHeight, {
         toValue: height,
         speed: 24,
-        bounciness: 3,
+        bounciness: 2,
         useNativeDriver: false,
       }).start()
     },
@@ -251,50 +249,61 @@ function BottomSheetContent({
     [animatedHeight, animateToHeight, ctx, snapHeights]
   )
 
-  const panResponder = React.useMemo(() => {
-    let startHeight = initialHeight
+  const panResponder = React.useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 4,
 
-    return PanResponder.create({
-      onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 4,
+        onMoveShouldSetPanResponderCapture: (_, gesture) =>
+          Math.abs(gesture.dy) > 4,
 
-      onMoveShouldSetPanResponderCapture: (_, gesture) =>
-        Math.abs(gesture.dy) > 4,
+        onPanResponderGrant: () => {
+          animatedHeight.stopAnimation((currentHeight) => {
+            startHeightRef.current = currentHeight
+          })
+        },
 
-      onPanResponderGrant: () => {
-        animatedHeight.stopAnimation((currentHeight) => {
-          startHeight = currentHeight
-        })
-      },
+        onPanResponderMove: (_, gesture) => {
+          const minimumHeight = snapHeights[0] ?? initialHeight
 
-      onPanResponderMove: (_, gesture) => {
-        const minimumHeight = snapHeights[0] ?? initialHeight
+          const nextHeight = Math.max(
+            minimumHeight,
+            Math.min(maximumHeight, startHeightRef.current - gesture.dy)
+          )
 
-        const nextHeight = Math.max(
-          minimumHeight,
-          Math.min(maximumHeight, startHeight - gesture.dy)
-        )
+          animatedHeight.setValue(nextHeight)
+        },
 
-        animatedHeight.setValue(nextHeight)
-      },
+        onPanResponderRelease: (_, gesture) => {
+          const projectedHeight =
+            startHeightRef.current - gesture.dy - gesture.vy * 100
 
-      onPanResponderRelease: (_, gesture) => {
-        const projectedHeight = startHeight - gesture.dy - gesture.vy * 100
-        const nearestIndex = findNearestSnapIndex(snapHeights, projectedHeight)
-        animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
-      },
+          const nearestIndex = findNearestSnapIndex(
+            snapHeights,
+            projectedHeight
+          )
 
-      onPanResponderTerminate: () => {
-        const nearestIndex = findNearestSnapIndex(snapHeights, startHeight)
-        animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
-      },
-    })
-  }, [
-    animatedHeight,
-    animateToHeight,
-    initialHeight,
-    maximumHeight,
-    snapHeights,
-  ])
+          animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
+        },
+
+        onPanResponderTerminate: () => {
+          const nearestIndex = findNearestSnapIndex(
+            snapHeights,
+            startHeightRef.current
+          )
+
+          animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
+        },
+      }),
+    [
+      animatedHeight,
+      animateToHeight,
+      initialHeight,
+      maximumHeight,
+      snapHeights,
+      startHeightRef,
+    ]
+  )
 
   return (
     <Modal
@@ -318,17 +327,15 @@ function BottomSheetContent({
         </Animated.View>
 
         <Animated.View
-          {...props}
           data-slot='bottom-sheet-content'
           accessibilityViewIsModal
           className={cn(
-            'w-full max-w-160 rounded-t-6xl bg-card pt-2 shadow-xl',
+            'absolute bottom-0 w-full max-w-160 overflow-hidden rounded-t-6xl border border-b-0 border-border bg-card pt-2 shadow-xl',
             className
           )}
           style={[
             props.style,
             {
-              transform: [{ translateY }],
               height: animatedHeight,
               width: windowWidth - (wideWindow ? 112 : 0),
               maxWidth: 640,
