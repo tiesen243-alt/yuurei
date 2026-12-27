@@ -124,10 +124,53 @@ function BottomSheetContent({
   const animatedHeight = useAnimatedValue(initialHeight)
   const longPressRef = React.useRef(false)
 
+  const [rendered, setRendered] = React.useState(ctx.open)
+  const overlayOpacity = useAnimatedValue(0)
+  const translateY = useAnimatedValue(initialHeight)
+
   React.useEffect(() => {
-    if (!ctx.open) return
-    animatedHeight.setValue(initialHeight)
-  }, [animatedHeight, initialHeight, ctx.open])
+    if (ctx.open) {
+      setRendered(true)
+
+      overlayOpacity.setValue(0)
+      translateY.setValue(initialHeight)
+
+      requestAnimationFrame(() => {
+        Animated.parallel([
+          Animated.timing(overlayOpacity, {
+            toValue: 1,
+            duration: 200,
+            useNativeDriver: true,
+          }),
+          Animated.spring(translateY, {
+            toValue: 0,
+            speed: 24,
+            bounciness: 3,
+            useNativeDriver: false,
+          }),
+        ]).start()
+      })
+
+      return
+    }
+
+    if (!rendered) return
+
+    Animated.parallel([
+      Animated.timing(overlayOpacity, {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: true,
+      }),
+      Animated.timing(translateY, {
+        toValue: initialHeight,
+        duration: 220,
+        useNativeDriver: false,
+      }),
+    ]).start(({ finished }) => {
+      if (finished) setRendered(false)
+    })
+  }, [ctx.open, rendered, initialHeight, overlayOpacity, translateY])
 
   const animateToHeight = React.useCallback(
     (height: number) => {
@@ -195,19 +238,25 @@ function BottomSheetContent({
 
   return (
     <Modal
-      visible={ctx.open}
-      transparent
-      animationType='slide'
-      statusBarTranslucent
+      visible={rendered}
+      animationType='none'
       onRequestClose={() => ctx.onOpenChange(false)}
       accessibilityViewIsModal
+      statusBarTranslucent
+      transparent
     >
       <View className='flex-1 items-center justify-end'>
-        <Pressable
+        <Animated.View
           className='absolute inset-0 bg-black/30'
-          onPress={() => ctx.onOpenChange(false)}
-          accessible={false}
-        />
+          style={{ opacity: overlayOpacity }}
+        >
+          <Pressable
+            className='flex-1'
+            onPress={() => ctx.onOpenChange(false)}
+            accessible={false}
+          />
+        </Animated.View>
+
         <Animated.View
           {...props}
           data-slot='bottom-sheet-content'
@@ -219,6 +268,7 @@ function BottomSheetContent({
           style={[
             props.style,
             {
+              transform: [{ translateY }],
               height: animatedHeight,
               width: windowWidth - (wideWindow ? 112 : 0),
               maxWidth: 640,
