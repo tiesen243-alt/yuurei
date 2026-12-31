@@ -13,17 +13,6 @@ The repository also includes an Expo application where the components can be exp
 - **Expo showcase:** Browse component examples or explore how the components work together.
 - **React Native first:** Components are implemented with React Native primitives and can be adapted to an existing Expo or React Native app.
 
-## Component library
-
-| Category | Components |
-| --- | --- |
-| Foundations | Accordion, Avatar, Badge, Card, Separator, Typography |
-| Actions and surfaces | Button, Floating Action Button, Bottom Sheet |
-| Inputs and selection | Input, Checkbox, Radio Group, Select, Date Picker, Switch |
-| Feedback and utilities | Toast, Icon, Portal |
-
-The controls support common application states such as selected, disabled, and invalid. `Input`, `Select`, and `DatePicker` expose an `errorMessage` prop for inline validation feedback. The Date Picker supports date, time, date-time, and date-range modes; Select supports single and multiple selection.
-
 ## Preview app
 
 The Expo app has three main areas:
@@ -92,10 +81,7 @@ When copying source into another app, keep these points in mind:
 5. **Providers:** If you use Toast or Portal, mount `PortalProvider`, `Toaster`, and `PortalHost` once near the application root:
 
 ```tsx
-import {
-  PortalHost,
-  PortalProvider,
-} from '@/components/ui/portal'
+import { PortalHost, PortalProvider } from '@/components/ui/portal'
 import { Toaster } from '@/components/ui/toast'
 
 export function AppProviders({
@@ -137,15 +123,15 @@ The components are intended to be adapted. You can copy only the pieces your app
 
 ## Development commands
 
-| Command | Description |
-| --- | --- |
-| `bun run start` | Start the Expo development server |
+| Command                 | Description                           |
+| ----------------------- | ------------------------------------- |
+| `bun run start`         | Start the Expo development server     |
 | `bun run start:android` | Build and run the Android app locally |
-| `bun run start:ios` | Build and run the iOS app locally |
-| `bun run lint` | Run Oxlint |
-| `bun run lint:fix` | Apply automatic Oxlint fixes |
-| `bun run format` | Check formatting with Oxfmt |
-| `bun run format:fix` | Format the project with Oxfmt |
+| `bun run start:ios`     | Build and run the iOS app locally     |
+| `bun run lint`          | Run Oxlint                            |
+| `bun run lint:fix`      | Apply automatic Oxlint fixes          |
+| `bun run format`        | Check formatting with Oxfmt           |
+| `bun run format:fix`    | Format the project with Oxfmt         |
 
 ## Design and implementation
 

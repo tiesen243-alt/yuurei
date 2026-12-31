@@ -197,7 +197,10 @@ export default function DatePickersScreen() {
               if (value instanceof Date) setControlledDate(value)
             }}
           >
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
+
             <DatePickerContent>
               <DatePickerDate title='Choose a date' />
             </DatePickerContent>
@@ -248,7 +251,9 @@ export default function DatePickersScreen() {
         <View className='gap-3'>
           <Typography variant='labelMedium'>English (US)</Typography>
           <DatePicker mode='date' locale='en-US'>
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
             </DatePickerContent>
@@ -256,7 +261,9 @@ export default function DatePickersScreen() {
 
           <Typography variant='labelMedium'>Vietnamese</Typography>
           <DatePicker mode='date' locale='vi-VN'>
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
             </DatePickerContent>

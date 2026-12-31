@@ -111,12 +111,7 @@ function AccordionItem({
       <View
         {...props}
         data-slot='accordion-item'
-        className={cn(
-          'bg-card',
-          props.className,
-          open && 'bg-secondary',
-          disabled && 'opacity-50'
-        )}
+        className={cn('bg-card', props.className, disabled && 'opacity-50')}
       >
         {children}
       </View>

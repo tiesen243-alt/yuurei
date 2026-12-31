@@ -125,7 +125,7 @@ function SelectTrigger({
         shape={shape}
         size={size}
         className={cn(
-          'justify-between',
+          'justify-between rounded-l-md rounded-r-md pr-3 pl-4',
           invalid && 'border border-destructive',
           className
         )}
