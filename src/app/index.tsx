@@ -23,7 +23,14 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Combobox } from '@/components/ui/combobox'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxTrigger,
+} from '@/components/ui/combobox'
 import { Fab } from '@/components/ui/fab'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
@@ -147,13 +154,20 @@ export default function IndexScreen() {
             accessibilityLabel='Search notes'
             returnKeyType='search'
           />
-          <Combobox
-            label='Show notes'
-            placeholder='All notes'
-            options={PROJECT_FILTERS}
-            value={projectFilter}
-            onValueChange={setProjectFilter}
-          />
+
+          <Combobox options={[...PROJECT_FILTERS]}>
+            <ComboboxTrigger label='Show notes' placeholder='Select filter' />
+
+            <ComboboxContent>
+              <ComboboxInput />
+
+              <ComboboxGroup>
+                {PROJECT_FILTERS.map((filter) => (
+                  <ComboboxItem key={filter.value}>{filter.label}</ComboboxItem>
+                ))}
+              </ComboboxGroup>
+            </ComboboxContent>
+          </Combobox>
         </View>
 
         <View className='gap-3'>
@@ -289,12 +303,12 @@ export default function IndexScreen() {
             onChangeText={setDraftTitle}
             returnKeyType='done'
           />
-          <Combobox
-            label='Notebook'
-            options={PROJECT_FILTERS.slice(1)}
-            value={draftProject}
-            onValueChange={setDraftProject}
-          />
+          {/* <Combobox */}
+          {/*   label='Notebook' */}
+          {/*   options={PROJECT_FILTERS.slice(1)} */}
+          {/*   value={draftProject} */}
+          {/*   onValueChange={setDraftProject} */}
+          {/* /> */}
           <View className='gap-2'>
             <Typography variant='titleSmall'>Reminder</Typography>
             <RadioGroup

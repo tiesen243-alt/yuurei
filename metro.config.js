@@ -1,7 +1,7 @@
 import { getDefaultConfig } from 'expo/metro-config'
 import { withUniwindConfig } from 'uniwind/metro'
 
-const config = getDefaultConfig(__dirname)
+const config = getDefaultConfig(import.meta.dirname)
 
 config.resolver.blockList = [/\.conform.*$/u]
 

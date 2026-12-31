@@ -1,376 +1,170 @@
-import type { TextInputInstance, ViewInstance } from 'react-native'
-
 import { cn } from 'cn'
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react-native'
 import * as React from 'react'
-import {
-  Animated,
-  Keyboard,
-  Modal,
-  Pressable,
-  ScrollView,
-  TouchableOpacity,
-  useAnimatedValue,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import { Pressable, View } from 'react-native'
 
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Typography } from '@/components/ui/typography'
 
-interface ComboboxOption {
-  disabled?: boolean
-  label: string
-  value: string
-}
-
-interface ComboboxProps {
-  accessibilityHint?: string
-  accessibilityLabel?: string
-  className?: string
-  disabled?: boolean
-  errorMessage?: string
-  label: string
-  onValueChange?: (value: string) => void
-  options: readonly ComboboxOption[]
-  placeholder?: string
-  supportingText?: string
-  value?: string
-  defaultValue?: string
-}
-
-interface AnchorLayout {
-  height: number
-  left: number
-  top: number
-  width: number
-}
-
-const MENU_ITEM_HEIGHT = 48
-const MENU_FILTER_HEIGHT = 72
-const SCREEN_GUTTER = 16
-
-interface ComboboxMenuOptionProps {
-  onSelect: (value: string) => void
-  option: ComboboxOption
-  selected: boolean
-}
-
-function ComboboxMenuOption({
-  onSelect,
-  option,
-  selected,
-}: ComboboxMenuOptionProps) {
-  return (
-    <TouchableOpacity
-      data-slot='combobox-option'
-      activeOpacity={0.8}
-      className={cn(
-        'min-h-12 flex-row items-center justify-between gap-3 px-4',
-        selected && 'bg-secondary',
-        option.disabled && 'opacity-40'
-      )}
-      onPress={() => onSelect(option.value)}
-      disabled={option.disabled}
-      accessibilityRole='menuitem'
-      accessibilityLabel={option.label}
-      accessibilityState={{
-        selected,
-        ...(option.disabled === undefined ? {} : { disabled: option.disabled }),
-      }}
-    >
-      <Typography variant='bodyLarge' className='flex-1'>
-        {option.label}
-      </Typography>
-
-      {selected && <Icon as={CheckIcon} className='text-muted-foreground' />}
-    </TouchableOpacity>
-  )
-}
-
-interface ComboboxMenuProps {
-  anchor: AnchorLayout
-  label: string
-  onClose: () => void
-  onSelect: (value: string) => void
+interface ComboboxContextValue {
   open: boolean
-  openSession: number
-  options: readonly ComboboxOption[]
-  selectedLabel?: string
-  selectedValue?: string
-  invalid: boolean
+  onOpenChange: (open: boolean) => void
+
+  value: string
+  onValueChange: (value: string) => void
+
+  filter: string
+  onFilterChange: (filter: string) => void
+
+  options?: Record<string, string> | { value: string; label: string }[]
 }
 
-function ComboboxMenu({
-  anchor,
-  label,
-  onClose,
-  onSelect,
-  open,
-  openSession,
-  options,
-  selectedLabel,
-  selectedValue,
-  invalid,
-}: ComboboxMenuProps) {
-  const menuOpacity = useAnimatedValue(0)
-  const { height: windowHeight } = useWindowDimensions()
-  const filterRef = React.useRef<TextInputInstance>(null)
+const ComboboxContext = React.createContext<ComboboxContextValue | null>(null)
 
-  const [filter, setFilter] = React.useState({
-    session: openSession,
-    query: '',
-    dirty: false,
-  })
-
-  const isCurrentSession = filter.session === openSession
-  const query = isCurrentSession ? filter.query : (selectedLabel ?? '')
-
-  const filteredOptions = React.useMemo(() => {
-    if (!filter.dirty || !query.trim()) return options
-
-    const normalizedQuery = query.trim().toLocaleLowerCase()
-
-    return options.filter((option) =>
-      option.label.toLocaleLowerCase().includes(normalizedQuery)
-    )
-  }, [filter.dirty, options, query])
-
-  const handleQueryChange = React.useCallback(
-    (_query: string) =>
-      setFilter({ session: openSession, query: _query, dirty: true }),
-    [openSession]
-  )
-
-  const maxMenuHeight = Math.min(
-    MENU_FILTER_HEIGHT + Math.max(options.length, 1) * MENU_ITEM_HEIGHT,
-    windowHeight - SCREEN_GUTTER * 2
-  )
-
-  const belowTop = anchor.top + anchor.height - 6
-  const menuTop =
-    belowTop + maxMenuHeight <= windowHeight - SCREEN_GUTTER
-      ? belowTop
-      : Math.max(SCREEN_GUTTER, anchor.top - maxMenuHeight - 8)
-
-  React.useEffect(() => {
-    menuOpacity.stopAnimation()
-    if (!open) return menuOpacity.setValue(0)
-
-    Animated.timing(menuOpacity, {
-      toValue: 1,
-      duration: 100,
-      useNativeDriver: true,
-    }).start()
-  }, [menuOpacity, open])
-
-  return (
-    <Modal
-      visible={open}
-      transparent
-      animationType='none'
-      statusBarTranslucent
-      onRequestClose={onClose}
-      onShow={() => filterRef.current?.focus()}
-    >
-      <View className='flex-1'>
-        <Pressable
-          className='absolute inset-0'
-          onPress={onClose}
-          accessible={false}
-        />
-
-        <Animated.View
-          data-slot='combobox-menu'
-          accessibilityRole='menu'
-          className='absolute gap-1 overflow-hidden'
-          style={{
-            left: anchor.left,
-            top: menuTop,
-            width: anchor.width,
-            maxHeight: maxMenuHeight,
-            opacity: menuOpacity,
-          }}
-        >
-          <Input
-            ref={filterRef}
-            variant='outlined'
-            label={label}
-            value={query}
-            onChangeText={handleQueryChange}
-            returnKeyType='search'
-            selectTextOnFocus
-            accessibilityLabel='Filter options'
-            containerClassName={cn(
-              'bg-background',
-              invalid && 'border-destructive'
-            )}
-            trailing={
-              <Icon as={ChevronUpIcon} className='text-muted-foreground' />
-            }
-          />
-
-          <ScrollView
-            keyboardShouldPersistTaps='always'
-            className='rounded-md border border-border'
-            contentContainerClassName='bg-popover rounded-md'
-          >
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map((option) => (
-                <ComboboxMenuOption
-                  key={option.value}
-                  option={option}
-                  onSelect={onSelect}
-                  selected={option.value === selectedValue}
-                />
-              ))
-            ) : (
-              <View className='items-center justify-center px-4 py-6'>
-                <Typography
-                  variant='bodyMedium'
-                  className='text-muted-foreground'
-                >
-                  No results found.
-                </Typography>
-              </View>
-            )}
-          </ScrollView>
-        </Animated.View>
-      </View>
-    </Modal>
-  )
+const useCombobox = () => {
+  const ctx = React.use(ComboboxContext)
+  if (ctx === null) throw new Error('useCombobox must be used inside Combobox')
+  return ctx
 }
+
+interface ComboboxProps
+  extends
+    React.ComponentProps<typeof View>,
+    Partial<Omit<ComboboxContextValue, 'filter' | 'onFilterChange'>> {}
 
 function Combobox({
-  accessibilityHint,
-  accessibilityLabel,
   className,
-  defaultValue,
-  disabled,
-  errorMessage,
-  label,
-  onValueChange,
   options,
-  placeholder = 'Select an option',
-  supportingText,
-  value,
+
+  open: openProp,
+  onOpenChange,
+
+  value: valueProp,
+  onValueChange,
+
+  ...props
 }: ComboboxProps) {
-  const triggerRef = React.useRef<ViewInstance>(null)
+  const [openState, setOpenState] = React.useState<boolean>(false)
+  const [valueState, setValueState] = React.useState<string>('')
+  const [filter, setFilter] = React.useState<string>()
 
-  const [open, setOpen] = React.useState(false)
-  const [openSession, setOpenSession] = React.useState(0)
-  const [anchor, setAnchor] = React.useState<AnchorLayout>({
-    height: 0,
-    left: 0,
-    top: 0,
-    width: 0,
-  })
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
+  const isOpenControlled = openProp !== undefined
+  const isValueControlled = valueProp !== undefined
 
-  const selectedValue = value ?? uncontrolledValue
+  const open = isOpenControlled ? openProp : openState
+  const value = isValueControlled ? valueProp : valueState
 
-  const selectedOption = React.useMemo(
-    () => options.find((option) => option.value === selectedValue),
-    [options, selectedValue]
+  const setOpen = React.useCallback(
+    (nextOpen: boolean) => {
+      if (!isOpenControlled) setOpenState(nextOpen)
+      onOpenChange?.(nextOpen)
+    },
+    [isOpenControlled, onOpenChange]
   )
 
-  const invalid = Boolean(errorMessage)
-
-  const openMenu = React.useCallback(() => {
-    if (disabled || open) return
-
-    triggerRef.current?.measureInWindow((left, top, width, height) => {
-      setAnchor({ left, top, width, height })
-      setOpenSession((session) => session + 1)
-      setOpen(true)
-    })
-  }, [disabled, open])
-
-  const closeMenu = React.useCallback(() => {
-    setOpen(false)
-  }, [])
-
-  const chooseOption = React.useCallback(
+  const setValue = React.useCallback(
     (nextValue: string) => {
-      Keyboard.dismiss()
-
-      if (value === undefined) {
-        setUncontrolledValue(nextValue)
-      }
-
+      if (!isValueControlled) setValueState(nextValue)
       onValueChange?.(nextValue)
-      closeMenu()
     },
-    [closeMenu, onValueChange, value]
+    [isValueControlled, onValueChange]
+  )
+
+  const memoizedValue = React.useMemo(
+    () => ({
+      open,
+      onOpenChange: setOpen,
+      value,
+      onValueChange: setValue,
+      options,
+      filter,
+      onFilterChange: setFilter,
+    }),
+    [open, setOpen, value, setValue, options, filter, setFilter]
   )
 
   return (
-    <View
-      className={cn(
-        'w-full gap-1',
-        disabled && 'pointer-events-none opacity-50'
-      )}
-    >
-      <Pressable
-        ref={triggerRef}
-        collapsable={false}
-        className={className}
-        onPress={openMenu}
-        disabled={disabled}
-        accessibilityRole='combobox'
-        accessibilityLabel={accessibilityLabel ?? label}
-        accessibilityHint={accessibilityHint ?? errorMessage ?? supportingText}
-        accessibilityState={{
-          disabled: Boolean(disabled),
-          expanded: open,
-        }}
-      >
-        <Input
-          variant='outlined'
-          label={label}
-          value={selectedOption?.label ?? ''}
-          placeholder={placeholder}
-          pointerEvents='none'
-          containerClassName={invalid ? 'border-destructive' : ''}
-          editable={false}
-          trailing={
-            <Icon
-              as={ChevronDownIcon}
-              className={cn(
-                invalid ? 'text-destructive' : 'text-muted-foreground',
-                open && 'text-primary'
-              )}
-            />
-          }
-        />
-      </Pressable>
-
-      {(errorMessage ?? supportingText) && (
-        <Typography
-          variant='bodySmall'
-          className={
-            errorMessage ? 'text-destructive' : 'text-muted-foreground'
-          }
-        >
-          {errorMessage ?? supportingText}
-        </Typography>
-      )}
-
-      <ComboboxMenu
-        anchor={anchor}
-        label={label}
-        onClose={closeMenu}
-        onSelect={chooseOption}
-        open={open}
-        openSession={openSession}
-        options={options}
-        selectedLabel={selectedOption?.label}
-        selectedValue={selectedValue}
-        invalid={invalid}
+    <ComboboxContext value={memoizedValue}>
+      <View
+        {...props}
+        data-slot='combobox'
+        className={cn('relative w-full gap-1', className)}
       />
-    </View>
+    </ComboboxContext>
   )
 }
 
-export { Combobox }
+function ComboboxTrigger({
+  className,
+  label,
+  placeholder,
+  ...props
+}: React.ComponentProps<typeof Pressable> & {
+  label?: string
+  placeholder?: string
+}) {
+  const { value, options, onOpenChange } = useCombobox()
+
+  const renderedValue = React.useMemo(() => {
+    if (!value || !options) return ''
+    if (Array.isArray(options))
+      return options.find((option) => option.value === value)?.label ?? value
+    return options[value] ?? value
+  }, [value, options])
+
+  return (
+    <Pressable
+      {...props}
+      data-slot='combobox-trigger'
+      onPress={() => onOpenChange(true)}
+    >
+      <Input
+        label={label}
+        placeholder={placeholder}
+        value={renderedValue}
+        editable={false}
+      />
+    </Pressable>
+  )
+}
+
+function ComboboxContent({ ...props }: React.ComponentProps<typeof View>) {
+  return <View {...props} data-slot='combobox-content' />
+}
+
+function ComboboxInput({
+  className,
+  ...props
+}: React.ComponentProps<typeof Input>) {
+  return (
+    <Input {...props} data-slot='combobox-input' className={cn(className)} />
+  )
+}
+
+function ComboboxGroup({ ...props }: React.ComponentProps<typeof View>) {
+  return <View {...props} data-slot='combobox-group' />
+}
+
+function ComboboxItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof Pressable>) {
+  return (
+    <Pressable {...props} data-slot='combobox-item' className={cn(className)}>
+      {typeof children === 'string' ? (
+        <Typography>{children}</Typography>
+      ) : (
+        children
+      )}
+    </Pressable>
+  )
+}
+
+export {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxGroup,
+  ComboboxItem,
+}

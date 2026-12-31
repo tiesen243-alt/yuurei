@@ -25,12 +25,10 @@ const BottomSheetContext = React.createContext<BottomSheetContextValue | null>(
   null
 )
 
-function useBottomSheetContext() {
+function useBottomSheet() {
   const context = React.use(BottomSheetContext)
   if (!context)
-    throw new Error(
-      'BottomSheet components must be rendered inside BottomSheet.'
-    )
+    throw new Error('useBottomSheet must be used inside BottomSheet')
   return context
 }
 
@@ -73,7 +71,7 @@ function BottomSheetTrigger({
   onPress,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const ctx = useBottomSheetContext()
+  const ctx = useBottomSheet()
 
   return (
     <Button
@@ -124,7 +122,7 @@ function BottomSheetContent({
   snapPoints = DEFAULT_BOTTOM_SHEET_SNAP_POINTS,
   ...props
 }: BottomSheetContentProps) {
-  const ctx = useBottomSheetContext()
+  const ctx = useBottomSheet()
 
   const insets = useSafeAreaInsets()
   const { height: windowHeight, width: windowWidth } = useWindowDimensions()
