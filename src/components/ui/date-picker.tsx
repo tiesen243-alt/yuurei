@@ -668,7 +668,7 @@ function DatePickerTime({
 
   const value = context.draft instanceof Date ? context.draft : context.today
 
-  const showSeconds = context.step <= 60
+  const showSeconds = context.step < 60
   const minuteStep = Math.max(1, Math.floor(context.step / 60))
 
   const updateTime = (
