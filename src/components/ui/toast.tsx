@@ -282,6 +282,9 @@ function ToastItem({
         transform: [{ translateX: drag.x }, { translateY }],
       }}
       className='w-full flex-row items-start gap-2 rounded-xl border border-border bg-popover p-4'
+      accessible
+      accessibilityRole='alert'
+      accessibilityLiveRegion='assertive'
     >
       <TypographyContext value={toastVariants({ variant: item.type })}>
         {icon && <Icon as={icon} />}
