@@ -251,6 +251,8 @@ function SelectItem({
       data-slot='select-item'
       variant={isSelected ? 'filled' : 'text'}
       shape={shape}
+      accessibilityRole={type === 'multiple' ? 'checkbox' : 'radio'}
+      accessibilityState={{ checked: isSelected, selected: isSelected }}
       className={cn('justify-between', className)}
       onPress={handlePress}
       endIcon={isSelected ? CheckIcon : undefined}
