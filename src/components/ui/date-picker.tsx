@@ -53,6 +53,7 @@ interface DatePickerContextValue {
   locale: string
   disabled: boolean
   mode: DatePickerMode
+  errorMessage?: string
 
   canConfirm: boolean
   rangeTarget: RangeTarget
@@ -177,6 +178,7 @@ interface DatePickerProps extends Partial<
   >
 > {
   defaultValue?: DatePickerValue
+  errorMessage?: string
   onValueChange?: (value: DatePickerValue) => void
   children: React.ReactNode
 }
@@ -190,6 +192,7 @@ function DatePicker({
   max,
   locale = 'en-US',
   disabled = false,
+  errorMessage,
   children,
 }: DatePickerProps) {
   // oxlint-disable-next-line react/hook-use-state
@@ -275,6 +278,7 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      errorMessage,
       canConfirm,
       rangeTarget: selection.rangeTarget,
       month,
@@ -295,6 +299,7 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      errorMessage,
       canConfirm,
       selection.rangeTarget,
       month,
@@ -323,25 +328,46 @@ function DatePickerTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  const { mode, disabled, handleOpenChange } = useDatePicker()
+  const { mode, disabled, errorMessage, handleOpenChange } = useDatePicker()
+  const invalid = Boolean(errorMessage)
 
   const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
 
   return (
-    <BottomSheetTrigger
-      {...props}
-      data-slot='date-picker-trigger'
-      disabled={disabled}
-      variant={variant}
-      shape={shape}
-      size={size}
-      className={cn('justify-between', className)}
-      onPress={handleOpenChange}
-    >
-      {children}
+    <View className='w-full gap-1'>
+      <BottomSheetTrigger
+        {...props}
+        data-slot='date-picker-trigger'
+        disabled={disabled}
+        variant={variant}
+        shape={shape}
+        size={size}
+        className={cn(
+          'justify-between',
+          invalid && 'border border-destructive',
+          className
+        )}
+        accessibilityHint={props.accessibilityHint ?? errorMessage}
+        accessibilityState={{
+          ...props.accessibilityState,
+          ...(invalid ? { invalid: true } : {}),
+        }}
+        onPress={handleOpenChange}
+      >
+        {children}
 
-      <Icon as={triggerIcon} className='text-muted-foreground' />
-    </BottomSheetTrigger>
+        <Icon
+          as={triggerIcon}
+          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        />
+      </BottomSheetTrigger>
+
+      {errorMessage ? (
+        <Typography variant='bodySmall' className='text-destructive'>
+          {errorMessage}
+        </Typography>
+      ) : null}
+    </View>
   )
 }
 

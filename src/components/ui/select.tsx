@@ -28,6 +28,7 @@ interface SelectContextValue {
   open: boolean
   onOpenChange: (value: boolean) => void
   options?: Record<string, string> | { value: string; label: string }[]
+  errorMessage?: string
 }
 
 const SelectContext = React.createContext<SelectContextValue | null>(null)
@@ -59,6 +60,7 @@ function Select<TType extends SelectType = 'single'>({
   value: valueProp,
   onValueChange,
   options,
+  errorMessage,
   ...props
 }: SelectProps<TType>) {
   const [isOpen, setIsOpen] = React.useState(false)
@@ -86,8 +88,9 @@ function Select<TType extends SelectType = 'single'>({
       open: isOpen,
       onOpenChange: setIsOpen,
       options,
+      errorMessage,
     }),
-    [type, value, handleChange, isOpen, options]
+    [type, value, handleChange, isOpen, options, errorMessage]
   )
 
   return (
@@ -110,19 +113,42 @@ function SelectTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  return (
-    <BottomSheetTrigger
-      {...props}
-      data-slot='select-trigger'
-      variant={variant}
-      shape={shape}
-      size={size}
-      className={cn('justify-between', className)}
-    >
-      {children}
+  const { errorMessage } = useSelect()
+  const invalid = Boolean(errorMessage)
 
-      <Icon as={ChevronDownIcon} className='text-muted-foreground' />
-    </BottomSheetTrigger>
+  return (
+    <View className='w-full gap-1'>
+      <BottomSheetTrigger
+        {...props}
+        data-slot='select-trigger'
+        variant={variant}
+        shape={shape}
+        size={size}
+        className={cn(
+          'justify-between',
+          invalid && 'border border-destructive',
+          className
+        )}
+        accessibilityHint={props.accessibilityHint ?? errorMessage}
+        accessibilityState={{
+          ...props.accessibilityState,
+          ...(invalid ? { invalid: true } : {}),
+        }}
+      >
+        {children}
+
+        <Icon
+          as={ChevronDownIcon}
+          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        />
+      </BottomSheetTrigger>
+
+      {errorMessage ? (
+        <Typography variant='bodySmall' className='text-destructive'>
+          {errorMessage}
+        </Typography>
+      ) : null}
+    </View>
   )
 }
 

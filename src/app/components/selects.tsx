@@ -36,6 +36,7 @@ export default function SelectsScreen() {
     'orange',
   ])
   const [controlledValue, setControlledValue] = React.useState('react')
+  const [requiredValue, setRequiredValue] = React.useState('')
 
   return (
     <Showcase
@@ -164,6 +165,30 @@ export default function SelectsScreen() {
         <Select defaultValue='banana' options={FRUITS}>
           <SelectTrigger>
             <SelectValue />
+          </SelectTrigger>
+          <SelectContent title='Choose a fruit'>
+            {Object.entries(FRUITS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                <Typography>{label}</Typography>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </ShowcaseSection>
+      <ShowcaseSection
+        title='Validation state'
+        description='The error message and trigger styling are controlled by the errorMessage prop.'
+      >
+        <Select
+          value={requiredValue}
+          onValueChange={setRequiredValue}
+          options={FRUITS}
+          errorMessage={
+            requiredValue ? undefined : 'Choose a fruit to continue.'
+          }
+        >
+          <SelectTrigger>
+            <SelectValue placeholder='Choose a fruit' />
           </SelectTrigger>
           <SelectContent title='Choose a fruit'>
             {Object.entries(FRUITS).map(([value, label]) => (

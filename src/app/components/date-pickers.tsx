@@ -164,6 +164,11 @@ export default function DatePickersScreen() {
         <View className='gap-3'>
           <DatePicker
             mode='date-range'
+            errorMessage={
+              range?.from && range.to
+                ? undefined
+                : 'Choose both a start and end date.'
+            }
             value={range}
             onValueChange={(value) =>
               setRange(value && !(value instanceof Date) ? value : undefined)
