@@ -53,6 +53,7 @@ interface DatePickerContextValue {
   locale: string
   disabled: boolean
   mode: DatePickerMode
+  step: number
   errorMessage?: string
   supportingText?: string
 
@@ -179,6 +180,7 @@ interface DatePickerProps extends Partial<
   >
 > {
   defaultValue?: DatePickerValue
+  step?: number
   errorMessage?: string
   onValueChange?: (value: DatePickerValue) => void
   children: React.ReactNode
@@ -188,6 +190,7 @@ function DatePicker({
   mode = 'date',
   value: valueProp,
   defaultValue,
+  step = 1,
   onValueChange,
   min,
   max,
@@ -197,6 +200,10 @@ function DatePicker({
   supportingText,
   children,
 }: DatePickerProps) {
+  if (!Number.isInteger(step) || step < 1 || step > 3599) {
+    throw new RangeError('DatePicker step must be an integer between 1 and 3599 seconds.')
+  }
+
   // oxlint-disable-next-line react/hook-use-state
   const [today] = React.useState(() => new Date())
   const initialValue =
@@ -280,6 +287,7 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      step,
       errorMessage,
       supportingText,
       canConfirm,
@@ -302,6 +310,7 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      step,
       errorMessage,
       supportingText,
       canConfirm,
@@ -659,10 +668,26 @@ function DatePickerTime({
 
   const value = context.draft instanceof Date ? context.draft : context.today
 
-  const updateTime = (unit: 'hours' | 'minutes', amount: number) => {
+  const showSeconds = context.step <= 60
+  const minuteStep = Math.max(1, Math.floor(context.step / 60))
+
+  const updateTime = (
+    unit: 'hours' | 'minutes' | 'seconds',
+    amount: number
+  ) => {
     const next = new Date(value)
-    if (unit === 'hours') next.setHours((value.getHours() + amount + 24) % 24)
-    else next.setMinutes((value.getMinutes() + amount + 60) % 60)
+
+    switch (unit) {
+      case 'hours':
+        next.setHours((value.getHours() + amount + 24) % 24)
+        break
+      case 'minutes':
+        next.setMinutes((value.getMinutes() + amount * minuteStep + 60) % 60)
+        break
+      case 'seconds':
+        next.setSeconds((value.getSeconds() + amount * context.step + 60) % 60)
+        break
+    }
 
     context.setDraft(next)
   }
@@ -689,6 +714,20 @@ function DatePickerTime({
           label='minute'
           onStep={(amount) => updateTime('minutes', amount)}
         />
+
+        {showSeconds ? (
+          <>
+            <Typography variant='displayLarge' className='-mt-2'>
+              :
+            </Typography>
+
+            <TimeColumn
+              value={value.getSeconds()}
+              label='second'
+              onStep={(amount) => updateTime('seconds', amount)}
+            />
+          </>
+        ) : null}
       </View>
     </>
   )
