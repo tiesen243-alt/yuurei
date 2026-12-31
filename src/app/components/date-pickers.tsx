@@ -3,6 +3,7 @@ import { View } from 'react-native'
 
 import type { DateRange } from '@/lib/calendar'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Button } from '@/components/ui/button'
 import {
   DatePicker,
@@ -11,8 +12,8 @@ import {
   DatePickerDateRange,
   DatePickerTime,
   DatePickerTrigger,
+  DatePickerValue,
 } from '@/components/ui/date-picker'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 function ValueDisplay({
@@ -24,7 +25,7 @@ function ValueDisplay({
 }>) {
   return (
     <View className='gap-1'>
-      <Typography variant='labelMedium' className='text-muted-foreground'>
+      <Typography variant='labelSmall' className='text-muted-foreground'>
         {label}
       </Typography>
       <Typography variant='bodyMedium'>{value}</Typography>
@@ -38,10 +39,7 @@ function formatValue(value?: Date) {
 
 function formatRange(value?: DateRange) {
   if (!value?.from) return 'Not selected'
-
-  if (!value.to) {
-    return `${value.from.toLocaleDateString()} – ...`
-  }
+  if (!value.to) return `${value.from.toLocaleDateString()} – ...`
 
   return `${value.from.toLocaleDateString()} – ${value.to.toLocaleDateString()}`
 }
@@ -49,51 +47,60 @@ function formatRange(value?: DateRange) {
 export default function DatePickersScreen() {
   // oxlint-disable-next-line react/hook-use-state
   const [today] = React.useState(() => new Date())
-
   const [date, setDate] = React.useState<Date>()
   const [time, setTime] = React.useState<Date>()
   const [datetime, setDatetime] = React.useState<Date>()
   const [range, setRange] = React.useState<DateRange>()
-
   const [controlledDate, setControlledDate] = React.useState(today)
 
   const minDate = React.useMemo(() => {
-    const _date = today
-    _date.setDate(_date.getDate() - 7)
-    return _date
+    const value = new Date(today)
+    value.setDate(value.getDate() - 7)
+    return value
   }, [today])
 
   const maxDate = React.useMemo(() => {
-    const _date = today
-    _date.setDate(_date.getDate() + 30)
-    return _date
+    const value = new Date(today)
+    value.setDate(value.getDate() + 30)
+    return value
   }, [today])
 
   return (
     <Showcase
-      title='Date Picker'
-      description='Select dates, times, date and time combinations, or date ranges.'
+      title='Date pickers'
+      description='Choose a date, time, combined date and time, or a range with the same consistent selection flow.'
     >
-      <ShowcaseSection title='Date'>
+      <ShowcaseSection
+        title='Date'
+        description='Select a single calendar date.'
+      >
         <View className='gap-3'>
           <DatePicker
             mode='date'
+            supportingText='Choose the day you would like to schedule.'
             value={date}
             onValueChange={(value) =>
               setDate(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select a date' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a date' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate title='Choose a date' />
             </DatePickerContent>
           </DatePicker>
-
-          <ValueDisplay label='Selected date' value={formatValue(date)} />
+          <ValueDisplay
+            label='SELECTED DATE'
+            value={date ? date.toLocaleDateString() : 'Not selected'}
+          />
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Time'>
+      <ShowcaseSection
+        title='Time'
+        description='Choose a time without leaving the current screen.'
+      >
         <View className='gap-3'>
           <DatePicker
             mode='time'
@@ -102,14 +109,15 @@ export default function DatePickersScreen() {
               setTime(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select a time' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a time' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerTime title='Choose a time' />
             </DatePickerContent>
           </DatePicker>
-
           <ValueDisplay
-            label='Selected time'
+            label='SELECTED TIME'
             value={
               time
                 ? time.toLocaleTimeString([], {
@@ -122,7 +130,10 @@ export default function DatePickersScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Date and time'>
+      <ShowcaseSection
+        title='Date and time'
+        description='Combine calendar and time selection in one flow.'
+      >
         <View className='gap-3'>
           <DatePicker
             mode='datetime'
@@ -131,76 +142,74 @@ export default function DatePickersScreen() {
               setDatetime(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select date and time' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select date and time' />
+            </DatePickerTrigger>
+
             <DatePickerContent>
               <DatePickerDate title='Choose a date' />
               <DatePickerTime title='Choose a time' />
             </DatePickerContent>
           </DatePicker>
-
           <ValueDisplay
-            label='Selected date and time'
+            label='SELECTED DATE AND TIME'
             value={formatValue(datetime)}
           />
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Date range'>
+      <ShowcaseSection
+        title='Date range'
+        description='Select a start and end date for a period.'
+      >
         <View className='gap-3'>
           <DatePicker
             mode='date-range'
+            errorMessage={
+              range?.from && range.to
+                ? undefined
+                : 'Choose both a start and end date.'
+            }
             value={range}
             onValueChange={(value) =>
               setRange(value && !(value instanceof Date) ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select date range' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a date range' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDateRange title='Choose a date range' />
             </DatePickerContent>
           </DatePicker>
-
-          <ValueDisplay label='Selected range' value={formatRange(range)} />
+          <ValueDisplay label='SELECTED RANGE' value={formatRange(range)} />
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Default value'>
-        <View className='gap-3'>
-          <DatePicker mode='date' defaultValue={today}>
-            <DatePickerTrigger />
-            <DatePickerContent>
-              <DatePickerDate />
-            </DatePickerContent>
-          </DatePicker>
-
-          <Typography variant='bodySmall' className='text-muted-foreground'>
-            Initializes with the current date and manages its own value.
-          </Typography>
-        </View>
-      </ShowcaseSection>
-
-      <ShowcaseSection title='Controlled value'>
+      <ShowcaseSection
+        title='Controlled value'
+        description='External actions can update the selected date.'
+      >
         <View className='gap-3'>
           <DatePicker
             mode='date'
             value={controlledDate}
             onValueChange={(value) => {
-              if (value instanceof Date) {
-                setControlledDate(value)
-              }
+              if (value instanceof Date) setControlledDate(value)
             }}
           >
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
+
             <DatePickerContent>
-              <DatePickerDate title='Controlled date' />
+              <DatePickerDate title='Choose a date' />
             </DatePickerContent>
           </DatePicker>
-
           <ValueDisplay
-            label='Current value'
+            label='CURRENT VALUE'
             value={formatValue(controlledDate)}
           />
-
           <View className='flex-row flex-wrap gap-2'>
             <Button
               variant='outlined'
@@ -208,7 +217,6 @@ export default function DatePickersScreen() {
             >
               Today
             </Button>
-
             <Button
               variant='outlined'
               onPress={() => {
@@ -223,56 +231,51 @@ export default function DatePickersScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Min and max dates'>
-        <View className='gap-3'>
-          <DatePicker mode='date' min={minDate} max={maxDate}>
-            <DatePickerTrigger placeholder='Select within 30 days' />
-            <DatePickerContent>
-              <DatePickerDate title='Available dates' />
-            </DatePickerContent>
-          </DatePicker>
-
-          <Typography variant='bodySmall' className='text-muted-foreground'>
-            Dates outside the allowed range are disabled.
-          </Typography>
-        </View>
+      <ShowcaseSection
+        title='Date constraints'
+        description='Dates before or after the allowed range cannot be selected.'
+      >
+        <DatePicker mode='date' min={minDate} max={maxDate}>
+          <DatePickerTrigger>
+            <DatePickerValue placeholder='Select within the allowed range' />
+          </DatePickerTrigger>
+          <DatePickerContent>
+            <DatePickerDate title='Available dates' />
+          </DatePickerContent>
+        </DatePicker>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Locale'>
+      <ShowcaseSection
+        title='Locale and disabled state'
+        description='Formatting follows the selected locale and respects disabled states.'
+      >
         <View className='gap-3'>
           <Typography variant='labelMedium'>English (US)</Typography>
-
           <DatePicker mode='date' locale='en-US'>
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
             </DatePickerContent>
           </DatePicker>
 
           <Typography variant='labelMedium'>Vietnamese</Typography>
-
           <DatePicker mode='date' locale='vi-VN'>
-            <DatePickerTrigger />
+            <DatePickerTrigger>
+              <DatePickerValue />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
             </DatePickerContent>
           </DatePicker>
-        </View>
-      </ShowcaseSection>
 
-      <ShowcaseSection title='Disabled'>
-        <View className='gap-3'>
           <DatePicker mode='date' disabled>
-            <DatePickerTrigger placeholder='Disabled date picker' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Disabled date picker' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
-            </DatePickerContent>
-          </DatePicker>
-
-          <DatePicker mode='date-range' disabled>
-            <DatePickerTrigger placeholder='Disabled date range' />
-            <DatePickerContent>
-              <DatePickerDateRange />
             </DatePickerContent>
           </DatePicker>
         </View>

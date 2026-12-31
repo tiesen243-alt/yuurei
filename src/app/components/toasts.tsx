@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Button } from '@/components/ui/button'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { toast } from '@/components/ui/toast'
 import { Typography } from '@/components/ui/typography'
 
@@ -42,17 +42,17 @@ export default function ToastsScreen() {
   return (
     <Showcase
       title='Toasts'
-      description='Temporary notification messages with different statuses, descriptions, and dismissal options.'
+      description='Share brief feedback after an action, without taking people away from their current task.'
     >
-      <ShowcaseSection title='Types'>
+      <ShowcaseSection
+        title='Notification types'
+        description='Choose a status that matches the outcome.'
+      >
         <View className='gap-3'>
           {TOAST_TYPES.map((item) => (
-            <View
-              key={item.type}
-              className='flex-row items-center justify-between gap-3'
-            >
-              <View className='flex-1 gap-1'>
-                <Typography variant='labelMedium'>{item.title}</Typography>
+            <View key={item.type} className='flex-row items-center gap-3'>
+              <View className='min-w-0 flex-1 gap-1'>
+                <Typography variant='labelLarge'>{item.title}</Typography>
                 <Typography
                   variant='bodySmall'
                   className='text-muted-foreground'
@@ -60,7 +60,6 @@ export default function ToastsScreen() {
                   {item.description}
                 </Typography>
               </View>
-
               <Button size='sm' variant='tonal' onPress={item.handleShow}>
                 Show
               </Button>
@@ -69,7 +68,10 @@ export default function ToastsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='With description'>
+      <ShowcaseSection
+        title='With description'
+        description='Add a second line when a result needs extra context.'
+      >
         <View className='flex-row flex-wrap gap-2'>
           <Button
             variant='outlined'
@@ -82,7 +84,6 @@ export default function ToastsScreen() {
           >
             Success
           </Button>
-
           <Button
             variant='outlined'
             onPress={() =>
@@ -96,107 +97,83 @@ export default function ToastsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Timeout'>
+      <ShowcaseSection
+        title='Duration'
+        description='Set a timeout based on how long the message needs to remain visible.'
+      >
         <View className='flex-row flex-wrap gap-2'>
           <Button
             size='sm'
             variant='outlined'
-            onPress={() =>
-              toast.info('Short notification', {
-                timeout: 1000,
-              })
-            }
+            onPress={() => toast.info('Short notification', { timeout: 1000 })}
           >
             1 second
           </Button>
-
           <Button
             size='sm'
             variant='outlined'
             onPress={() =>
-              toast.info('Default notification', {
-                timeout: 3000,
-              })
+              toast.info('Default notification', { timeout: 3000 })
             }
           >
             3 seconds
           </Button>
-
           <Button
             size='sm'
             variant='outlined'
-            onPress={() =>
-              toast.info('Long notification', {
-                timeout: 10000,
-              })
-            }
+            onPress={() => toast.info('Long notification', { timeout: 10000 })}
           >
             10 seconds
           </Button>
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Persistent'>
+      <ShowcaseSection
+        title='Persistent and stacked'
+        description='Persistent messages stay until dismissed; multiple messages remain stacked.'
+      >
         <View className='gap-2'>
-          <Typography variant='bodySmall' className='text-muted-foreground'>
-            Persistent toasts stay visible until manually dismissed.
-          </Typography>
-
           <Button
             variant='tonal'
             onPress={() =>
               toast.info('Persistent notification', {
-                description: 'This toast will not disappear automatically.',
+                description: 'This message will not disappear automatically.',
                 timeout: 0,
               })
             }
           >
             Show persistent toast
           </Button>
-        </View>
-      </ShowcaseSection>
-
-      <ShowcaseSection title='Dismiss'>
-        <View className='flex-row flex-wrap gap-2'>
           <Button
             variant='outlined'
             onPress={() => {
-              toast.success('Notification 1', {
-                timeout: 0,
-              })
-              toast.info('Notification 2', {
-                timeout: 0,
-              })
+              toast.success('Task completed', { timeout: 0 })
+              toast.info('Changes synced', { timeout: 0 })
             }}
           >
             Show multiple
           </Button>
-
-          <Button variant='filled' onPress={() => toast.dismissAll()}>
+          <Button variant='text' onPress={() => toast.dismissAll()}>
             Dismiss all
           </Button>
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Gestures'>
-        <View className='gap-2'>
-          <Typography variant='bodySmall' className='text-muted-foreground'>
-            Swipe a toast left or right to dismiss it. Touch and hold to pause
-            its timeout.
-          </Typography>
-
-          <Button
-            variant='tonal'
-            onPress={() =>
-              toast.success('Try swiping me!', {
-                description: 'Swipe left or right to dismiss this toast.',
-                timeout: 10000,
-              })
-            }
-          >
-            Show interactive toast
-          </Button>
-        </View>
+      <ShowcaseSection
+        title='Gestures'
+        description='Swipe a notification horizontally to dismiss it. Touch and hold to pause its timeout.'
+      >
+        <Button
+          variant='tonal'
+          onPress={() =>
+            toast.success('Try swiping me', {
+              description: 'Swipe left or right to dismiss this message.',
+              timeout: 10000,
+            })
+          }
+        >
+          Show interactive toast
+        </Button>
       </ShowcaseSection>
     </Showcase>
   )

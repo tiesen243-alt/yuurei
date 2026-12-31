@@ -114,6 +114,7 @@ interface ButtonProps
   extends
     React.ComponentProps<typeof TouchableOpacity>,
     Omit<VariantProps<typeof buttonVariants>, 'startIcon' | 'endIcon'> {
+  textClassName?: string
   startIcon?: LucideIcon
   endIcon?: LucideIcon
 }
@@ -123,6 +124,7 @@ function Button({
   size = 'sm',
   shape = 'round',
   className,
+  textClassName,
   style,
 
   onPressIn,
@@ -177,7 +179,9 @@ function Button({
   )
 
   return (
-    <TypographyContext value={cn(buttonTextVariants({ variant, size }))}>
+    <TypographyContext
+      value={cn(buttonTextVariants({ variant, size }), textClassName)}
+    >
       <TouchableOpacity
         {...props}
         data-slot='button'

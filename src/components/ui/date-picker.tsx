@@ -53,6 +53,8 @@ interface DatePickerContextValue {
   locale: string
   disabled: boolean
   mode: DatePickerMode
+  errorMessage?: string
+  supportingText?: string
 
   canConfirm: boolean
   rangeTarget: RangeTarget
@@ -173,10 +175,11 @@ function getDayState(day: Date, value?: Date, range?: DateRange) {
 interface DatePickerProps extends Partial<
   Pick<
     DatePickerContextValue,
-    'mode' | 'value' | 'min' | 'max' | 'locale' | 'disabled'
+    'mode' | 'value' | 'min' | 'max' | 'locale' | 'disabled' | 'supportingText'
   >
 > {
   defaultValue?: DatePickerValue
+  errorMessage?: string
   onValueChange?: (value: DatePickerValue) => void
   children: React.ReactNode
 }
@@ -190,6 +193,8 @@ function DatePicker({
   max,
   locale = 'en-US',
   disabled = false,
+  errorMessage,
+  supportingText,
   children,
 }: DatePickerProps) {
   // oxlint-disable-next-line react/hook-use-state
@@ -275,6 +280,8 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      errorMessage,
+      supportingText,
       canConfirm,
       rangeTarget: selection.rangeTarget,
       month,
@@ -295,6 +302,8 @@ function DatePicker({
       locale,
       disabled,
       mode,
+      errorMessage,
+      supportingText,
       canConfirm,
       selection.rangeTarget,
       month,
@@ -316,15 +325,75 @@ function DatePicker({
 }
 
 function DatePickerTrigger({
-  placeholder = 'Select date',
   variant = 'outlined',
   shape = 'square',
+  size = 'md',
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof BottomSheetTrigger> & {
-  placeholder?: string
-}) {
-  const { mode, value, locale, disabled, handleOpenChange } = useDatePicker()
+}: React.ComponentProps<typeof BottomSheetTrigger>) {
+  const {
+    mode,
+    disabled,
+    errorMessage,
+    supportingText,
+    handleOpenChange,
+  } = useDatePicker()
+  const invalid = Boolean(errorMessage)
+  const helperText = errorMessage ?? supportingText
+
+  const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
+
+  return (
+    <View className='w-full gap-1'>
+      <BottomSheetTrigger
+        {...props}
+        data-slot='date-picker-trigger'
+        disabled={disabled}
+        variant={variant}
+        shape={shape}
+        size={size}
+        className={cn(
+          'justify-between rounded-l-md rounded-r-md pr-3 pl-4',
+          invalid && 'border border-destructive',
+          className
+        )}
+        accessibilityHint={
+          props.accessibilityHint ?? errorMessage ?? supportingText
+        }
+        accessibilityState={{
+          ...props.accessibilityState,
+          ...(invalid ? { invalid: true } : {}),
+        }}
+        onPress={handleOpenChange}
+      >
+        {children}
+
+        <Icon
+          as={triggerIcon}
+          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        />
+      </BottomSheetTrigger>
+
+      {helperText ? (
+        <Typography
+          variant='bodySmall'
+          className={errorMessage ? 'text-destructive' : ''}
+        >
+          {helperText}
+        </Typography>
+      ) : null}
+    </View>
+  )
+}
+
+function DatePickerValue({
+  placeholder = 'Select date',
+  ...props
+}: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
+  const { mode, value, locale } = useDatePicker()
+
+  const isUnselected = !(value instanceof Date) || !isDateRange(value)
 
   const displayValue = React.useMemo(() => {
     if (value instanceof Date) {
@@ -344,24 +413,14 @@ function DatePickerTrigger({
     return placeholder
   }, [locale, mode, value, placeholder])
 
-  const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
-
   return (
-    <BottomSheetTrigger
+    <Typography
       {...props}
-      data-slot='date-picker-trigger'
-      disabled={disabled}
-      variant={variant}
-      shape={shape}
-      className={cn('justify-between', className)}
-      onPress={handleOpenChange}
+      data-slot='date-picker-value'
+      className={isUnselected ? 'text-muted-foreground' : ''}
     >
-      <Typography variant='bodyLarge' className='text-foreground'>
-        {displayValue}
-      </Typography>
-
-      <Icon as={triggerIcon} className='text-muted-foreground' />
-    </BottomSheetTrigger>
+      {displayValue}
+    </Typography>
   )
 }
 
@@ -662,6 +721,7 @@ function DatePickerDateRange({
 export {
   DatePicker,
   DatePickerTrigger,
+  DatePickerValue,
   DatePickerContent,
   DatePickerDate,
   DatePickerTime,

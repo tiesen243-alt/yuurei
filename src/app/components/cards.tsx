@@ -1,5 +1,8 @@
+import { ArrowUpRightIcon, MoreHorizontalIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -9,7 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
+import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
 
 const CARD_VARIANTS = ['elevated', 'filled', 'outlined'] as const
@@ -18,22 +21,34 @@ export default function CardsScreen() {
   return (
     <Showcase
       title='Cards'
-      description='M3 surface styles with composable card sections.'
+      description='Group related information and actions into expressive, easy-to-scan surfaces.'
     >
-      <ShowcaseSection title='Variants'>
-        <View className='gap-2'>
+      <ShowcaseSection
+        title='Surface variants'
+        description='Each variant establishes a different level of emphasis.'
+      >
+        <View className='gap-3'>
           {CARD_VARIANTS.map((variant) => (
             <Card key={variant} variant={variant}>
               <CardHeader>
-                <CardDescription>{variant}</CardDescription>
+                <View className='flex-row items-center justify-between'>
+                  <Badge variant='outlined'>
+                    <Typography>{variant}</Typography>
+                  </Badge>
+                  <Icon
+                    as={MoreHorizontalIcon}
+                    className='text-muted-foreground'
+                  />
+                </View>
                 <CardTitle>A little room to think</CardTitle>
-                <CardDescription>Make space for what matters.</CardDescription>
+                <CardDescription>
+                  Make space for the work that matters.
+                </CardDescription>
               </CardHeader>
 
               <CardContent>
-                <Typography>
-                  Related details can sit together in a clear, contained
-                  surface.
+                <Typography variant='bodyMedium'>
+                  Related details belong together in a clear, contained surface.
                 </Typography>
               </CardContent>
 
@@ -42,16 +57,33 @@ export default function CardsScreen() {
                   variant='labelSmall'
                   className='text-muted-foreground'
                 >
-                  Updated today
+                  Updated just now
                 </Typography>
-
-                <Button variant='text' size='xs'>
+                <Button variant='text' size='xs' endIcon={ArrowUpRightIcon}>
                   Open
                 </Button>
               </CardFooter>
             </Card>
           ))}
         </View>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title='Compact card'
+        description='A smaller layout is useful for summaries and dashboard content.'
+      >
+        <Card variant='outlined' className='flex-row items-center gap-3 p-4'>
+          <View className='size-12 items-center justify-center rounded-2xl bg-primary/10'>
+            <Typography variant='titleLarge' className='text-primary'>
+              08
+            </Typography>
+          </View>
+          <View className='min-w-0 flex-1 gap-1'>
+            <CardTitle>Open tasks</CardTitle>
+            <CardDescription>Across 3 active projects</CardDescription>
+          </View>
+          <Icon as={ArrowUpRightIcon} className='text-muted-foreground' />
+        </Card>
       </ShowcaseSection>
     </Showcase>
   )

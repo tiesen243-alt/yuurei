@@ -28,17 +28,15 @@ interface SelectContextValue {
   open: boolean
   onOpenChange: (value: boolean) => void
   options?: Record<string, string> | { value: string; label: string }[]
+  errorMessage?: string
+  supportingText?: string
 }
 
 const SelectContext = React.createContext<SelectContextValue | null>(null)
 
 const useSelect = () => {
   const context = React.use(SelectContext)
-
-  if (!context) {
-    throw new Error('Select components must be used inside Select.')
-  }
-
+  if (!context) throw new Error('useSelect must be used inside Select')
   return context
 }
 
@@ -63,6 +61,8 @@ function Select<TType extends SelectType = 'single'>({
   value: valueProp,
   onValueChange,
   options,
+  errorMessage,
+  supportingText,
   ...props
 }: SelectProps<TType>) {
   const [isOpen, setIsOpen] = React.useState(false)
@@ -76,10 +76,7 @@ function Select<TType extends SelectType = 'single'>({
 
   const handleChange = React.useCallback(
     (nextValue: SelectValueType) => {
-      if (!isControlled) {
-        setInternalValue(nextValue)
-      }
-
+      if (!isControlled) setInternalValue(nextValue)
       onValueChange?.(nextValue as never)
     },
     [isControlled, onValueChange]
@@ -93,8 +90,10 @@ function Select<TType extends SelectType = 'single'>({
       open: isOpen,
       onOpenChange: setIsOpen,
       options,
+      errorMessage,
+      supportingText,
     }),
-    [type, value, handleChange, isOpen, options]
+    [type, value, handleChange, isOpen, options, errorMessage, supportingText]
   )
 
   return (
@@ -110,24 +109,55 @@ function Select<TType extends SelectType = 'single'>({
 }
 
 function SelectTrigger({
-  variant = 'tonal',
+  variant = 'outlined',
   shape = 'square',
+  size = 'md',
   className,
   children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  return (
-    <BottomSheetTrigger
-      {...props}
-      data-slot='select-trigger'
-      variant={variant}
-      shape={shape}
-      className={cn('justify-between', className)}
-    >
-      {children}
+  const { errorMessage, supportingText } = useSelect()
+  const invalid = Boolean(errorMessage)
+  const helperText = errorMessage ?? supportingText
 
-      <Icon as={ChevronDownIcon} />
-    </BottomSheetTrigger>
+  return (
+    <View className='w-full gap-1'>
+      <BottomSheetTrigger
+        {...props}
+        data-slot='select-trigger'
+        variant={variant}
+        shape={shape}
+        size={size}
+        className={cn(
+          'justify-between rounded-l-md rounded-r-md pr-3 pl-4',
+          invalid && 'border border-destructive',
+          className
+        )}
+        accessibilityHint={
+          props.accessibilityHint ?? errorMessage ?? supportingText
+        }
+        accessibilityState={{
+          ...props.accessibilityState,
+          ...(invalid ? { invalid: true } : {}),
+        }}
+      >
+        {children}
+
+        <Icon
+          as={ChevronDownIcon}
+          className={invalid ? 'text-destructive' : 'text-muted-foreground'}
+        />
+      </BottomSheetTrigger>
+
+      {helperText ? (
+        <Typography
+          variant='bodySmall'
+          className={errorMessage ? 'text-destructive' : ''}
+        >
+          {helperText}
+        </Typography>
+      ) : null}
+    </View>
   )
 }
 
@@ -137,9 +167,10 @@ function SelectValue({
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { value, options } = useSelect()
 
+  const isUnselected = !value || (Array.isArray(value) && value.length === 0)
+
   const displayedText = React.useMemo(() => {
-    if (!value || (Array.isArray(value) && value.length === 0))
-      return placeholder
+    if (isUnselected) return placeholder
 
     const optionMap: Record<string, string> = {}
 
@@ -149,10 +180,14 @@ function SelectValue({
 
     const values = Array.isArray(value) ? value : [value]
     return values.map((item) => optionMap[item] ?? item).join(', ')
-  }, [value, options, placeholder])
+  }, [isUnselected, value, options, placeholder])
 
   return (
-    <Typography {...props} data-slot='select-value'>
+    <Typography
+      {...props}
+      data-slot='select-value'
+      className={isUnselected ? 'text-muted-foreground' : ''}
+    >
       {displayedText}
     </Typography>
   )
@@ -196,8 +231,6 @@ function SelectItem({
     : value === itemValue
 
   const handlePress = (event: GestureResponderEvent) => {
-    onPress?.(event)
-
     if (type === 'multiple') {
       const currentValue = Array.isArray(value) ? value : []
       const nextValue = isSelected
@@ -209,6 +242,7 @@ function SelectItem({
 
     onValueChange(itemValue)
     onOpenChange(false)
+    onPress?.(event)
   }
 
   return (
@@ -219,10 +253,9 @@ function SelectItem({
       shape={shape}
       className={cn('justify-between', className)}
       onPress={handlePress}
+      endIcon={isSelected ? CheckIcon : undefined}
     >
       {children}
-
-      {isSelected && <Icon as={CheckIcon} size={16} />}
     </Button>
   )
 }

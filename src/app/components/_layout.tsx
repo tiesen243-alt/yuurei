@@ -2,7 +2,7 @@ import { Stack } from 'expo-router'
 
 export default function ComponentsLayout() {
   return (
-    <Stack activityEnabled>
+    <Stack screenOptions={{ headerShown: false }} activityEnabled>
       <Stack.Screen name='index' options={{ title: 'Components' }} />
       <Stack.Screen name='accordions' options={{ title: 'Accordions' }} />
       <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />

@@ -1,52 +1,67 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
+import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
 import { Typography } from '@/components/ui/typography'
 
 export default function AccordionsScreen() {
   const [expandedItems, setExpandedItems] = React.useState<string[]>([
-    'notifications',
+    'updates',
   ])
+  const [weeklySummary, setWeeklySummary] = React.useState(true)
 
   return (
     <Showcase
       title='Accordions'
-      description='Expandable sections for grouped details and settings.'
+      description='Reveal supporting information progressively, keeping related settings together.'
     >
-      <ShowcaseSection title='Single section'>
-        <Accordion defaultValue='basics'>
-          <AccordionItem value='basics'>
-            <AccordionTrigger>What is Yuurei?</AccordionTrigger>
+      <ShowcaseSection
+        title='Single expansion'
+        description='Only one section can stay open at a time.'
+      >
+        <Accordion defaultValue='overview'>
+          <AccordionItem value='overview'>
+            <AccordionTrigger>Project overview</AccordionTrigger>
             <AccordionContent>
-              Yuurei is a React Native component registry with a live Expo
-              showcase. Its components are designed to be adapted in your app.
+              Yuurei is a collection of React Native components built around
+              expressive shapes, clear hierarchy, and reusable theme tokens.
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value='install'>
-            <AccordionTrigger>How do I use the components?</AccordionTrigger>
+
+          <Separator />
+
+          <AccordionItem value='accessibility'>
+            <AccordionTrigger>Accessibility</AccordionTrigger>
             <AccordionContent>
-              Copy or adapt the component source and its dependencies into your
-              project, then customize it with your theme tokens.
+              Controls expose their selected, expanded, and disabled states to
+              assistive technologies.
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value='design'>
-            <AccordionTrigger>Which design system is used?</AccordionTrigger>
+
+          <Separator />
+
+          <AccordionItem value='customization'>
+            <AccordionTrigger>Customization</AccordionTrigger>
             <AccordionContent>
-              Selected components follow Material 3 Expressive patterns and use
-              the shared Uniwind theme classes.
+              Copy the source into your project and adapt the shared theme
+              tokens to match your product.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Multiple sections'>
+      <ShowcaseSection
+        title='Multiple expansion'
+        description='Independent sections can be expanded together.'
+      >
         <Accordion
           type='multiple'
           value={expandedItems}
@@ -54,34 +69,44 @@ export default function AccordionsScreen() {
             setExpandedItems(Array.isArray(value) ? value : [value])
           }
         >
-          <AccordionItem value='notifications'>
-            <AccordionTrigger>Notifications</AccordionTrigger>
+          <AccordionItem value='updates'>
+            <AccordionTrigger>Product updates</AccordionTrigger>
             <AccordionContent>
-              <View className='gap-1'>
-                <Typography variant='bodyMedium'>Email updates</Typography>
-                <Typography
-                  variant='bodySmall'
-                  className='text-muted-foreground'
-                >
-                  Product news and release notes.
+              <View className='gap-3'>
+                <Typography variant='bodyMedium'>
+                  Release notes and improvements from the Yuurei team.
                 </Typography>
+                <Switch
+                  label='Weekly summary'
+                  value={weeklySummary}
+                  onValueChange={setWeeklySummary}
+                />
               </View>
             </AccordionContent>
           </AccordionItem>
+
+          <Separator />
+
           <AccordionItem value='privacy'>
-            <AccordionTrigger>Privacy</AccordionTrigger>
+            <AccordionTrigger>Privacy settings</AccordionTrigger>
             <AccordionContent>
-              Manage what profile details are visible to other people.
+              Control profile visibility and the information shared with
+              collaborators.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Disabled section'>
+      <ShowcaseSection
+        title='Disabled item'
+        description='Unavailable content remains visible but cannot be opened.'
+      >
         <Accordion>
           <AccordionItem value='unavailable' disabled>
             <AccordionTrigger>Unavailable setting</AccordionTrigger>
-            <AccordionContent>This content stays collapsed.</AccordionContent>
+            <AccordionContent>
+              This content is currently unavailable.
+            </AccordionContent>
           </AccordionItem>
         </Accordion>
       </ShowcaseSection>

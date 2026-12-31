@@ -12,7 +12,7 @@ const badgeVariants = cva({
   base: 'inline-flex h-8 w-fit shrink-0 flex-row items-center justify-center gap-1 overflow-hidden rounded-lg border border-transparent px-4 py-2 focus:border-ring focus:ring-3 focus:ring-ring/50',
   variants: {
     variant: {
-      elevated: 'bg-card shadow-sm',
+      elevated: 'bg-accent shadow-sm',
       outlined: 'border-border bg-transparent',
     },
   },
@@ -25,7 +25,7 @@ const badgeTextVariants = cva({
   base: 'text-xs font-medium whitespace-nowrap',
   variants: {
     variant: {
-      elevated: 'text-primary',
+      elevated: 'text-accent-foreground',
       outlined: 'text-foreground',
     },
   },

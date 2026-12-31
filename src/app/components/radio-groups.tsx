@@ -1,17 +1,26 @@
+import * as React from 'react'
+
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
+import { Typography } from '@/components/ui/typography'
 
 export default function RadioGroupsScreen() {
+  const [delivery, setDelivery] = React.useState('standard')
+
   return (
     <Showcase
       title='Radio groups'
-      description='Choose one option from a short, visible set.'
+      description='Present a small set of mutually exclusive options with clear labels and supporting details.'
     >
-      <ShowcaseSection title='Delivery method'>
+      <ShowcaseSection
+        title='Delivery method'
+        description='Only one option can be selected at a time.'
+      >
         <RadioGroup
           accessibilityLabel='Delivery method'
           className='gap-1'
-          defaultValue='standard'
+          value={delivery}
+          onValueChange={setDelivery}
         >
           <RadioGroupItem
             value='standard'
@@ -35,12 +44,28 @@ export default function RadioGroupsScreen() {
             disabled
           />
         </RadioGroup>
+        <Typography variant='labelSmall' className='text-muted-foreground'>
+          Selected: {delivery}
+        </Typography>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Disabled group'>
+      <ShowcaseSection
+        title='Compact options'
+        description='Short labels work well for simple preferences.'
+      >
+        <RadioGroup accessibilityLabel='Appearance' defaultValue='system'>
+          <RadioGroupItem value='light' label='Light' />
+          <RadioGroupItem value='dark' label='Dark' />
+          <RadioGroupItem value='system' label='System default' />
+        </RadioGroup>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title='Disabled group'
+        description='A disabled group communicates a read-only selection.'
+      >
         <RadioGroup
           accessibilityLabel='Saved notification preference'
-          className='gap-1'
           defaultValue='email'
           disabled
         >

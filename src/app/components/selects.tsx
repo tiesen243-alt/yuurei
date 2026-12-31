@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   Select,
   SelectContent,
@@ -11,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const FRUITS = {
@@ -29,20 +29,24 @@ const FRAMEWORKS = [
   { value: 'angular', label: 'Angular' },
 ]
 
-export default function SelectScreen() {
+export default function SelectsScreen() {
   const [singleValue, setSingleValue] = React.useState('apple')
   const [multipleValue, setMultipleValue] = React.useState<string[]>([
     'apple',
     'orange',
   ])
   const [controlledValue, setControlledValue] = React.useState('react')
+  const [requiredValue, setRequiredValue] = React.useState('')
 
   return (
     <Showcase
-      title='Select'
-      description='Selection controls for choosing one or multiple options.'
+      title='Selects'
+      description='Save space with a selection surface that opens only when someone needs to make a choice.'
     >
-      <ShowcaseSection title='Single selection'>
+      <ShowcaseSection
+        title='Single selection'
+        description='Choose one value from a predefined set.'
+      >
         <Select
           value={singleValue}
           onValueChange={setSingleValue}
@@ -51,8 +55,7 @@ export default function SelectScreen() {
           <SelectTrigger>
             <SelectValue placeholder='Choose a fruit' />
           </SelectTrigger>
-
-          <SelectContent>
+          <SelectContent title='Choose a fruit'>
             {Object.entries(FRUITS).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 <Typography>{label}</Typography>
@@ -60,9 +63,15 @@ export default function SelectScreen() {
             ))}
           </SelectContent>
         </Select>
+        <Typography variant='labelSmall' className='text-muted-foreground'>
+          Selected: {singleValue}
+        </Typography>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Multiple selection'>
+      <ShowcaseSection
+        title='Multiple selection'
+        description='Select more than one value and review the result in the trigger.'
+      >
         <Select
           type='multiple'
           value={multipleValue}
@@ -72,8 +81,7 @@ export default function SelectScreen() {
           <SelectTrigger>
             <SelectValue placeholder='Choose fruits' />
           </SelectTrigger>
-
-          <SelectContent>
+          <SelectContent title='Choose fruits'>
             {Object.entries(FRUITS).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 <Typography>{label}</Typography>
@@ -83,55 +91,15 @@ export default function SelectScreen() {
         </Select>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Placeholder'>
+      <ShowcaseSection
+        title='Grouped options'
+        description='Use labels and separators to organize longer option lists.'
+      >
         <Select options={FRUITS}>
-          <SelectTrigger>
-            <SelectValue placeholder='Select your favorite fruit' />
-          </SelectTrigger>
-
-          <SelectContent>
-            {Object.entries(FRUITS).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                <Typography>{label}</Typography>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </ShowcaseSection>
-
-      <ShowcaseSection title='Controlled value'>
-        <View className='gap-2'>
-          <Select
-            value={controlledValue}
-            onValueChange={setControlledValue}
-            options={FRAMEWORKS}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder='Choose a framework' />
-            </SelectTrigger>
-
-            <SelectContent>
-              {FRAMEWORKS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  <Typography>{option.label}</Typography>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Typography variant='bodySmall' className='text-muted-foreground'>
-            Value: {controlledValue}
-          </Typography>
-        </View>
-      </ShowcaseSection>
-
-      <ShowcaseSection title='Groups'>
-        <Select>
           <SelectTrigger>
             <SelectValue placeholder='Choose a category' />
           </SelectTrigger>
-
-          <SelectContent>
+          <SelectContent title='Choose a category'>
             <SelectGroup className='gap-1'>
               <SelectLabel variant='labelMedium'>Fruits</SelectLabel>
               <SelectItem value='apple'>
@@ -163,13 +131,87 @@ export default function SelectScreen() {
         </Select>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Default value'>
+      <ShowcaseSection
+        title='Controlled value'
+        description='The selected option can be managed by the parent screen.'
+      >
+        <View className='gap-2'>
+          <Select
+            value={controlledValue}
+            onValueChange={setControlledValue}
+            options={FRAMEWORKS}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder='Choose a framework' />
+            </SelectTrigger>
+            <SelectContent title='Choose a framework'>
+              {FRAMEWORKS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  <Typography>{option.label}</Typography>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Typography variant='labelSmall' className='text-muted-foreground'>
+            Value: {controlledValue}
+          </Typography>
+        </View>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title='Default value'
+        description='Initialize the component without controlling it from the parent.'
+      >
         <Select defaultValue='banana' options={FRUITS}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
+          <SelectContent title='Choose a fruit'>
+            {Object.entries(FRUITS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                <Typography>{label}</Typography>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </ShowcaseSection>
+      <ShowcaseSection
+        title='Supporting text'
+        description='Add a short hint below the trigger without marking the field as invalid.'
+      >
+        <Select
+          options={FRUITS}
+          supportingText='Choose the fruit you would like to add.'
+        >
+          <SelectTrigger>
+            <SelectValue placeholder='Choose a fruit' />
+          </SelectTrigger>
+          <SelectContent title='Choose a fruit'>
+            {Object.entries(FRUITS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                <Typography>{label}</Typography>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </ShowcaseSection>
 
-          <SelectContent>
+      <ShowcaseSection
+        title='Validation state'
+        description='The error message and trigger styling are controlled by the errorMessage prop.'
+      >
+        <Select
+          value={requiredValue}
+          onValueChange={setRequiredValue}
+          options={FRUITS}
+          errorMessage={
+            requiredValue ? undefined : 'Choose a fruit to continue.'
+          }
+        >
+          <SelectTrigger>
+            <SelectValue placeholder='Choose a fruit' />
+          </SelectTrigger>
+          <SelectContent title='Choose a fruit'>
             {Object.entries(FRUITS).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 <Typography>{label}</Typography>
