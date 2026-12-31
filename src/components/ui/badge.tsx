@@ -9,11 +9,11 @@ import { Icon } from '@/components/ui/icon'
 import { TypographyContext } from '@/components/ui/typography'
 
 const badgeVariants = cva({
-  base: 'inline-flex h-8 w-fit shrink-0 flex-row items-center justify-center gap-1 overflow-hidden rounded-lg border px-4 py-2 focus:border-ring focus:ring-3 focus:ring-ring/50',
+  base: 'inline-flex h-8 w-fit shrink-0 flex-row items-center justify-center gap-1 overflow-hidden rounded-lg border border-transparent px-4 py-2 focus:border-ring focus:ring-3 focus:ring-ring/50',
   variants: {
     variant: {
       elevated: 'bg-card shadow-sm',
-      outlined: 'border border-border bg-transparent',
+      outlined: 'border-border bg-transparent',
     },
   },
   defaultVariants: {
