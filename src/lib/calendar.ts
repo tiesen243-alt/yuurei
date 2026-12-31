@@ -44,12 +44,10 @@ export function getCalendarDays(month: Date, weekStartsOn = 1) {
 
   const start = new Date(first.getFullYear(), first.getMonth(), 1 - offset)
 
-  return Array.from({ length: 42 }, (_, index) => 
-    new Date(
-      start.getFullYear(),
-      start.getMonth(),
-      start.getDate() + index
-    )
+  return Array.from(
+    { length: 42 },
+    (_, index) =>
+      new Date(start.getFullYear(), start.getMonth(), start.getDate() + index)
   )
 }
 

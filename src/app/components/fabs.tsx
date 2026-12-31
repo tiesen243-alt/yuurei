@@ -40,7 +40,7 @@ export default function FabsScreen() {
               >
                 {label}
               </Typography>
-              <Fab size={size} accessibilityLabel={`Create · ${  label}`}>
+              <Fab size={size} accessibilityLabel={`Create · ${label}`}>
                 <Icon as={icon} />
               </Fab>
             </View>
@@ -57,7 +57,7 @@ export default function FabsScreen() {
             <View key={variant} className='items-center gap-2'>
               <Fab
                 variant={variant}
-                accessibilityLabel={`Create · ${  label.toLowerCase()}`}
+                accessibilityLabel={`Create · ${label.toLowerCase()}`}
               >
                 <Icon as={PlusIcon} />
               </Fab>
