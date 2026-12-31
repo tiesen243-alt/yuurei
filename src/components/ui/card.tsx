@@ -45,6 +45,7 @@ function Card({
         {...props}
         data-slot='card'
         activeOpacity={0.8}
+        accessibilityRole={isPressable ? 'button' : undefined}
         className={cn(cardVariants({ variant }), className)}
       />
     </TypographyContext>
