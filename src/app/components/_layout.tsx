@@ -7,18 +7,19 @@ export default function ComponentsLayout() {
       <Stack.Screen name='accordions' options={{ title: 'Accordions' }} />
       <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />
       <Stack.Screen name='bottom-sheets' options={{ title: 'Bottom sheets' }} />
+      <Stack.Screen name='buttons' options={{ title: 'Buttons' }} />
+      <Stack.Screen name='cards' options={{ title: 'Cards' }} />
+      <Stack.Screen name='checkboxes' options={{ title: 'Checkboxes' }} />
+      <Stack.Screen name='date-pickers' options={{ title: 'Date pickers' }} />
       <Stack.Screen
         name='fabs'
         options={{ title: 'Floating action buttons' }}
       />
-      <Stack.Screen name='cards' options={{ title: 'Cards' }} />
-      <Stack.Screen name='buttons' options={{ title: 'Buttons' }} />
-      <Stack.Screen name='typography' options={{ title: 'Typography' }} />
-      <Stack.Screen name='inputs' options={{ title: 'Text fields' }} />
       <Stack.Screen name='radio-groups' options={{ title: 'Radio groups' }} />
       <Stack.Screen name='switches' options={{ title: 'Switches' }} />
-      <Stack.Screen name='checkboxes' options={{ title: 'Checkboxes' }} />
-      <Stack.Screen name='comboboxes' options={{ title: 'Comboboxes' }} />
+      <Stack.Screen name='inputs' options={{ title: 'Text fields' }} />
+      <Stack.Screen name='toasts' options={{ title: 'Toasts' }} />
+      <Stack.Screen name='typography' options={{ title: 'Typography' }} />
     </Stack>
   )
 }

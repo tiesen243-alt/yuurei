@@ -120,6 +120,7 @@ function BottomSheetContent({
   className,
   contentContainerClassName,
   snapPoints = DEFAULT_BOTTOM_SHEET_SNAP_POINTS,
+  style,
   ...props
 }: BottomSheetContentProps) {
   const ctx = useBottomSheet()
@@ -305,6 +306,7 @@ function BottomSheetContent({
 
   return (
     <Modal
+      data-slot='bottom-sheet-portal'
       visible={rendered}
       animationType='none'
       onRequestClose={() => ctx.onOpenChange(false)}
@@ -325,6 +327,7 @@ function BottomSheetContent({
         </Animated.View>
 
         <Animated.View
+          {...props}
           data-slot='bottom-sheet-content'
           accessibilityViewIsModal
           className={cn(
@@ -332,13 +335,13 @@ function BottomSheetContent({
             className
           )}
           style={[
-            props.style,
             {
               height: animatedHeight,
               width: windowWidth - (wideWindow ? 112 : 0),
               maxWidth: 640,
               paddingBottom: Math.max(insets.bottom, 16),
             },
+            style,
           ]}
         >
           <View {...panResponder.panHandlers}>

@@ -15,6 +15,8 @@ import { useEffect } from 'react'
 import { StatusBar } from 'react-native'
 import { Uniwind } from 'uniwind'
 
+import { PortalHost, PortalProvider } from '@/components/ui/portal'
+import { Toaster } from '@/components/ui/toast'
 import { useAppTheme } from '@/hooks/use-app-theme'
 import { getTheme } from '@/lib/secure-store'
 
@@ -88,11 +90,17 @@ export default function Root() {
 
   return (
     <ThemeProvider value={theme}>
-      <LucideProvider color={theme.colors.text} size={16}>
-        <App />
+      <PortalProvider>
+        <LucideProvider color={theme.colors.text} size={16}>
+          <App />
 
-        <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
-      </LucideProvider>
+          <Toaster />
+        </LucideProvider>
+
+        <PortalHost />
+      </PortalProvider>
+
+      <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
     </ThemeProvider>
   )
 }

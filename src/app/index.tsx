@@ -1,3 +1,4 @@
+// oxlint-disable react/hook-use-state
 import { PlusIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { ScrollView, View } from 'react-native'
@@ -23,14 +24,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxTrigger,
-} from '@/components/ui/combobox'
 import { Fab } from '@/components/ui/fab'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
@@ -67,12 +60,6 @@ const INITIAL_NOTES: NoteItem[] = [
   },
 ]
 
-const PROJECT_FILTERS = [
-  { label: 'All notes', value: 'all' },
-  { label: 'Project Orbit', value: 'project' },
-  { label: 'Personal', value: 'personal' },
-] as const
-
 const REMINDER_OPTIONS = [
   { value: 'none', label: 'No reminder', description: 'Keep it in your list' },
   { value: 'today', label: 'Later today', description: 'Remind me at 4:00 PM' },
@@ -83,9 +70,9 @@ export default function IndexScreen() {
   const insets = useSafeAreaInsets()
   const [notes, setNotes] = React.useState(INITIAL_NOTES)
   const [searchText, setSearchText] = React.useState('')
-  const [projectFilter, setProjectFilter] = React.useState('all')
+  const [projectFilter, _setProjectFilter] = React.useState('all')
   const [draftTitle, setDraftTitle] = React.useState('')
-  const [draftProject, setDraftProject] = React.useState('project')
+  const [draftProject, _setDraftProject] = React.useState('project')
   const [draftReminder, setDraftReminder] = React.useState('none')
   const [draftPinned, setDraftPinned] = React.useState(false)
   const [updatesEnabled, setUpdatesEnabled] = React.useState(true)
@@ -154,20 +141,6 @@ export default function IndexScreen() {
             accessibilityLabel='Search notes'
             returnKeyType='search'
           />
-
-          <Combobox options={[...PROJECT_FILTERS]}>
-            <ComboboxTrigger label='Show notes' placeholder='Select filter' />
-
-            <ComboboxContent>
-              <ComboboxInput />
-
-              <ComboboxGroup>
-                {PROJECT_FILTERS.map((filter) => (
-                  <ComboboxItem key={filter.value}>{filter.label}</ComboboxItem>
-                ))}
-              </ComboboxGroup>
-            </ComboboxContent>
-          </Combobox>
         </View>
 
         <View className='gap-3'>
@@ -303,12 +276,6 @@ export default function IndexScreen() {
             onChangeText={setDraftTitle}
             returnKeyType='done'
           />
-          {/* <Combobox */}
-          {/*   label='Notebook' */}
-          {/*   options={PROJECT_FILTERS.slice(1)} */}
-          {/*   value={draftProject} */}
-          {/*   onValueChange={setDraftProject} */}
-          {/* /> */}
           <View className='gap-2'>
             <Typography variant='titleSmall'>Reminder</Typography>
             <RadioGroup

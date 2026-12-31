@@ -1,7 +1,13 @@
 import { cn } from 'cn'
 import { ChevronDownIcon } from 'lucide-react-native'
 import * as React from 'react'
-import { Animated, Pressable, useAnimatedValue, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  useAnimatedValue,
+  View,
+} from 'react-native'
 
 import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
@@ -27,9 +33,9 @@ const AccordionItemContext =
 
 interface AccordionProps extends React.ComponentProps<typeof View> {
   defaultValue?: AccordionValue
+  value?: AccordionValue
   onValueChange?: (value: AccordionValue) => void
   type?: AccordionType
-  value?: AccordionValue
 }
 
 function Accordion({
@@ -82,17 +88,12 @@ function Accordion({
   )
 }
 
-interface AccordionItemProps extends React.ComponentProps<typeof View> {
-  disabled?: boolean
-  value: string
-}
-
 function AccordionItem({
   children,
   disabled = false,
   value,
   ...props
-}: AccordionItemProps) {
+}: React.ComponentProps<typeof View> & { value: string; disabled?: boolean }) {
   const accordion = React.use(AccordionContext)
   if (!accordion)
     throw new Error('AccordionItem must be rendered inside Accordion.')
@@ -123,8 +124,6 @@ function AccordionItem({
   )
 }
 
-type AccordionTriggerProps = React.ComponentProps<typeof Pressable>
-
 function AccordionTrigger({
   accessibilityHint,
   accessibilityLabel,
@@ -133,7 +132,7 @@ function AccordionTrigger({
   disabled,
   onPress,
   ...props
-}: AccordionTriggerProps) {
+}: React.ComponentProps<typeof Pressable>) {
   const accordion = React.use(AccordionContext)
   const item = React.use(AccordionItemContext)
   if (!accordion || !item)
@@ -195,31 +194,52 @@ function AccordionTrigger({
   )
 }
 
-type AccordionContentProps = React.ComponentProps<typeof View>
-
 function AccordionContent({
   children,
   className,
   ...props
-}: AccordionContentProps) {
+}: React.ComponentProps<typeof View>) {
   const item = React.use(AccordionItemContext)
+
   if (!item)
     throw new Error('AccordionContent must be rendered inside AccordionItem.')
-  if (!item.open) return null
+
+  const [contentHeight, setContentHeight] = React.useState(0)
+  const height = useAnimatedValue(0)
+
+  React.useEffect(() => {
+    Animated.timing(height, {
+      toValue: item.open ? contentHeight : 0,
+      duration: 250,
+      // oxlint-disable-next-line typescript/unbound-method
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start()
+  }, [item.open, contentHeight, height])
 
   return (
-    <View
+    <Animated.View
       {...props}
       data-slot='accordion-content'
-      className={cn('px-4 pb-4', className)}
+      style={{ height }}
+      className={cn('overflow-hidden', className)}
       accessibilityLiveRegion='polite'
     >
-      {typeof children === 'string' ? (
-        <Typography className='text-muted-foreground'>{children}</Typography>
-      ) : (
-        children
-      )}
-    </View>
+      <View
+        className='absolute right-0 left-0 px-4 pb-4'
+        onLayout={(event) => {
+          const measuredHeight = event.nativeEvent.layout.height
+          if (measuredHeight > 0 && measuredHeight !== contentHeight)
+            setContentHeight(measuredHeight)
+        }}
+      >
+        {typeof children === 'string' ? (
+          <Typography className='text-muted-foreground'>{children}</Typography>
+        ) : (
+          children
+        )}
+      </View>
+    </Animated.View>
   )
 }
 

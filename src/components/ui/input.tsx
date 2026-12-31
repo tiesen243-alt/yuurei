@@ -122,6 +122,8 @@ function Input({
 
   placeholderTextColor: _,
   placeholderTextColorClassName: __,
+
+  ref,
   ...props
 }: InputProps) {
   const [focused, setFocused] = React.useState(false)
@@ -157,7 +159,7 @@ function Input({
   const iconClasName = invalid ? 'text-destructive' : 'text-muted-foreground'
 
   return (
-    <View className='w-full gap-1'>
+    <View ref={ref} className='w-full gap-1'>
       <View
         className={cn(
           inputVariants({ variant, focused, invalid, disabled }),

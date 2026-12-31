@@ -166,7 +166,7 @@ function Button({
           data-slot='button'
           activeOpacity={0.8}
           className={cn(buttonVariants({ variant, size, shape }), className)}
-          style={[style, { borderRadius: animatedBorderRadius }]}
+          style={[{ borderRadius: animatedBorderRadius }, style]}
 
           onPressIn={handlePressIn}
           onPressOut={handlePressOut}

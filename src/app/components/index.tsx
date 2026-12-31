@@ -40,9 +40,9 @@ const COMPONENTS = [
     href: '/components/checkboxes',
   },
   {
-    name: 'Comboboxes',
-    description: 'Material 3 Expressive dropdown selection fields',
-    href: '/components/comboboxes' as const,
+    name: 'Date pickers',
+    description: 'Material 3 Expressive date, time and range selection',
+    href: '/components/date-pickers' as const,
   },
   {
     name: 'Floating action buttons',
@@ -63,6 +63,11 @@ const COMPONENTS = [
     name: 'Text fields',
     description: 'Material 3 Expressive input styles and states',
     href: '/components/inputs',
+  },
+  {
+    name: 'Toasts',
+    description: 'Material 3 Expressive brief notifications',
+    href: '/components/toasts',
   },
   {
     name: 'Typography',
