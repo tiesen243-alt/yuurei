@@ -202,6 +202,10 @@ function Button({
         onPressOut={handlePressOut}
 
         accessibilityRole={accessibilityRole}
+        accessibilityLabel={
+          props.accessibilityLabel ??
+          (typeof children === 'string' ? children : undefined)
+        }
         accessibilityState={{
           ...accessibilityState,
           ...(disabled === undefined ? {} : { disabled }),
