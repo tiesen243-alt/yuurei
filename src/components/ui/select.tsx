@@ -29,6 +29,7 @@ interface SelectContextValue {
   onOpenChange: (value: boolean) => void
   options?: Record<string, string> | { value: string; label: string }[]
   errorMessage?: string
+  supportingText?: string
 }
 
 const SelectContext = React.createContext<SelectContextValue | null>(null)
@@ -61,6 +62,7 @@ function Select<TType extends SelectType = 'single'>({
   onValueChange,
   options,
   errorMessage,
+  supportingText,
   ...props
 }: SelectProps<TType>) {
   const [isOpen, setIsOpen] = React.useState(false)
@@ -89,8 +91,9 @@ function Select<TType extends SelectType = 'single'>({
       onOpenChange: setIsOpen,
       options,
       errorMessage,
+      supportingText,
     }),
-    [type, value, handleChange, isOpen, options, errorMessage]
+    [type, value, handleChange, isOpen, options, errorMessage, supportingText]
   )
 
   return (
@@ -113,8 +116,9 @@ function SelectTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  const { errorMessage } = useSelect()
+  const { errorMessage, supportingText } = useSelect()
   const invalid = Boolean(errorMessage)
+  const helperText = errorMessage ?? supportingText
 
   return (
     <View className='w-full gap-1'>
@@ -129,7 +133,7 @@ function SelectTrigger({
           invalid && 'border border-destructive',
           className
         )}
-        accessibilityHint={props.accessibilityHint ?? errorMessage}
+        accessibilityHint={props.accessibilityHint ?? errorMessage ?? supportingText}
         accessibilityState={{
           ...props.accessibilityState,
           ...(invalid ? { invalid: true } : {}),
@@ -143,9 +147,12 @@ function SelectTrigger({
         />
       </BottomSheetTrigger>
 
-      {errorMessage ? (
-        <Typography variant='bodySmall' className='text-destructive'>
-          {errorMessage}
+      {helperText ? (
+        <Typography
+          variant='bodySmall'
+          className={errorMessage ? 'text-destructive' : ''}
+        >
+          {helperText}
         </Typography>
       ) : null}
     </View>
