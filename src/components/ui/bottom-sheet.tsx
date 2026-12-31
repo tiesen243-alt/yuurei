@@ -395,18 +395,12 @@ function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
   )
 }
 
-interface BottomSheetTitleProps extends Omit<
-  React.ComponentProps<typeof Typography>,
-  'variant'
-> {}
-
-function BottomSheetTitle({ ...props }: BottomSheetTitleProps) {
+function BottomSheetTitle({
+  variant = 'titleLarge',
+  ...props
+}: React.ComponentProps<typeof Typography>) {
   return (
-    <Typography
-      {...props}
-      data-slot='bottom-sheet-title'
-      variant='titleLarge'
-    />
+    <Typography {...props} data-slot='bottom-sheet-title' variant={variant} />
   )
 }
 

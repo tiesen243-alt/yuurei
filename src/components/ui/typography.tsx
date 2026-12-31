@@ -62,4 +62,4 @@ function Typography({
 }
 
 export { TypographyContext }
-export { Typography, typographyVariants as TYPOGRAPHY_VARIANTS }
+export { Typography, typographyVariants }

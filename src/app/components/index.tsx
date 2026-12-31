@@ -41,8 +41,9 @@ const COMPONENTS = [
   },
   {
     name: 'Date pickers',
-    description: 'Material 3 Expressive date, time and range selection',
-    href: '/components/date-pickers' as const,
+    description:
+      'Select dates, times, date and time combinations, or date ranges',
+    href: '/components/date-pickers',
   },
   {
     name: 'Floating action buttons',
@@ -53,6 +54,17 @@ const COMPONENTS = [
     name: 'Radio groups',
     description: 'Material 3 single-choice selection controls',
     href: '/components/radio-groups',
+  },
+  {
+    name: 'Selects',
+    description: 'Selection controls for choosing one or multiple options',
+    href: '/components/selects',
+  },
+  {
+    name: 'Separators',
+    description:
+      'Visual dividers for separating content and organizing layouts',
+    href: '/components/separators',
   },
   {
     name: 'Switches',

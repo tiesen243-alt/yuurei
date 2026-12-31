@@ -16,6 +16,8 @@ export default function ComponentsLayout() {
         options={{ title: 'Floating action buttons' }}
       />
       <Stack.Screen name='radio-groups' options={{ title: 'Radio groups' }} />
+      <Stack.Screen name='selects' options={{ title: 'Selects' }} />
+      <Stack.Screen name='separators' options={{ title: 'Separators' }} />
       <Stack.Screen name='switches' options={{ title: 'Switches' }} />
       <Stack.Screen name='inputs' options={{ title: 'Text fields' }} />
       <Stack.Screen name='toasts' options={{ title: 'Toasts' }} />

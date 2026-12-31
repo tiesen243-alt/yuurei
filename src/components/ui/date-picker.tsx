@@ -72,8 +72,7 @@ const DatePickerContext = React.createContext<DatePickerContextValue | null>(
 
 function useDatePicker() {
   const context = React.useContext(DatePickerContext)
-  if (!context)
-    throw new Error('DatePicker components must be used inside DatePicker.')
+  if (!context) throw new Error('useDatePicker must be used inside DatePicker.')
   return context
 }
 
@@ -184,7 +183,7 @@ interface DatePickerProps extends Partial<
 
 function DatePicker({
   mode = 'date',
-  value: controlledValue,
+  value: valueProp,
   defaultValue,
   onValueChange,
   min,
@@ -201,8 +200,8 @@ function DatePicker({
   const [internalValue, setInternalValue] =
     React.useState<DatePickerValue>(initialValue)
 
-  const isControlled = controlledValue !== undefined
-  const value = isControlled ? controlledValue : internalValue
+  const isControlled = valueProp !== undefined
+  const value = isControlled ? valueProp : internalValue
 
   const [open, setOpen] = React.useState(false)
   const [selection, setSelection] = React.useState<Selection>(() => ({

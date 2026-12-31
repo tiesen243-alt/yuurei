@@ -46,7 +46,7 @@ function formatRange(value?: DateRange) {
   return `${value.from.toLocaleDateString()} – ${value.to.toLocaleDateString()}`
 }
 
-export default function DatePickerScreen() {
+export default function DatePickersScreen() {
   // oxlint-disable-next-line react/hook-use-state
   const [today] = React.useState(() => new Date())
 
