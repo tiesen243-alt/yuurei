@@ -54,6 +54,7 @@ interface DatePickerContextValue {
   disabled: boolean
   mode: DatePickerMode
   errorMessage?: string
+  supportingText?: string
 
   canConfirm: boolean
   rangeTarget: RangeTarget
@@ -174,7 +175,7 @@ function getDayState(day: Date, value?: Date, range?: DateRange) {
 interface DatePickerProps extends Partial<
   Pick<
     DatePickerContextValue,
-    'mode' | 'value' | 'min' | 'max' | 'locale' | 'disabled'
+    'mode' | 'value' | 'min' | 'max' | 'locale' | 'disabled' | 'supportingText'
   >
 > {
   defaultValue?: DatePickerValue
@@ -193,6 +194,7 @@ function DatePicker({
   locale = 'en-US',
   disabled = false,
   errorMessage,
+  supportingText,
   children,
 }: DatePickerProps) {
   // oxlint-disable-next-line react/hook-use-state
@@ -279,6 +281,7 @@ function DatePicker({
       disabled,
       mode,
       errorMessage,
+      supportingText,
       canConfirm,
       rangeTarget: selection.rangeTarget,
       month,
@@ -300,6 +303,7 @@ function DatePicker({
       disabled,
       mode,
       errorMessage,
+      supportingText,
       canConfirm,
       selection.rangeTarget,
       month,
@@ -328,8 +332,15 @@ function DatePickerTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  const { mode, disabled, errorMessage, handleOpenChange } = useDatePicker()
+  const {
+    mode,
+    disabled,
+    errorMessage,
+    supportingText,
+    handleOpenChange,
+  } = useDatePicker()
   const invalid = Boolean(errorMessage)
+  const helperText = errorMessage ?? supportingText
 
   const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
 
@@ -347,7 +358,7 @@ function DatePickerTrigger({
           invalid && 'border border-destructive',
           className
         )}
-        accessibilityHint={props.accessibilityHint ?? errorMessage}
+        accessibilityHint={props.accessibilityHint ?? errorMessage ?? supportingText}
         accessibilityState={{
           ...props.accessibilityState,
           ...(invalid ? { invalid: true } : {}),
@@ -362,9 +373,12 @@ function DatePickerTrigger({
         />
       </BottomSheetTrigger>
 
-      {errorMessage ? (
-        <Typography variant='bodySmall' className='text-destructive'>
-          {errorMessage}
+      {helperText ? (
+        <Typography
+          variant='bodySmall'
+          className={errorMessage ? 'text-destructive' : ''}
+        >
+          {helperText}
         </Typography>
       ) : null}
     </View>
