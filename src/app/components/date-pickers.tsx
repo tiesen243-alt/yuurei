@@ -77,6 +77,7 @@ export default function DatePickersScreen() {
         <View className='gap-3'>
           <DatePicker
             mode='date'
+            supportingText='Choose the day you would like to schedule.'
             value={date}
             onValueChange={(value) =>
               setDate(value instanceof Date ? value : undefined)
