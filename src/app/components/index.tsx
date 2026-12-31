@@ -12,17 +12,23 @@ const COMPONENTS = [
   {
     name: 'Accordions',
     description: 'Expandable groups for related information',
-    href: '/components/accordions' as const,
+    href: '/components/accordions',
   },
   {
     name: 'Avatars',
     description: 'Material 3 Expressive images and fallback initials',
-    href: '/components/avatars' as const,
+    href: '/components/avatars',
+  },
+  {
+    name: 'Badges',
+    description:
+      'Material 3 Expressive badges for displaying compact status and metadata',
+    href: '/components/badges',
   },
   {
     name: 'Bottom sheets',
     description: 'Material 3 Expressive modal surfaces',
-    href: '/components/bottom-sheets' as const,
+    href: '/components/bottom-sheets',
   },
   {
     name: 'Buttons',

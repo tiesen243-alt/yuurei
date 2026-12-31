@@ -6,6 +6,7 @@ export default function ComponentsLayout() {
       <Stack.Screen name='index' options={{ title: 'Components' }} />
       <Stack.Screen name='accordions' options={{ title: 'Accordions' }} />
       <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />
+      <Stack.Screen name='badges' options={{ title: 'Badges' }} />
       <Stack.Screen name='bottom-sheets' options={{ title: 'Bottom sheets' }} />
       <Stack.Screen name='buttons' options={{ title: 'Buttons' }} />
       <Stack.Screen name='cards' options={{ title: 'Cards' }} />

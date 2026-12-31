@@ -1,13 +1,13 @@
 import type { VariantProps } from 'cva'
+import type { LucideIcon } from 'lucide-react-native'
 import type { GestureResponderEvent } from 'react-native'
 
 import { cn } from 'cn'
 import { cva } from 'cva'
-import { LucideProvider } from 'lucide-react-native'
 import * as React from 'react'
 import { Animated, TouchableOpacity, useAnimatedValue } from 'react-native'
-import { useResolveClassNames } from 'uniwind'
 
+import { Icon } from '@/components/ui/icon'
 import { Typography, TypographyContext } from '@/components/ui/typography'
 
 const buttonVariants = cva({
@@ -31,7 +31,22 @@ const buttonVariants = cva({
       round: '',
       square: '',
     },
+    startIcon: { true: '', false: '' },
+    endIcon: { true: '', false: '' },
   },
+  compoundVariants: [
+    { size: 'xs', startIcon: true, className: 'pl-2' },
+    { size: 'sm', startIcon: true, className: 'pl-3' },
+    { size: 'md', startIcon: true, className: 'pl-4' },
+    { size: 'lg', startIcon: true, className: 'pl-8' },
+    { size: 'xl', startIcon: true, className: 'pl-10' },
+
+    { size: 'xs', endIcon: true, className: 'pr-2' },
+    { size: 'sm', endIcon: true, className: 'pr-3' },
+    { size: 'md', endIcon: true, className: 'pr-4' },
+    { size: 'lg', endIcon: true, className: 'pr-8' },
+    { size: 'xl', endIcon: true, className: 'pr-10' },
+  ],
   defaultVariants: {
     variant: 'filled',
     size: 'sm',
@@ -46,7 +61,7 @@ const buttonTextVariants = cva({
       elevated: 'text-primary',
       filled: 'text-primary-foreground',
       tonal: 'text-secondary-foreground',
-      outlined: 'text-primary',
+      outlined: 'text-foreground',
       text: 'text-primary',
     },
     size: {
@@ -98,7 +113,10 @@ const BUTTON_ICON_SIZES = {
 interface ButtonProps
   extends
     React.ComponentProps<typeof TouchableOpacity>,
-    VariantProps<typeof buttonVariants> {}
+    Omit<VariantProps<typeof buttonVariants>, 'startIcon' | 'endIcon'> {
+  startIcon?: LucideIcon
+  endIcon?: LucideIcon
+}
 
 function Button({
   variant = 'filled',
@@ -114,11 +132,11 @@ function Button({
   accessibilityState,
   disabled,
 
+  startIcon,
+  endIcon,
   children,
   ...props
 }: ButtonProps) {
-  const textClassName = cn(buttonTextVariants({ variant, size }))
-  const { color } = useResolveClassNames(textClassName) as { color: string }
   const restingRadius =
     shape === 'round' ? BUTTON_HEIGHTS[size] / 2 : BUTTON_SQUARE_RADII[size]
   const animatedBorderRadius = useAnimatedValue(restingRadius)
@@ -159,32 +177,43 @@ function Button({
   )
 
   return (
-    <TypographyContext value={textClassName}>
-      <LucideProvider color={color} size={BUTTON_ICON_SIZES[size]}>
-        <TouchableOpacity
-          {...props}
-          data-slot='button'
-          activeOpacity={0.8}
-          className={cn(buttonVariants({ variant, size, shape }), className)}
-          style={[{ borderRadius: animatedBorderRadius }, style]}
+    <TypographyContext value={cn(buttonTextVariants({ variant, size }))}>
+      <TouchableOpacity
+        {...props}
+        data-slot='button'
+        activeOpacity={0.8}
+        className={cn(
+          buttonVariants({
+            variant,
+            size,
+            shape,
+            startIcon: !!startIcon,
+            endIcon: !!endIcon,
+          }),
+          className
+        )}
+        style={[{ borderRadius: animatedBorderRadius }, style]}
 
-          onPressIn={handlePressIn}
-          onPressOut={handlePressOut}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
 
-          accessibilityRole={accessibilityRole}
-          accessibilityState={{
-            ...accessibilityState,
-            ...(disabled === undefined ? {} : { disabled }),
-          }}
-          disabled={disabled}
-        >
-          {typeof children === 'string' ? (
-            <Typography>{children}</Typography>
-          ) : (
-            children
-          )}
-        </TouchableOpacity>
-      </LucideProvider>
+        accessibilityRole={accessibilityRole}
+        accessibilityState={{
+          ...accessibilityState,
+          ...(disabled === undefined ? {} : { disabled }),
+        }}
+        disabled={disabled}
+      >
+        {startIcon && <Icon as={startIcon} size={BUTTON_ICON_SIZES[size]} />}
+
+        {typeof children === 'string' ? (
+          <Typography>{children}</Typography>
+        ) : (
+          children
+        )}
+
+        {endIcon && <Icon as={endIcon} size={BUTTON_ICON_SIZES[size]} />}
+      </TouchableOpacity>
     </TypographyContext>
   )
 }

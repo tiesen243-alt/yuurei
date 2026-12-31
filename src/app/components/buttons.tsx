@@ -82,13 +82,11 @@ export default function ButtonsScreen() {
 
       <ShowcaseSection title='Icons'>
         <View className='flex-row flex-wrap items-center gap-3'>
-          <Button variant='filled'>
-            <ArrowLeftIcon />
-            <Typography>Previous</Typography>
+          <Button variant='filled' startIcon={ArrowLeftIcon}>
+            Previous
           </Button>
-          <Button variant='outlined'>
-            <Typography>Next</Typography>
-            <ArrowRightIcon />
+          <Button variant='outlined' endIcon={ArrowRightIcon}>
+            Next
           </Button>
         </View>
       </ShowcaseSection>
