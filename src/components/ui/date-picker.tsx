@@ -480,6 +480,10 @@ const CalendarDay = ({
     variant={isSelected ? 'filled' : 'text'}
     shape='square'
     disabled={disabled}
+    accessibilityLabel={new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'full',
+    }).format(day)}
+    accessibilityState={{ selected: isSelected }}
     onPress={() => onSelect(day)}
     className={cn(
       'flex-1',
@@ -541,6 +545,7 @@ function DatePickerCalendar({
         <Button
           variant='tonal'
           shape='round'
+          accessibilityLabel='Previous month'
           disabled={!canGoPrevious}
           onPress={() => handleMonthChange(addMonths(month, -1))}
         >
@@ -552,6 +557,7 @@ function DatePickerCalendar({
         <Button
           variant='tonal'
           shape='round'
+          accessibilityLabel='Next month'
           disabled={!canGoNext}
           onPress={() => handleMonthChange(addMonths(month, 1))}
         >
@@ -609,11 +615,21 @@ function DatePickerDate({
 
 function TimeColumn({
   value,
+  label,
   onStep,
-}: Readonly<{ value: number; onStep: (amount: number) => void }>) {
+}: Readonly<{
+  value: number
+  label: string
+  onStep: (amount: number) => void
+}>) {
   return (
     <View className='items-center gap-3'>
-      <Button variant='tonal' shape='square' onPress={() => onStep(1)}>
+      <Button
+        variant='tonal'
+        shape='square'
+        accessibilityLabel={`Increase ${label}`}
+        onPress={() => onStep(1)}
+      >
         <Icon as={PlusIcon} />
       </Button>
 
@@ -621,7 +637,12 @@ function TimeColumn({
         {String(value).padStart(2, '0')}
       </Typography>
 
-      <Button variant='tonal' shape='square' onPress={() => onStep(-1)}>
+      <Button
+        variant='tonal'
+        shape='square'
+        accessibilityLabel={`Decrease ${label}`}
+        onPress={() => onStep(-1)}
+      >
         <Icon as={MinusIcon} />
       </Button>
     </View>
@@ -652,6 +673,7 @@ function DatePickerTime({
       <View className='flex-row items-center justify-center gap-6 py-4'>
         <TimeColumn
           value={value.getHours()}
+          label='hour'
           onStep={(amount) => updateTime('hours', amount)}
         />
 
@@ -661,6 +683,7 @@ function DatePickerTime({
 
         <TimeColumn
           value={value.getMinutes()}
+          label='minute'
           onStep={(amount) => updateTime('minutes', amount)}
         />
       </View>
@@ -681,6 +704,7 @@ function RangeField({
       shape='square'
       size='md'
       className='flex-1 flex-col items-start gap-0.5'
+      accessibilityState={{ selected: rangeTarget === target }}
       onPress={() => setRangeTarget(target)}
     >
       <Typography variant='labelMedium' className='text-muted-foreground'>
