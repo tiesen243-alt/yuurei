@@ -176,6 +176,27 @@ export default function SelectsScreen() {
         </Select>
       </ShowcaseSection>
       <ShowcaseSection
+        title='Supporting text'
+        description='Add a short hint below the trigger without marking the field as invalid.'
+      >
+        <Select
+          options={FRUITS}
+          supportingText='Choose the fruit you would like to add.'
+        >
+          <SelectTrigger>
+            <SelectValue placeholder='Choose a fruit' />
+          </SelectTrigger>
+          <SelectContent title='Choose a fruit'>
+            {Object.entries(FRUITS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                <Typography>{label}</Typography>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </ShowcaseSection>
+
+      <ShowcaseSection
         title='Validation state'
         description='The error message and trigger styling are controlled by the errorMessage prop.'
       >
