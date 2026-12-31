@@ -133,7 +133,9 @@ function SelectTrigger({
           invalid && 'border border-destructive',
           className
         )}
-        accessibilityHint={props.accessibilityHint ?? errorMessage ?? supportingText}
+        accessibilityHint={
+          props.accessibilityHint ?? errorMessage ?? supportingText
+        }
         accessibilityState={{
           ...props.accessibilityState,
           ...(invalid ? { invalid: true } : {}),
