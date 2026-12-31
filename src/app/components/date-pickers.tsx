@@ -49,6 +49,7 @@ export default function DatePickersScreen() {
   const [today] = React.useState(() => new Date())
   const [date, setDate] = React.useState<Date>()
   const [time, setTime] = React.useState<Date>()
+  const [steppedTime, setSteppedTime] = React.useState<Date>()
   const [datetime, setDatetime] = React.useState<Date>()
   const [range, setRange] = React.useState<DateRange>()
   const [controlledDate, setControlledDate] = React.useState(today)
@@ -127,6 +128,43 @@ export default function DatePickersScreen() {
                 : 'Not selected'
             }
           />
+        </View>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title='Time intervals'
+        description='Use step to control the time increment. Steps of 60 seconds or more hide the seconds column.'
+      >
+        <View className='gap-3'>
+          <DatePicker
+            mode='time'
+            step={300}
+            value={steppedTime}
+            onValueChange={(value) =>
+              setSteppedTime(value instanceof Date ? value : undefined)
+            }
+          >
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select time in 5-minute steps' />
+            </DatePickerTrigger>
+            <DatePickerContent>
+              <DatePickerTime title='Choose a time (5-minute steps)' />
+            </DatePickerContent>
+          </DatePicker>
+          <ValueDisplay
+            label='SELECTED TIME · 5-MINUTE STEPS'
+            value={
+              steppedTime
+                ? steppedTime.toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })
+                : 'Not selected'
+            }
+          />
+          <Typography variant='bodySmall' className='text-muted-foreground'>
+            Try step={300} for 5-minute increments, or step={30} to show seconds with 30-second increments.
+          </Typography>
         </View>
       </ShowcaseSection>
 
