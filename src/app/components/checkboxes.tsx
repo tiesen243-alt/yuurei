@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 export default function CheckboxesScreen() {

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   Accordion,
   AccordionContent,
@@ -8,7 +9,6 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { Separator } from '@/components/ui/separator'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Switch } from '@/components/ui/switch'
 import { Typography } from '@/components/ui/typography'
 

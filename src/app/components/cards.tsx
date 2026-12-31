@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon, MoreHorizontalIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,7 +13,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const CARD_VARIANTS = ['elevated', 'filled', 'outlined'] as const
@@ -35,7 +35,10 @@ export default function CardsScreen() {
                   <Badge variant='outlined'>
                     <Typography>{variant}</Typography>
                   </Badge>
-                  <Icon as={MoreHorizontalIcon} className='text-muted-foreground' />
+                  <Icon
+                    as={MoreHorizontalIcon}
+                    className='text-muted-foreground'
+                  />
                 </View>
                 <CardTitle>A little room to think</CardTitle>
                 <CardDescription>
@@ -45,13 +48,15 @@ export default function CardsScreen() {
 
               <CardContent>
                 <Typography variant='bodyMedium'>
-                  Related details belong together in a clear, contained
-                  surface.
+                  Related details belong together in a clear, contained surface.
                 </Typography>
               </CardContent>
 
               <CardFooter className='justify-between'>
-                <Typography variant='labelSmall' className='text-muted-foreground'>
+                <Typography
+                  variant='labelSmall'
+                  className='text-muted-foreground'
+                >
                   Updated just now
                 </Typography>
                 <Button variant='text' size='xs' endIcon={ArrowUpRightIcon}>

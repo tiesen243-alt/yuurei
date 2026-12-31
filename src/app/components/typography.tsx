@@ -1,6 +1,6 @@
 import { View } from 'react-native'
 
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const TYPOGRAPHY_ROLES = [

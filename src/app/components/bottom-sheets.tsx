@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   BottomSheet,
   BottomSheetContent,
@@ -11,7 +12,6 @@ import {
   BottomSheetTrigger,
 } from '@/components/ui/bottom-sheet'
 import { Button } from '@/components/ui/button'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 export default function BottomSheetsScreen() {
@@ -46,7 +46,10 @@ export default function BottomSheetsScreen() {
 
               <View className='gap-2 rounded-2xl bg-secondary p-4'>
                 <Typography variant='titleSmall'>Project link</Typography>
-                <Typography variant='bodySmall' className='text-muted-foreground'>
+                <Typography
+                  variant='bodySmall'
+                  className='text-muted-foreground'
+                >
                   yuurei.app/projects/aurora
                 </Typography>
               </View>
@@ -73,10 +76,7 @@ export default function BottomSheetsScreen() {
         title='Information sheet'
         description='A sheet can also hold a short overview and a clear acknowledgement.'
       >
-        <BottomSheet
-          open={detailsVisible}
-          onOpenChange={setDetailsVisible}
-        >
+        <BottomSheet open={detailsVisible} onOpenChange={setDetailsVisible}>
           <BottomSheetTrigger variant='tonal' size='md'>
             View project details
           </BottomSheetTrigger>
@@ -88,13 +88,19 @@ export default function BottomSheetsScreen() {
               </BottomSheetDescription>
             </BottomSheetHeader>
             <View className='gap-1'>
-              <Typography variant='labelMedium' className='text-muted-foreground'>
+              <Typography
+                variant='labelMedium'
+                className='text-muted-foreground'
+              >
                 MEMBERS
               </Typography>
               <Typography variant='bodyLarge'>6 collaborators</Typography>
             </View>
             <View className='gap-1'>
-              <Typography variant='labelMedium' className='text-muted-foreground'>
+              <Typography
+                variant='labelMedium'
+                className='text-muted-foreground'
+              >
                 CREATED
               </Typography>
               <Typography variant='bodyLarge'>January 2027</Typography>

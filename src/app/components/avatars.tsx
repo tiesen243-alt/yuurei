@@ -1,12 +1,8 @@
 import { View } from 'react-native'
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from '@/components/ui/avatar'
+import { Showcase, ShowcaseSection } from '@/components/showcase'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 export default function AvatarsScreen() {

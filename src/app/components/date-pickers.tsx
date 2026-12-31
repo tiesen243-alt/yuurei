@@ -3,6 +3,7 @@ import { View } from 'react-native'
 
 import type { DateRange } from '@/lib/calendar'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Button } from '@/components/ui/button'
 import {
   DatePicker,
@@ -11,8 +12,8 @@ import {
   DatePickerDateRange,
   DatePickerTime,
   DatePickerTrigger,
+  DatePickerValue,
 } from '@/components/ui/date-picker'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 function ValueDisplay({
@@ -38,14 +39,13 @@ function formatValue(value?: Date) {
 
 function formatRange(value?: DateRange) {
   if (!value?.from) return 'Not selected'
-  if (!value.to) return value.from.toLocaleDateString() + ' – ...'
+  if (!value.to) return `${value.from.toLocaleDateString()} – ...`
 
-  return (
-    value.from.toLocaleDateString() + ' – ' + value.to.toLocaleDateString()
-  )
+  return `${value.from.toLocaleDateString()} – ${value.to.toLocaleDateString()}`
 }
 
 export default function DatePickersScreen() {
+  // oxlint-disable-next-line react/hook-use-state
   const [today] = React.useState(() => new Date())
   const [date, setDate] = React.useState<Date>()
   const [time, setTime] = React.useState<Date>()
@@ -82,7 +82,9 @@ export default function DatePickersScreen() {
               setDate(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select a date' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a date' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate title='Choose a date' />
             </DatePickerContent>
@@ -106,7 +108,9 @@ export default function DatePickersScreen() {
               setTime(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select a time' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a time' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerTime title='Choose a time' />
             </DatePickerContent>
@@ -137,7 +141,10 @@ export default function DatePickersScreen() {
               setDatetime(value instanceof Date ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select date and time' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select date and time' />
+            </DatePickerTrigger>
+
             <DatePickerContent>
               <DatePickerDate title='Choose a date' />
               <DatePickerTime title='Choose a time' />
@@ -162,7 +169,9 @@ export default function DatePickersScreen() {
               setRange(value && !(value instanceof Date) ? value : undefined)
             }
           >
-            <DatePickerTrigger placeholder='Select a date range' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Select a date range' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDateRange title='Choose a date range' />
             </DatePickerContent>
@@ -218,7 +227,9 @@ export default function DatePickersScreen() {
         description='Dates before or after the allowed range cannot be selected.'
       >
         <DatePicker mode='date' min={minDate} max={maxDate}>
-          <DatePickerTrigger placeholder='Select within the allowed range' />
+          <DatePickerTrigger>
+            <DatePickerValue placeholder='Select within the allowed range' />
+          </DatePickerTrigger>
           <DatePickerContent>
             <DatePickerDate title='Available dates' />
           </DatePickerContent>
@@ -247,7 +258,9 @@ export default function DatePickersScreen() {
           </DatePicker>
 
           <DatePicker mode='date' disabled>
-            <DatePickerTrigger placeholder='Disabled date picker' />
+            <DatePickerTrigger>
+              <DatePickerValue placeholder='Disabled date picker' />
+            </DatePickerTrigger>
             <DatePickerContent>
               <DatePickerDate />
             </DatePickerContent>

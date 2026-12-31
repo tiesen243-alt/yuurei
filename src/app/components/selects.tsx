@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   Select,
   SelectContent,
@@ -11,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const FRUITS = {
@@ -94,7 +94,7 @@ export default function SelectsScreen() {
         title='Grouped options'
         description='Use labels and separators to organize longer option lists.'
       >
-        <Select>
+        <Select options={FRUITS}>
           <SelectTrigger>
             <SelectValue placeholder='Choose a category' />
           </SelectTrigger>

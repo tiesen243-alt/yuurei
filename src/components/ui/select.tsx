@@ -34,11 +34,7 @@ const SelectContext = React.createContext<SelectContextValue | null>(null)
 
 const useSelect = () => {
   const context = React.use(SelectContext)
-
-  if (!context) {
-    throw new Error('Select components must be used inside Select.')
-  }
-
+  if (!context) throw new Error('useSelect must be used inside Select')
   return context
 }
 
@@ -76,10 +72,7 @@ function Select<TType extends SelectType = 'single'>({
 
   const handleChange = React.useCallback(
     (nextValue: SelectValueType) => {
-      if (!isControlled) {
-        setInternalValue(nextValue)
-      }
-
+      if (!isControlled) setInternalValue(nextValue)
       onValueChange?.(nextValue as never)
     },
     [isControlled, onValueChange]
@@ -110,8 +103,9 @@ function Select<TType extends SelectType = 'single'>({
 }
 
 function SelectTrigger({
-  variant = 'tonal',
+  variant = 'outlined',
   shape = 'square',
+  size = 'md',
   className,
   children,
   ...props
@@ -122,11 +116,12 @@ function SelectTrigger({
       data-slot='select-trigger'
       variant={variant}
       shape={shape}
+      size={size}
       className={cn('justify-between', className)}
     >
       {children}
 
-      <Icon as={ChevronDownIcon} />
+      <Icon as={ChevronDownIcon} className='text-muted-foreground' />
     </BottomSheetTrigger>
   )
 }
@@ -137,9 +132,10 @@ function SelectValue({
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { value, options } = useSelect()
 
+  const isUnselected = !value || (Array.isArray(value) && value.length === 0)
+
   const displayedText = React.useMemo(() => {
-    if (!value || (Array.isArray(value) && value.length === 0))
-      return placeholder
+    if (isUnselected) return placeholder
 
     const optionMap: Record<string, string> = {}
 
@@ -149,10 +145,14 @@ function SelectValue({
 
     const values = Array.isArray(value) ? value : [value]
     return values.map((item) => optionMap[item] ?? item).join(', ')
-  }, [value, options, placeholder])
+  }, [isUnselected, value, options, placeholder])
 
   return (
-    <Typography {...props} data-slot='select-value'>
+    <Typography
+      {...props}
+      data-slot='select-value'
+      className={isUnselected ? 'text-muted-foreground' : ''}
+    >
       {displayedText}
     </Typography>
   )
@@ -196,8 +196,6 @@ function SelectItem({
     : value === itemValue
 
   const handlePress = (event: GestureResponderEvent) => {
-    onPress?.(event)
-
     if (type === 'multiple') {
       const currentValue = Array.isArray(value) ? value : []
       const nextValue = isSelected
@@ -209,6 +207,7 @@ function SelectItem({
 
     onValueChange(itemValue)
     onOpenChange(false)
+    onPress?.(event)
   }
 
   return (
@@ -219,10 +218,9 @@ function SelectItem({
       shape={shape}
       className={cn('justify-between', className)}
       onPress={handlePress}
+      endIcon={isSelected ? CheckIcon : undefined}
     >
       {children}
-
-      {isSelected && <Icon as={CheckIcon} size={16} />}
     </Button>
   )
 }

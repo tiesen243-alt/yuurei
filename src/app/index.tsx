@@ -1,8 +1,4 @@
-import {
-  PlusIcon,
-  SearchIcon,
-  SparklesIcon,
-} from 'lucide-react-native'
+import { PlusIcon, SearchIcon, SparklesIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -13,11 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import {
   BottomSheet,
@@ -42,6 +34,7 @@ import {
   DatePickerContent,
   DatePickerDate,
   DatePickerTrigger,
+  DatePickerValue,
 } from '@/components/ui/date-picker'
 import { Fab } from '@/components/ui/fab'
 import { Icon } from '@/components/ui/icon'
@@ -142,13 +135,16 @@ export default function IndexScreen() {
     return date
   })
 
-  const dateLabel = new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  })
-    .format(new Date())
-    .toUpperCase()
+  // oxlint-disable-next-line react/hook-use-state
+  const [dateLabel] = React.useState(() =>
+    new Intl.DateTimeFormat('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+    })
+      .format(new Date())
+      .toUpperCase()
+  )
 
   const completedCount = tasks.filter((task) => task.completed).length
   const progress = Math.round(
@@ -156,24 +152,17 @@ export default function IndexScreen() {
   )
 
   const visibleTasks = tasks.filter((task) => {
-    const matchesFilter =
-      taskFilter === 'all' || task.category === taskFilter
-    const matchesSearch = (task.title + ' ' + task.description)
+    const matchesFilter = taskFilter === 'all' || task.category === taskFilter
+    const matchesSearch = `${task.title} ${task.description}`
       .toLowerCase()
       .includes(searchText.trim().toLowerCase())
 
-    return (
-      matchesFilter &&
-      matchesSearch &&
-      (showCompleted || !task.completed)
-    )
+    return matchesFilter && matchesSearch && (showCompleted || !task.completed)
   })
 
   const toggleTask = (id: number, completed: boolean) => {
     setTasks((current) =>
-      current.map((task) =>
-        task.id === id ? { ...task, completed } : task
-      )
+      current.map((task) => (task.id === id ? { ...task, completed } : task))
     )
 
     if (completed) {
@@ -261,8 +250,8 @@ export default function IndexScreen() {
                 </View>
                 <CardTitle className='text-xl'>Project Aurora</CardTitle>
                 <CardDescription>
-                  A calmer workspace for ideas, plans, and the details that
-                  move them forward.
+                  A calmer workspace for ideas, plans, and the details that move
+                  them forward.
                 </CardDescription>
               </View>
               <Avatar size='lg' accessibilityLabel='Project Aurora team'>
@@ -276,14 +265,17 @@ export default function IndexScreen() {
               <Typography variant='displaySmall' className='tabular-nums'>
                 {progress}%
               </Typography>
-              <Typography variant='labelMedium' className='text-muted-foreground'>
+              <Typography
+                variant='labelMedium'
+                className='text-muted-foreground'
+              >
                 {completedCount} of {tasks.length} complete
               </Typography>
             </View>
             <View className='h-2.5 overflow-hidden rounded-full bg-background'>
               <View
                 className='h-full rounded-full bg-primary'
-                style={{ width: progress + '%' }}
+                style={{ width: `${progress}%` }}
               />
             </View>
           </CardContent>
@@ -299,7 +291,10 @@ export default function IndexScreen() {
               <Avatar size='sm' accessibilityLabel='Jamie Park'>
                 <AvatarFallback>JP</AvatarFallback>
               </Avatar>
-              <Typography variant='labelSmall' className='text-muted-foreground'>
+              <Typography
+                variant='labelSmall'
+                className='text-muted-foreground'
+              >
                 +3 collaborators
               </Typography>
             </View>
@@ -378,7 +373,9 @@ export default function IndexScreen() {
                         />
                       </View>
                       <Badge variant='outlined'>
-                        <Typography>{CATEGORY_LABELS[task.category]}</Typography>
+                        <Typography>
+                          {CATEGORY_LABELS[task.category]}
+                        </Typography>
                       </Badge>
                     </View>
                     {task.pinned ? (
@@ -393,7 +390,9 @@ export default function IndexScreen() {
                 ))
               ) : (
                 <View className='items-center gap-2 py-8'>
-                  <Typography variant='titleMedium'>Nothing here yet</Typography>
+                  <Typography variant='titleMedium'>
+                    Nothing here yet
+                  </Typography>
                   <Typography
                     variant='bodySmall'
                     className='text-center text-muted-foreground'
@@ -446,7 +445,9 @@ export default function IndexScreen() {
                 if (value instanceof Date) setMilestoneDate(value)
               }}
             >
-              <DatePickerTrigger placeholder='Choose a review date' />
+              <DatePickerTrigger>
+                <DatePickerValue placeholder='Choose a review date' />
+              </DatePickerTrigger>
               <DatePickerContent>
                 <DatePickerDate title='Choose review date' />
               </DatePickerContent>
@@ -524,10 +525,7 @@ export default function IndexScreen() {
         </View>
       </ScrollView>
 
-      <BottomSheet
-        open={createSheetOpen}
-        onOpenChange={setCreateSheetOpen}
-      >
+      <BottomSheet open={createSheetOpen} onOpenChange={setCreateSheetOpen}>
         <BottomSheetContent snapPoints={[0.72, 0.9]}>
           <BottomSheetHeader>
             <BottomSheetTitle>New task</BottomSheetTitle>
@@ -549,9 +547,7 @@ export default function IndexScreen() {
             <RadioGroup
               accessibilityLabel='Task priority'
               value={draftPriority}
-              onValueChange={(value) =>
-                setDraftPriority(value as TaskPriority)
-              }
+              onValueChange={(value) => setDraftPriority(value as TaskPriority)}
               className='gap-1'
             >
               <RadioGroupItem

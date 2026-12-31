@@ -1,7 +1,7 @@
 import * as React from 'react'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 export default function RadioGroupsScreen() {

@@ -18,6 +18,7 @@ import {
   WholeWordIcon,
 } from 'lucide-react-native'
 import { ScrollView, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -153,11 +154,14 @@ const COMPONENT_COUNT = GROUPS.reduce(
 )
 
 export default function ComponentsIndexScreen() {
+  const { top } = useSafeAreaInsets()
+
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
-      className='flex-1 bg-background'
-      contentContainerClassName='container gap-6 py-5 pb-10'
+      className='flex-1'
+      contentContainerStyle={{ paddingTop: top }}
+      contentContainerClassName='container gap-6 pb-4'
     >
       <View className='gap-3 rounded-4xl border border-border bg-secondary p-5'>
         <View className='self-start rounded-full bg-background/80 px-3 py-1.5'>
@@ -165,7 +169,7 @@ export default function ComponentsIndexScreen() {
             variant='labelSmall'
             className='tracking-widest text-primary'
           >
-            YUUREI · COMPONENT LIBRARY
+            COMPONENT LIBRARY
           </Typography>
         </View>
         <View className='gap-2'>
@@ -193,7 +197,10 @@ export default function ComponentsIndexScreen() {
           <View className='gap-1'>
             <View className='flex-row items-center justify-between'>
               <Typography variant='titleLarge'>{group.title}</Typography>
-              <Typography variant='labelSmall' className='text-muted-foreground'>
+              <Typography
+                variant='labelSmall'
+                className='text-muted-foreground'
+              >
                 {group.items.length} components
               </Typography>
             </View>
@@ -208,7 +215,7 @@ export default function ComponentsIndexScreen() {
                 <Card
                   variant='outlined'
                   isPressable
-                  className='w-[48%] min-h-32 justify-between py-0'
+                  className='min-h-32 w-[48%] justify-between py-0'
                 >
                   <View className='flex-1 gap-3 p-4'>
                     <View className='size-10 items-center justify-center rounded-2xl bg-secondary'>

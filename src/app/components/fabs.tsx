@@ -1,9 +1,9 @@
 import { MessageCircleIcon, PencilIcon, PlusIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Fab } from '@/components/ui/fab'
 import { Icon } from '@/components/ui/icon'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const FAB_SIZES = [
@@ -34,10 +34,13 @@ export default function FabsScreen() {
               key={size}
               className='flex-row items-center justify-between gap-4'
             >
-              <Typography variant='labelMedium' className='text-muted-foreground'>
+              <Typography
+                variant='labelMedium'
+                className='text-muted-foreground'
+              >
                 {label}
               </Typography>
-              <Fab size={size} accessibilityLabel={'Create · ' + label}>
+              <Fab size={size} accessibilityLabel={`Create · ${  label}`}>
                 <Icon as={icon} />
               </Fab>
             </View>
@@ -54,7 +57,7 @@ export default function FabsScreen() {
             <View key={variant} className='items-center gap-2'>
               <Fab
                 variant={variant}
-                accessibilityLabel={'Create · ' + label.toLowerCase()}
+                accessibilityLabel={`Create · ${  label.toLowerCase()}`}
               >
                 <Icon as={PlusIcon} />
               </Fab>

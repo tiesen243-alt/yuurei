@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Switch } from '@/components/ui/switch'
 import { Typography } from '@/components/ui/typography'
 

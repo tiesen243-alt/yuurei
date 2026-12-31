@@ -316,15 +316,42 @@ function DatePicker({
 }
 
 function DatePickerTrigger({
-  placeholder = 'Select date',
   variant = 'outlined',
   shape = 'square',
+  size = 'md',
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof BottomSheetTrigger> & {
-  placeholder?: string
-}) {
-  const { mode, value, locale, disabled, handleOpenChange } = useDatePicker()
+}: React.ComponentProps<typeof BottomSheetTrigger>) {
+  const { mode, disabled, handleOpenChange } = useDatePicker()
+
+  const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
+
+  return (
+    <BottomSheetTrigger
+      {...props}
+      data-slot='date-picker-trigger'
+      disabled={disabled}
+      variant={variant}
+      shape={shape}
+      size={size}
+      className={cn('justify-between', className)}
+      onPress={handleOpenChange}
+    >
+      {children}
+
+      <Icon as={triggerIcon} className='text-muted-foreground' />
+    </BottomSheetTrigger>
+  )
+}
+
+function DatePickerValue({
+  placeholder = 'Select date',
+  ...props
+}: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
+  const { mode, value, locale } = useDatePicker()
+
+  const isUnselected = !(value instanceof Date) || !isDateRange(value)
 
   const displayValue = React.useMemo(() => {
     if (value instanceof Date) {
@@ -344,24 +371,14 @@ function DatePickerTrigger({
     return placeholder
   }, [locale, mode, value, placeholder])
 
-  const triggerIcon = mode === 'time' ? ClockIcon : CalendarIcon
-
   return (
-    <BottomSheetTrigger
+    <Typography
       {...props}
-      data-slot='date-picker-trigger'
-      disabled={disabled}
-      variant={variant}
-      shape={shape}
-      className={cn('justify-between', className)}
-      onPress={handleOpenChange}
+      data-slot='date-picker-value'
+      className={isUnselected ? 'text-muted-foreground' : ''}
     >
-      <Typography variant='bodyLarge' className='text-foreground'>
-        {displayValue}
-      </Typography>
-
-      <Icon as={triggerIcon} className='text-muted-foreground' />
-    </BottomSheetTrigger>
+      {displayValue}
+    </Typography>
   )
 }
 
@@ -662,6 +679,7 @@ function DatePickerDateRange({
 export {
   DatePicker,
   DatePickerTrigger,
+  DatePickerValue,
   DatePickerContent,
   DatePickerDate,
   DatePickerTime,

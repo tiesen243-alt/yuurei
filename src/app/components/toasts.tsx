@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Button } from '@/components/ui/button'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { toast } from '@/components/ui/toast'
 import { Typography } from '@/components/ui/typography'
 
@@ -50,10 +50,7 @@ export default function ToastsScreen() {
       >
         <View className='gap-3'>
           {TOAST_TYPES.map((item) => (
-            <View
-              key={item.type}
-              className='flex-row items-center gap-3'
-            >
+            <View key={item.type} className='flex-row items-center gap-3'>
               <View className='min-w-0 flex-1 gap-1'>
                 <Typography variant='labelLarge'>{item.title}</Typography>
                 <Typography
@@ -124,9 +121,7 @@ export default function ToastsScreen() {
           <Button
             size='sm'
             variant='outlined'
-            onPress={() =>
-              toast.info('Long notification', { timeout: 10000 })
-            }
+            onPress={() => toast.info('Long notification', { timeout: 10000 })}
           >
             10 seconds
           </Button>

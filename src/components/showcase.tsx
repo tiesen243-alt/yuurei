@@ -1,5 +1,6 @@
 import { cn } from 'cn'
 import { ScrollView, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Typography } from '@/components/ui/typography'
 
@@ -21,13 +22,16 @@ function Showcase({
   children,
   ...props
 }: ShowcaseProps) {
+  const { top } = useSafeAreaInsets()
+
   return (
     <ScrollView
       {...props}
       showsVerticalScrollIndicator={false}
-      className={cn('flex-1 bg-background', className)}
+      className={cn('flex-1', className)}
+      contentContainerStyle={{ paddingTop: top }}
       contentContainerClassName={cn(
-        'container gap-5 py-5 pb-10',
+        'container gap-5 pb-4',
         contentContainerClassName
       )}
     >
@@ -37,7 +41,7 @@ function Showcase({
             variant='labelSmall'
             className='tracking-widest text-primary'
           >
-            YUUREI · M3 EXPRESSIVE
+            M3 EXPRESSIVE
           </Typography>
         </View>
 

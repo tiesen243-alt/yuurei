@@ -7,8 +7,8 @@ import {
 } from 'lucide-react-native'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Badge } from '@/components/ui/badge'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 export default function BadgesScreen() {

@@ -1,8 +1,8 @@
 import { CircleHelpIcon, MailIcon, SearchIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Input } from '@/components/ui/input'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 
 export default function InputsScreen() {
   return (
@@ -65,17 +65,17 @@ export default function InputsScreen() {
           <Input
             label='Note'
             placeholder='Write a note'
-            multiline
+            className='min-h-24'
             numberOfLines={3}
-            className='min-h-24 py-3'
+            multiline
           />
           <Input
             variant='outlined'
             label='Description'
             placeholder='Add more detail'
-            multiline
+            className='min-h-24'
             numberOfLines={3}
-            className='min-h-24 py-3'
+            multiline
           />
         </View>
       </ShowcaseSection>

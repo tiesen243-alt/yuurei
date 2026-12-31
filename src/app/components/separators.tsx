@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
+import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Separator } from '@/components/ui/separator'
-import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const SETTINGS = ['General', 'Appearance', 'Notifications', 'Privacy']
