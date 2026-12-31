@@ -466,6 +466,7 @@ const CalendarDay = ({
   isToday,
   sameMonth,
   disabled,
+  locale,
   onSelect,
 }: Readonly<
   ReturnType<typeof getDayState> & {
@@ -473,6 +474,7 @@ const CalendarDay = ({
     isToday: boolean
     sameMonth: boolean
     disabled: boolean
+    locale: string
     onSelect: (date: Date) => void
   }
 >) => (
@@ -480,7 +482,7 @@ const CalendarDay = ({
     variant={isSelected ? 'filled' : 'text'}
     shape='square'
     disabled={disabled}
-    accessibilityLabel={new Intl.DateTimeFormat(undefined, {
+    accessibilityLabel={new Intl.DateTimeFormat(locale, {
       dateStyle: 'full',
     }).format(day)}
     accessibilityState={{ selected: isSelected }}
@@ -586,6 +588,7 @@ function DatePickerCalendar({
                 isToday={isSameDay(day, today)}
                 sameMonth={day.getMonth() === month.getMonth()}
                 disabled={isDateDisabled(day, min, max)}
+                locale={locale}
                 onSelect={handleDateChange}
               />
             ))}
