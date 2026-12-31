@@ -218,6 +218,8 @@ function AccordionContent({
       data-slot='accordion-content'
       style={{ height }}
       className={cn('overflow-hidden', className)}
+      accessibilityElementsHidden={!item.open}
+      importantForAccessibility={item.open ? 'auto' : 'no-hide-descendants'}
       accessibilityLiveRegion='polite'
     >
       <View
