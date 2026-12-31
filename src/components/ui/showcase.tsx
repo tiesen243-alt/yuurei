@@ -10,6 +10,7 @@ interface ShowcaseProps extends React.ComponentProps<typeof ScrollView> {
 
 interface ShowcaseSectionProps extends React.ComponentProps<typeof View> {
   title: string
+  description?: string
 }
 
 function Showcase({
@@ -23,18 +24,31 @@ function Showcase({
   return (
     <ScrollView
       {...props}
+      showsVerticalScrollIndicator={false}
       className={cn('flex-1 bg-background', className)}
       contentContainerClassName={cn(
-        'container gap-6 py-4',
+        'container gap-5 py-5 pb-10',
         contentContainerClassName
       )}
     >
-      <View className='gap-2'>
-        <Typography variant='headlineSmall'>{title}</Typography>
-        <Typography variant='bodyMedium' className='text-muted-foreground'>
-          {description}
-        </Typography>
+      <View className='gap-3 rounded-4xl border border-border bg-secondary p-5'>
+        <View className='self-start rounded-full bg-background/80 px-3 py-1.5'>
+          <Typography
+            variant='labelSmall'
+            className='tracking-widest text-primary'
+          >
+            YUUREI · M3 EXPRESSIVE
+          </Typography>
+        </View>
+
+        <View className='gap-2'>
+          <Typography variant='headlineLarge'>{title}</Typography>
+          <Typography variant='bodyMedium' className='text-muted-foreground'>
+            {description}
+          </Typography>
+        </View>
       </View>
+
       {children}
     </ScrollView>
   )
@@ -42,13 +56,28 @@ function Showcase({
 
 function ShowcaseSection({
   title,
+  description,
   className,
   children,
   ...props
 }: ShowcaseSectionProps) {
   return (
-    <View {...props} className={cn('gap-3', className)}>
-      <Typography variant='titleMedium'>{title}</Typography>
+    <View
+      {...props}
+      className={cn(
+        'gap-4 rounded-3xl border border-border bg-card p-4',
+        className
+      )}
+    >
+      <View className='gap-1'>
+        <Typography variant='titleLarge'>{title}</Typography>
+        {description ? (
+          <Typography variant='bodySmall' className='text-muted-foreground'>
+            {description}
+          </Typography>
+        ) : null}
+      </View>
+
       {children}
     </View>
   )

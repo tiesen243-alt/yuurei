@@ -13,21 +13,24 @@ const BUTTON_VARIANTS = [
   'text',
 ] as const
 
-const BUTTON_SIZES = {
-  xs: 'Extra Small',
-  sm: 'Small',
-  md: 'Medium',
-  lg: 'Large',
-  xl: 'Extra Large',
-} as const
+const BUTTON_SIZES = [
+  { size: 'xs', label: 'Extra small' },
+  { size: 'sm', label: 'Small' },
+  { size: 'md', label: 'Medium' },
+  { size: 'lg', label: 'Large' },
+  { size: 'xl', label: 'Extra large' },
+] as const
 
 export default function ButtonsScreen() {
   return (
     <Showcase
       title='Buttons'
-      description='M3 Expressive button color, size, shape, and icon options.'
+      description='Make actions clear with expressive color, shape, and size variations.'
     >
-      <ShowcaseSection title='Color styles'>
+      <ShowcaseSection
+        title='Color styles'
+        description='Choose the visual emphasis based on the importance of the action.'
+      >
         <View className='gap-3'>
           {BUTTON_VARIANTS.map((variant) => (
             <View
@@ -36,40 +39,44 @@ export default function ButtonsScreen() {
             >
               <Typography
                 variant='labelMedium'
-                className='w-24 text-muted-foreground'
+                className='w-20 text-muted-foreground'
               >
                 {variant}
               </Typography>
               <Button variant={variant}>{variant}</Button>
               <Button variant={variant} disabled>
-                {variant}
+                Disabled
               </Button>
             </View>
           ))}
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Sizes'>
+      <ShowcaseSection
+        title='Sizes'
+        description='Larger actions create a stronger visual anchor.'
+      >
         <View className='gap-3'>
-          {(Object.keys(BUTTON_SIZES) as (keyof typeof BUTTON_SIZES)[]).map(
-            (size) => (
-              <View key={size} className='flex-row items-center gap-4'>
-                <Typography
-                  variant='labelMedium'
-                  className='w-20 text-muted-foreground'
-                >
-                  {BUTTON_SIZES[size]}
-                </Typography>
-                <Button size={size} variant='filled'>
-                  {BUTTON_SIZES[size]}
-                </Button>
-              </View>
-            )
-          )}
+          {BUTTON_SIZES.map(({ size, label }) => (
+            <View key={size} className='flex-row items-center gap-4'>
+              <Typography
+                variant='labelMedium'
+                className='w-24 text-muted-foreground'
+              >
+                {label}
+              </Typography>
+              <Button size={size} variant='filled'>
+                Continue
+              </Button>
+            </View>
+          ))}
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Shapes'>
+      <ShowcaseSection
+        title='Shapes'
+        description='Round shapes suit most actions; square shapes create a more compact silhouette.'
+      >
         <View className='flex-row flex-wrap items-center gap-3'>
           <Button shape='round' variant='filled'>
             Round
@@ -80,13 +87,16 @@ export default function ButtonsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Icons'>
+      <ShowcaseSection
+        title='With icons'
+        description='Icons help communicate direction and action at a glance.'
+      >
         <View className='flex-row flex-wrap items-center gap-3'>
           <Button variant='filled' startIcon={ArrowLeftIcon}>
             Previous
           </Button>
           <Button variant='outlined' endIcon={ArrowRightIcon}>
-            Next
+            Continue
           </Button>
         </View>
       </ShowcaseSection>

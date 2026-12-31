@@ -7,7 +7,7 @@ import { Showcase, ShowcaseSection } from '@/components/ui/showcase'
 import { Typography } from '@/components/ui/typography'
 
 const FAB_SIZES = [
-  { size: 'default', label: 'FAB · 56 dp', icon: PlusIcon },
+  { size: 'default', label: 'Standard · 56 dp', icon: PlusIcon },
   { size: 'md', label: 'Medium · 80 dp', icon: PencilIcon },
   { size: 'lg', label: 'Large · 96 dp', icon: MessageCircleIcon },
 ] as const
@@ -22,19 +22,22 @@ export default function FabsScreen() {
   return (
     <Showcase
       title='Floating action buttons'
-      description='FABs highlight a screen’s primary action.'
+      description='Keep the most important action easy to reach with a distinct, elevated control.'
     >
-      <ShowcaseSection title='Sizes'>
+      <ShowcaseSection
+        title='Sizes'
+        description='Choose a size that matches the prominence of the action.'
+      >
         <View className='gap-4'>
           {FAB_SIZES.map(({ size, label, icon }) => (
-            <View key={size} className='flex-row items-center justify-between'>
-              <Typography
-                variant='labelMedium'
-                className='text-muted-foreground'
-              >
+            <View
+              key={size}
+              className='flex-row items-center justify-between gap-4'
+            >
+              <Typography variant='labelMedium' className='text-muted-foreground'>
                 {label}
               </Typography>
-              <Fab size={size} accessibilityLabel={`Create · ${label}`}>
+              <Fab size={size} accessibilityLabel={'Create · ' + label}>
                 <Icon as={icon} />
               </Fab>
             </View>
@@ -42,13 +45,16 @@ export default function FabsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Color styles'>
-        <View className='flex-row flex-wrap items-center gap-4'>
+      <ShowcaseSection
+        title='Color styles'
+        description='Use tonal emphasis to distinguish primary, secondary, and tertiary actions.'
+      >
+        <View className='flex-row flex-wrap justify-around gap-4'>
           {FAB_VARIANTS.map(({ variant, label }) => (
             <View key={variant} className='items-center gap-2'>
               <Fab
                 variant={variant}
-                accessibilityLabel={`Create · ${label.toLowerCase()}`}
+                accessibilityLabel={'Create · ' + label.toLowerCase()}
               >
                 <Icon as={PlusIcon} />
               </Fab>

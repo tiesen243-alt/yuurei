@@ -8,19 +8,22 @@ export default function InputsScreen() {
   return (
     <Showcase
       title='Text fields'
-      description='M3 Expressive filled and outlined fields with labels and supporting text.'
+      description='Capture short or long-form input with clear labels, supportive guidance, and expressive field surfaces.'
       automaticallyAdjustKeyboardInsets
       keyboardShouldPersistTaps='handled'
       scrollsChildToFocus
     >
-      <ShowcaseSection title='Single-line variants'>
+      <ShowcaseSection
+        title='Single-line fields'
+        description='Filled fields sit comfortably in forms; outlined fields create stronger separation.'
+      >
         <View className='gap-4'>
           <Input variant='filled' label='Name' placeholder='Enter your name' />
           <Input
             variant='outlined'
             label='Email address'
             placeholder='name@example.com'
-            supportingText='We’ll only use this to send account updates.'
+            supportingText='We will only use this for account updates.'
             keyboardType='email-address'
           />
           <Input
@@ -31,15 +34,18 @@ export default function InputsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Leading and trailing icons'>
+      <ShowcaseSection
+        title='Leading and trailing icons'
+        description='Use adornments to provide context or a related action.'
+      >
         <View className='gap-4'>
           <Input
             variant='filled'
-            label='Password'
-            placeholder='Enter your password'
+            label='Email address'
+            placeholder='name@example.com'
             leading={<MailIcon />}
             trailing={<CircleHelpIcon />}
-            secureTextEntry
+            keyboardType='email-address'
           />
           <Input
             variant='outlined'
@@ -51,7 +57,10 @@ export default function InputsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Multiline'>
+      <ShowcaseSection
+        title='Multiline'
+        description='Give longer notes and descriptions enough room to breathe.'
+      >
         <View className='gap-4'>
           <Input
             label='Note'
@@ -71,10 +80,13 @@ export default function InputsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Supporting and error states'>
+      <ShowcaseSection
+        title='Supporting and error states'
+        description='Keep guidance close to the field it explains.'
+      >
         <View className='gap-4'>
           <Input
-            label='Account name'
+            label='Workspace name'
             defaultValue='Studio North'
             supportingText='This name is visible to your team.'
           />
@@ -93,7 +105,10 @@ export default function InputsScreen() {
         </View>
       </ShowcaseSection>
 
-      <ShowcaseSection title='Disabled'>
+      <ShowcaseSection
+        title='Disabled'
+        description='Disabled fields preserve their content while preventing edits.'
+      >
         <View className='gap-4'>
           <Input label='Filled field' defaultValue='Unavailable' disabled />
           <Input
