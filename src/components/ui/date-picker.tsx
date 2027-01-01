@@ -401,15 +401,18 @@ function DatePickerValue({
   placeholder = 'Select date',
   ...props
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
-  const { mode, value, locale } = useDatePicker()
+  const { mode, value, locale, step } = useDatePicker()
 
-  const isUnselected = !(value instanceof Date) || !isDateRange(value)
+  const isUnselected =
+    mode === 'date-range'
+      ? !isDateRange(value) || !value.from
+      : !(value instanceof Date)
 
   const displayValue = React.useMemo(() => {
     if (value instanceof Date) {
-      if (mode === 'time') return formatTime(value, locale)
+      if (mode === 'time') return formatTime(value, locale, step < 60)
       if (mode === 'datetime')
-        return `${formatDate(value, locale)} ${formatTime(value, locale)}`
+        return `${formatDate(value, locale)} ${formatTime(value, locale, step < 60)}`
       return formatDate(value, locale)
     }
 
@@ -421,7 +424,7 @@ function DatePickerValue({
     }
 
     return placeholder
-  }, [locale, mode, value, placeholder])
+  }, [locale, mode, step, value, placeholder])
 
   return (
     <Typography
