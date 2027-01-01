@@ -55,7 +55,12 @@ import {
   DatePickerTrigger,
   DatePickerValue,
 } from '@/components/ui/date-picker'
-import { Fab } from '@/components/ui/fab'
+import {
+  FabMenu,
+  FabMenuContent,
+  FabMenuItem,
+  FabMenuTrigger,
+} from '@/components/ui/fab-menu'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -535,12 +540,42 @@ export default function IndexScreen() {
         </View>
       </ScrollView>
 
-      <Fab
-        className='absolute right-5 bottom-5'
-        accessibilityLabel='Create a new task'
-        onPress={() => setCreateOpen(true)}
-        icon={PlusIcon}
-      />
+      <FabMenu className='absolute right-5 bottom-5'>
+        <FabMenuContent>
+          <FabMenuItem
+            icon={PlusIcon}
+            onPress={() => setCreateOpen(true)}
+          >
+            New task
+          </FabMenuItem>
+          <FabMenuItem
+            icon={CalendarDaysIcon}
+            onPress={() =>
+              toast.info('Next milestone', {
+                description: `Product review · ${draftDueDate.toLocaleDateString()}`,
+              })
+            }
+          >
+            View milestone
+          </FabMenuItem>
+          <FabMenuItem
+            icon={SearchIcon}
+            onPress={() => {
+              setSearch('')
+              setFilter('active')
+              toast.success('Showing active tasks')
+            }}
+          >
+            Active tasks
+          </FabMenuItem>
+        </FabMenuContent>
+
+        <FabMenuTrigger
+          icon={PlusIcon}
+          accessibilityLabel='Open quick actions'
+          closeAccessibilityLabel='Close quick actions'
+        />
+      </FabMenu>
 
       <BottomSheet open={createOpen} onOpenChange={setCreateOpen}>
         <BottomSheetContent snapPoints={[0.72, 0.9]}>
