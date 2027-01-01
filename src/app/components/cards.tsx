@@ -1,4 +1,8 @@
-import { ArrowUpRightIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react-native'
+import {
+  ArrowUpRightIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from 'lucide-react-native'
 import { View } from 'react-native'
 
 import { Showcase, ShowcaseSection } from '@/components/showcase'
@@ -13,8 +17,8 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
-import { Typography } from '@/components/ui/typography'
 import { toast } from '@/components/ui/toast'
+import { Typography } from '@/components/ui/typography'
 
 const CARD_VARIANTS = ['elevated', 'filled', 'outlined'] as const
 
@@ -81,9 +85,8 @@ export default function CardsScreen() {
               description: 'The entire surface responds to a press.',
             })
           }
-          className='gap-0'
         >
-          <View className='flex-row items-center gap-3 p-4'>
+          <CardContent className='flex-row items-center gap-3'>
             <View className='size-12 items-center justify-center rounded-2xl bg-primary/10'>
               <Icon as={ArrowUpRightIcon} className='text-primary' size={22} />
             </View>
@@ -94,25 +97,7 @@ export default function CardsScreen() {
               </CardDescription>
             </View>
             <Icon as={ChevronRightIcon} className='text-muted-foreground' />
-          </View>
-        </Card>
-      </ShowcaseSection>
-
-      <ShowcaseSection
-        title='Compact card'
-        description='A smaller layout is useful for summaries and dashboard content.'
-      >
-        <Card variant='outlined' className='flex-row items-center gap-3 p-4'>
-          <View className='size-12 items-center justify-center rounded-2xl bg-primary/10'>
-            <Typography variant='titleLarge' className='text-primary'>
-              08
-            </Typography>
-          </View>
-          <View className='min-w-0 flex-1 gap-1'>
-            <CardTitle>Open tasks</CardTitle>
-            <CardDescription>Across 3 active projects</CardDescription>
-          </View>
-          <Icon as={ArrowUpRightIcon} className='text-muted-foreground' />
+          </CardContent>
         </Card>
       </ShowcaseSection>
     </Showcase>
