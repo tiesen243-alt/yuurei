@@ -24,6 +24,7 @@ const cardVariants = cva({
 interface CardProps
   extends React.ComponentProps<typeof View>, VariantProps<typeof cardVariants> {
   pressable?: boolean
+  onPress?: React.ComponentProps<typeof TouchableOpacity>['onPress']
 }
 
 function Card({
