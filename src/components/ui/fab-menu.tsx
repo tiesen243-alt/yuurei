@@ -1,10 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native'
 
 import { cn } from 'cn'
-import {
-  PlusIcon,
-  XIcon,
-} from 'lucide-react-native'
+import { PlusIcon, XIcon } from 'lucide-react-native'
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 
@@ -23,7 +20,8 @@ interface FabMenuAction {
   disabled?: boolean
 }
 
-interface FabMenuProps extends React.ComponentProps<typeof View> {
+interface FabMenuProps
+  extends Omit<React.ComponentProps<typeof View>, 'children'> {
   actions: FabMenuAction[]
   open?: boolean
   defaultOpen?: boolean
@@ -69,24 +67,17 @@ function FabMenu({
       {...props}
     >
       {open ? (
-        <View
-          data-slot='fab-menu-actions'
-          className='items-end gap-3'
-        >
-          {actions.map((action) => (
+        <View data-slot='fab-menu-actions' className='items-end gap-3'>
+          {actions.map((action, index) => (
             <TouchableOpacity
-              key={action.label}
+              key={`${action.label}-${index}`}
               data-slot='fab-menu-item'
               activeOpacity={0.8}
               className='flex-row items-center gap-3'
               disabled={action.disabled}
               accessibilityRole='button'
               accessibilityLabel={action.accessibilityLabel ?? action.label}
-              accessibilityState={{
-                ...(action.disabled === undefined
-                  ? {}
-                  : { disabled: action.disabled }),
-              }}
+              accessibilityState={{ disabled: action.disabled }}
               onPress={() => {
                 if (action.disabled) return
                 setOpen(false)
