@@ -1,11 +1,12 @@
 import type { VariantProps } from 'cva'
+import type { LucideIcon } from 'lucide-react-native'
 import type React from 'react'
 
 import { cn } from 'cn'
 import { cva } from 'cva'
 import { TouchableOpacity } from 'react-native'
 
-import { TypographyContext } from '@/components/ui/typography'
+import { Icon } from '@/components/ui/icon'
 
 const fabVariants = cva({
   base: 'items-center justify-center shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50',
@@ -50,8 +51,7 @@ interface FabProps
   extends
     React.ComponentProps<typeof TouchableOpacity>,
     VariantProps<typeof fabVariants> {
-  accessibilityLabel: string
-  children: React.ReactNode
+  icon: LucideIcon
 }
 
 function Fab({
@@ -63,24 +63,26 @@ function Fab({
   accessibilityState,
   disabled,
 
+  icon,
+  children: _,
   ...props
 }: FabProps) {
   return (
-    <TypographyContext value={fabIconVariants({ variant, size })}>
-      <TouchableOpacity
-        data-slot='fab'
-        activeOpacity={0.8}
-        className={cn(fabVariants({ variant, size }), className)}
+    <TouchableOpacity
+      data-slot='fab'
+      activeOpacity={0.8}
+      className={cn(fabVariants({ variant, size }), className)}
 
-        accessibilityRole={accessibilityRole}
-        accessibilityState={{
-          ...accessibilityState,
-          ...(disabled === undefined ? {} : { disabled }),
-        }}
-        disabled={disabled}
-        {...props}
-      />
-    </TypographyContext>
+      accessibilityRole={accessibilityRole}
+      accessibilityState={{
+        ...accessibilityState,
+        ...(disabled === undefined ? {} : { disabled }),
+      }}
+      disabled={disabled}
+      {...props}
+    >
+      <Icon as={icon} className={cn(fabIconVariants({ variant, size }))} />
+    </TouchableOpacity>
   )
 }
 

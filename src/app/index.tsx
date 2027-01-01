@@ -539,9 +539,8 @@ export default function IndexScreen() {
         className='absolute right-5 bottom-5'
         accessibilityLabel='Create a new task'
         onPress={() => setCreateOpen(true)}
-      >
-        <Icon as={PlusIcon} />
-      </Fab>
+        icon={PlusIcon}
+      />
 
       <BottomSheet open={createOpen} onOpenChange={setCreateOpen}>
         <BottomSheetContent snapPoints={[0.72, 0.9]}>

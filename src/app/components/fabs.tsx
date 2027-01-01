@@ -3,7 +3,6 @@ import { View } from 'react-native'
 
 import { Showcase, ShowcaseSection } from '@/components/showcase'
 import { Fab } from '@/components/ui/fab'
-import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
 
 const FAB_SIZES = [
@@ -40,9 +39,11 @@ export default function FabsScreen() {
               >
                 {label}
               </Typography>
-              <Fab size={size} accessibilityLabel={`Create · ${label}`}>
-                <Icon as={icon} />
-              </Fab>
+              <Fab
+                size={size}
+                accessibilityLabel={`Create · ${label}`}
+                icon={icon}
+              />
             </View>
           ))}
         </View>
@@ -58,9 +59,8 @@ export default function FabsScreen() {
               <Fab
                 variant={variant}
                 accessibilityLabel={`Create · ${label.toLowerCase()}`}
-              >
-                <Icon as={PlusIcon} />
-              </Fab>
+                icon={PlusIcon}
+              />
               <Typography variant='labelSmall'>{label}</Typography>
             </View>
           ))}
