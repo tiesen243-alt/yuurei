@@ -163,7 +163,8 @@ export default function DatePickersScreen() {
             }
           />
           <Typography variant='bodySmall' className='text-muted-foreground'>
-            Try step={300} for 5-minute increments, or step={30} to show seconds with 30-second increments.
+            Try step={300} for 5-minute increments, or step={30} to show seconds
+            with 30-second increments.
           </Typography>
         </View>
       </ShowcaseSection>

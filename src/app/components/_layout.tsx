@@ -5,10 +5,7 @@ export default function ComponentsLayout() {
     <Stack screenOptions={{ headerShown: false }} activityEnabled>
       <Stack.Screen name='index' options={{ title: 'Components' }} />
       <Stack.Screen name='accordions' options={{ title: 'Accordions' }} />
-      <Stack.Screen
-        name='alert-dialogs'
-        options={{ title: 'Alert dialogs' }}
-      />
+      <Stack.Screen name='alert-dialogs' options={{ title: 'Alert dialogs' }} />
       <Stack.Screen name='avatars' options={{ title: 'Avatars' }} />
       <Stack.Screen name='badges' options={{ title: 'Badges' }} />
       <Stack.Screen name='bottom-sheets' options={{ title: 'Bottom sheets' }} />

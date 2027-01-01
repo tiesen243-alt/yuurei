@@ -156,10 +156,9 @@ export default function IndexScreen() {
     : 0
 
   const visibleTasks = tasks.filter((task) => {
-    const matchesSearch =
-      `${task.title} ${task.description}`
-        .toLowerCase()
-        .includes(search.trim().toLowerCase())
+    const matchesSearch = `${task.title} ${task.description}`
+      .toLowerCase()
+      .includes(search.trim().toLowerCase())
     const matchesFilter =
       filter === 'all' ||
       (filter === 'active' && !task.completed) ||
@@ -233,7 +232,10 @@ export default function IndexScreen() {
       >
         <View className='flex-row items-center justify-between gap-4'>
           <View className='flex-1 gap-1'>
-            <Typography variant='labelSmall' className='tracking-widest text-primary'>
+            <Typography
+              variant='labelSmall'
+              className='tracking-widest text-primary'
+            >
               MONDAY, PROJECT OVERVIEW
             </Typography>
             <Typography variant='headlineLarge'>Good morning</Typography>
@@ -279,7 +281,10 @@ export default function IndexScreen() {
                 <Typography variant='displaySmall' className='tabular-nums'>
                   {progress}%
                 </Typography>
-                <Typography variant='labelSmall' className='text-muted-foreground'>
+                <Typography
+                  variant='labelSmall'
+                  className='text-muted-foreground'
+                >
                   Overall progress
                 </Typography>
               </View>
@@ -287,7 +292,10 @@ export default function IndexScreen() {
                 <Typography variant='titleMedium' className='tabular-nums'>
                   {completedCount}/{tasks.length}
                 </Typography>
-                <Typography variant='labelSmall' className='text-muted-foreground'>
+                <Typography
+                  variant='labelSmall'
+                  className='text-muted-foreground'
+                >
                   Tasks completed
                 </Typography>
               </View>
@@ -306,9 +314,16 @@ export default function IndexScreen() {
           </CardContent>
           <CardFooter className='items-center justify-between'>
             <View className='flex-row items-center gap-2'>
-              <Avatar size='sm'><AvatarFallback>AL</AvatarFallback></Avatar>
-              <Avatar size='sm'><AvatarFallback>MR</AvatarFallback></Avatar>
-              <Typography variant='labelSmall' className='text-muted-foreground'>
+              <Avatar size='sm'>
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+              <Avatar size='sm'>
+                <AvatarFallback>MR</AvatarFallback>
+              </Avatar>
+              <Typography
+                variant='labelSmall'
+                className='text-muted-foreground'
+              >
                 +2 collaborators
               </Typography>
             </View>
@@ -394,7 +409,10 @@ export default function IndexScreen() {
                         accessibilityLabel={`Delete ${task.title}`}
                         onPress={() => openDeleteDialog(task.id)}
                       >
-                        <Icon as={Trash2Icon} className='text-muted-foreground' />
+                        <Icon
+                          as={Trash2Icon}
+                          className='text-muted-foreground'
+                        />
                       </Button>
                     </View>
                     {index < visibleTasks.length - 1 ? <Separator /> : null}
@@ -403,7 +421,10 @@ export default function IndexScreen() {
               ) : (
                 <View className='items-center gap-2 py-8'>
                   <Typography variant='titleMedium'>No tasks found</Typography>
-                  <Typography variant='bodySmall' className='text-center text-muted-foreground'>
+                  <Typography
+                    variant='bodySmall'
+                    className='text-center text-muted-foreground'
+                  >
                     Try a different search or filter.
                   </Typography>
                   <Button
@@ -497,7 +518,10 @@ export default function IndexScreen() {
             <AccordionItem value='digest'>
               <AccordionTrigger>
                 <View className='flex-row items-center gap-3'>
-                  <Icon as={CalendarDaysIcon} className='text-muted-foreground' />
+                  <Icon
+                    as={CalendarDaysIcon}
+                    className='text-muted-foreground'
+                  />
                   <Typography variant='titleSmall'>Weekly digest</Typography>
                 </View>
               </AccordionTrigger>
@@ -516,8 +540,8 @@ export default function IndexScreen() {
         <View className='gap-2 rounded-3xl bg-secondary p-4'>
           <Typography variant='titleMedium'>Keep the momentum</Typography>
           <Typography variant='bodySmall' className='text-muted-foreground'>
-            You have {remainingCount} {remainingCount === 1 ? 'task' : 'tasks'} left.
-            Every small step counts.
+            You have {remainingCount} {remainingCount === 1 ? 'task' : 'tasks'}{' '}
+            left. Every small step counts.
           </Typography>
           <Button
             variant='text'
@@ -613,16 +637,13 @@ export default function IndexScreen() {
             <AlertDialogDescription>
               {taskBeingDeleted
                 ? `“${taskBeingDeleted.title}” will be permanently removed from this project.`
-                : 'This task will be permanently removed from this project.'}
-              {' '}This action cannot be undone.
+                : 'This task will be permanently removed from this project.'}{' '}
+              This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className='gap-2'>
             <AlertDialogClose>Cancel</AlertDialogClose>
-            <AlertDialogAction
-              variant='filled'
-              onPress={confirmDelete}
-            >
+            <AlertDialogAction variant='filled' onPress={confirmDelete}>
               Delete task
             </AlertDialogAction>
           </AlertDialogFooter>

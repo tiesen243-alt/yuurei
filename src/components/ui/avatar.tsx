@@ -57,7 +57,7 @@ function Avatar({
           className
         )}
         {...props}
-       />
+      />
     </AvatarContext>
   )
 }

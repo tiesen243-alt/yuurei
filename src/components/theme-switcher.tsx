@@ -11,8 +11,8 @@ export function ThemeSwitcher() {
   return (
     <RadioGroup
       value={hasAdaptiveThemes ? 'system' : theme}
-      onValueChange={async (value) => {
-        await setTheme(value as ThemeName)
+      onValueChange={(value) => {
+        void setTheme(value as ThemeName)
         Uniwind.setTheme(value as ThemeName)
       }}
     >
