@@ -1,5 +1,6 @@
 import { Link } from 'expo-router'
 import {
+  AlertTriangleIcon,
   BadgeCheckIcon,
   BellRingIcon,
   CalendarDaysIcon,
@@ -71,6 +72,12 @@ const GROUPS = [
         description: 'Expressive action styles',
         href: '/components/buttons',
         icon: MousePointerClickIcon,
+      },
+      {
+        name: 'Alert dialogs',
+        description: 'Important action confirmations',
+        href: '/components/alert-dialogs',
+        icon: AlertTriangleIcon,
       },
       {
         name: 'Floating action buttons',
