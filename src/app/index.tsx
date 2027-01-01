@@ -370,8 +370,8 @@ export default function IndexScreen() {
                           onValueChange={(value) => toggleTask(task.id, value)}
                         />
                       </View>
-                      <Badge variant='outlined' className='h-7 px-2.5'>
-                        <Typography variant='labelSmall'>{task.category}</Typography>
+                      <Badge variant='outlined'>
+                        <Typography>{task.category}</Typography>
                       </Badge>
                       <Button
                         variant='text'
