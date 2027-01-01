@@ -9,36 +9,14 @@ import * as React from 'react'
 import { View } from 'react-native'
 
 import { Showcase, ShowcaseSection } from '@/components/showcase'
-import { FabMenu } from '@/components/ui/fab-menu'
+import {
+  FabMenu,
+  FabMenuContent,
+  FabMenuItem,
+  FabMenuTrigger,
+} from '@/components/ui/fab-menu'
 import { toast } from '@/components/ui/toast'
 import { Typography } from '@/components/ui/typography'
-
-const QUICK_ACTIONS = [
-  {
-    label: 'New note',
-    icon: FilePlus2Icon,
-    onPress: () =>
-      toast.success('New note', {
-        description: 'The note action was selected.',
-      }),
-  },
-  {
-    label: 'Add image',
-    icon: ImagePlusIcon,
-    onPress: () =>
-      toast.info('Add image', {
-        description: 'The image action was selected.',
-      }),
-  },
-  {
-    label: 'New event',
-    icon: CalendarPlusIcon,
-    onPress: () =>
-      toast.success('New event', {
-        description: 'The event action was selected.',
-      }),
-  },
-]
 
 export default function FabMenusScreen() {
   const [open, setOpen] = React.useState(false)
@@ -53,11 +31,42 @@ export default function FabMenusScreen() {
         description='Tap the main FAB to reveal its actions. Selecting an action closes the menu.'
       >
         <View className='min-h-72 items-end justify-end rounded-3xl bg-secondary p-5'>
-          <FabMenu
-            actions={QUICK_ACTIONS}
-            open={open}
-            onOpenChange={setOpen}
-          />
+          <FabMenu open={open} onOpenChange={setOpen}>
+            <FabMenuContent>
+              <FabMenuItem
+                icon={FilePlus2Icon}
+                onPress={() =>
+                  toast.success('New note', {
+                    description: 'The note action was selected.',
+                  })
+                }
+              >
+                New note
+              </FabMenuItem>
+              <FabMenuItem
+                icon={ImagePlusIcon}
+                onPress={() =>
+                  toast.info('Add image', {
+                    description: 'The image action was selected.',
+                  })
+                }
+              >
+                Add image
+              </FabMenuItem>
+              <FabMenuItem
+                icon={CalendarPlusIcon}
+                onPress={() =>
+                  toast.success('New event', {
+                    description: 'The event action was selected.',
+                  })
+                }
+              >
+                New event
+              </FabMenuItem>
+            </FabMenuContent>
+
+            <FabMenuTrigger />
+          </FabMenu>
         </View>
         <Typography variant='bodySmall' className='text-muted-foreground'>
           {open ? 'Menu is expanded.' : 'Menu is collapsed.'}
@@ -69,24 +78,29 @@ export default function FabMenusScreen() {
         description='Change the trigger icon, color, and size to match the main action in your screen.'
       >
         <View className='min-h-64 items-end justify-end rounded-3xl bg-secondary p-5'>
-          <FabMenu
-            icon={PencilIcon}
-            closeIcon={MessageSquarePlusIcon}
-            variant='tertiary'
-            size='md'
-            actions={[
-              {
-                label: 'Quick edit',
-                icon: PencilIcon,
-                onPress: () => toast.success('Quick edit selected'),
-              },
-              {
-                label: 'Add comment',
-                icon: MessageSquarePlusIcon,
-                onPress: () => toast.info('Add comment selected'),
-              },
-            ]}
-          />
+          <FabMenu>
+            <FabMenuContent>
+              <FabMenuItem
+                icon={PencilIcon}
+                onPress={() => toast.success('Quick edit selected')}
+              >
+                Quick edit
+              </FabMenuItem>
+              <FabMenuItem
+                icon={MessageSquarePlusIcon}
+                onPress={() => toast.info('Add comment selected')}
+              >
+                Add comment
+              </FabMenuItem>
+            </FabMenuContent>
+
+            <FabMenuTrigger
+              icon={PencilIcon}
+              closeIcon={MessageSquarePlusIcon}
+              variant='tertiary'
+              size='md'
+            />
+          </FabMenu>
         </View>
       </ShowcaseSection>
     </Showcase>
