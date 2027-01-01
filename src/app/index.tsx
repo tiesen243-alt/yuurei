@@ -1,7 +1,6 @@
 import {
   BellIcon,
   CalendarDaysIcon,
-  CheckIcon,
   ChevronRightIcon,
   CircleHelpIcon,
   PlusIcon,
