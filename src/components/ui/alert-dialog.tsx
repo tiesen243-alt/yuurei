@@ -8,6 +8,7 @@ import { Typography, TypographyContext } from '@/components/ui/typography'
 interface AlertDialogContextValue {
   open: boolean
   onOpenChange: (open: boolean) => void
+  titleID: string
 }
 
 const AlertDialogContext = React.createContext<AlertDialogContextValue | null>(
@@ -28,6 +29,7 @@ function AlertDialog({
 }: Partial<AlertDialogContextValue> & { children: React.ReactNode }) {
   const [internalOpen, setInternalOpen] = React.useState(false)
   const open = openProp ?? internalOpen
+  const titleID = React.useId()
 
   const handleOpenChange = React.useCallback(
     (nextOpen: boolean) => {
@@ -38,8 +40,8 @@ function AlertDialog({
   )
 
   const memoizedValue = React.useMemo(
-    () => ({ open, onOpenChange: handleOpenChange }),
-    [open, handleOpenChange]
+    () => ({ open, onOpenChange: handleOpenChange, titleID }),
+    [open, handleOpenChange, titleID]
   )
 
   return (
@@ -69,9 +71,11 @@ function AlertDialogTrigger({
 
 function AlertDialogContent({
   className,
+  accessibilityRole = 'alert',
+  accessibilityLabelledBy,
   ...props
 }: React.ComponentProps<typeof View>) {
-  const { open, onOpenChange } = useAlertDialog()
+  const { open, onOpenChange, titleID } = useAlertDialog()
 
   return (
     <Modal
@@ -95,9 +99,11 @@ function AlertDialogContent({
           <View
             data-slot='alert-dialog-content'
             className={cn(
-              'gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
+              'w-[calc(100%-2rem)] max-w-120 gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
               className
             )}
+            accessibilityRole={accessibilityRole}
+            accessibilityLabelledBy={accessibilityLabelledBy ?? titleID}
             {...props}
           />
         </TypographyContext>
@@ -134,10 +140,19 @@ function AlertDialogFooter({
 
 function AlertDialogTitle({
   variant = 'titleMedium',
+  accessibilityRole = 'header',
   ...props
 }: React.ComponentProps<typeof Typography>) {
+  const { titleID } = useAlertDialog()
+
   return (
-    <Typography data-slot='alert-dialog-title' variant={variant} {...props} />
+    <Typography
+      data-slot='alert-dialog-title'
+      variant={variant}
+      accessibilityRole={accessibilityRole}
+      nativeID={titleID}
+      {...props}
+    />
   )
 }
 
