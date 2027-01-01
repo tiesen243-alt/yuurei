@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, MoreHorizontalIcon } from 'lucide-react-native'
+import { ArrowUpRightIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react-native'
 import { View } from 'react-native'
 
 import { Showcase, ShowcaseSection } from '@/components/showcase'
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/card'
 import { Icon } from '@/components/ui/icon'
 import { Typography } from '@/components/ui/typography'
+import { toast } from '@/components/ui/toast'
 
 const CARD_VARIANTS = ['elevated', 'filled', 'outlined'] as const
 
@@ -66,6 +67,35 @@ export default function CardsScreen() {
             </Card>
           ))}
         </View>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title='Pressable card'
+        description='Use a pressable surface when the whole card represents one clear action.'
+      >
+        <Card
+          variant='outlined'
+          pressable
+          onPress={() =>
+            toast.success('Card opened', {
+              description: 'The entire surface responds to a press.',
+            })
+          }
+          className='gap-0'
+        >
+          <View className='flex-row items-center gap-3 p-4'>
+            <View className='size-12 items-center justify-center rounded-2xl bg-primary/10'>
+              <Icon as={ArrowUpRightIcon} className='text-primary' size={22} />
+            </View>
+            <View className='min-w-0 flex-1 gap-1'>
+              <CardTitle>Open project details</CardTitle>
+              <CardDescription>
+                Tap anywhere on this card to continue.
+              </CardDescription>
+            </View>
+            <Icon as={ChevronRightIcon} className='text-muted-foreground' />
+          </View>
+        </Card>
       </ShowcaseSection>
 
       <ShowcaseSection
