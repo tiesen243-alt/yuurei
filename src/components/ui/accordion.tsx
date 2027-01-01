@@ -119,10 +119,10 @@ function AccordionItem({
     ? value.includes(valueProp)
     : value === valueProp
 
-  const memoizedValue = React.useMemo(
-    () => ({ value, open, disabled }),
-    [value, open, disabled]
-  ) as AccordionItemContextValue
+  const memoizedValue = React.useMemo<AccordionItemContextValue>(
+    () => ({ value: valueProp, open, disabled }),
+    [valueProp, open, disabled]
+  )
 
   return (
     <AccordionItemContext value={memoizedValue}>
