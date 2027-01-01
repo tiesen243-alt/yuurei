@@ -99,10 +99,10 @@ function Select<TType extends SelectType = 'single'>({
   return (
     <SelectContext value={memoizedValue}>
       <BottomSheet
-        {...props}
         data-slot='select'
         open={isOpen}
         onOpenChange={setIsOpen}
+        {...props}
       />
     </SelectContext>
   )
@@ -114,6 +114,8 @@ function SelectTrigger({
   size = 'md',
   className,
   children,
+  accessibilityHint,
+  accessibilityState,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
   const { errorMessage, supportingText } = useSelect()
@@ -123,7 +125,6 @@ function SelectTrigger({
   return (
     <View className='w-full gap-1'>
       <BottomSheetTrigger
-        {...props}
         data-slot='select-trigger'
         variant={variant}
         shape={shape}
@@ -133,13 +134,12 @@ function SelectTrigger({
           invalid && 'border border-destructive',
           className
         )}
-        accessibilityHint={
-          props.accessibilityHint ?? errorMessage ?? supportingText
-        }
+        accessibilityHint={accessibilityHint ?? errorMessage ?? supportingText}
         accessibilityState={{
-          ...props.accessibilityState,
+          ...accessibilityState,
           ...(invalid ? { invalid: true } : {}),
         }}
+        {...props}
       >
         {children}
 
@@ -163,6 +163,7 @@ function SelectTrigger({
 
 function SelectValue({
   placeholder = 'Select an option',
+  variant = 'labelSmall',
   ...props
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { value, options } = useSelect()
@@ -184,9 +185,10 @@ function SelectValue({
 
   return (
     <Typography
-      {...props}
       data-slot='select-value'
+      variant={variant}
       className={isUnselected ? 'text-muted-foreground' : ''}
+      {...props}
     >
       {displayedText}
     </Typography>
@@ -199,7 +201,7 @@ function SelectContent({
   ...props
 }: React.ComponentProps<typeof BottomSheetContent> & { title?: string }) {
   return (
-    <BottomSheetContent {...props} data-slot='select-content'>
+    <BottomSheetContent data-slot='select-content' {...props}>
       <BottomSheetHeader>
         <BottomSheetTitle
           variant='titleSmall'
@@ -247,7 +249,6 @@ function SelectItem({
 
   return (
     <Button
-      {...props}
       data-slot='select-item'
       variant={isSelected ? 'filled' : 'text'}
       shape={shape}
@@ -256,6 +257,7 @@ function SelectItem({
       className={cn('justify-between', className)}
       onPress={handlePress}
       endIcon={isSelected ? CheckIcon : undefined}
+      {...props}
     >
       {children}
     </Button>
@@ -268,9 +270,9 @@ function SelectGroup({
 }: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='select-group'
       className={cn('scroll-my-1 p-1', className)}
+      {...props}
     />
   )
 }
@@ -282,10 +284,10 @@ function SelectLabel({
 }: React.ComponentProps<typeof Typography>) {
   return (
     <Typography
-      {...props}
       data-slot='select-label'
       variant={variant}
       className={cn('text-muted-foreground', className)}
+      {...props}
     />
   )
 }
@@ -296,9 +298,9 @@ function SelectSeparator({
 }: React.ComponentProps<typeof Separator>) {
   return (
     <Separator
-      {...props}
       data-slot='select-separator'
       className={cn('-mx-1 my-1 h-px', className)}
+      {...props}
     />
   )
 }

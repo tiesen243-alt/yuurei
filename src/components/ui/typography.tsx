@@ -48,7 +48,6 @@ function Typography({
 
   return (
     <Text
-      {...props}
       data-slot='typography'
       className={cn(typographyVariants({ variant }), ctxClassName, className)}
       accessibilityRole={
@@ -57,6 +56,7 @@ function Typography({
           ? 'header'
           : undefined)
       }
+      {...props}
     />
   )
 }

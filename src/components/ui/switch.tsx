@@ -59,7 +59,6 @@ function Switch({
 
   return (
     <TouchableOpacity
-      {...props}
       data-slot='switch'
       activeOpacity={0.8}
       className={cn(
@@ -77,6 +76,7 @@ function Switch({
         checked: isOn,
         ...(disabled === undefined ? {} : { disabled }),
       }}
+      {...props}
     >
       {label || description ? (
         <View className='flex-1 gap-0.5'>

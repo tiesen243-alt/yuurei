@@ -274,6 +274,7 @@ function ToastItem({
   return (
     <Animated.View
       {...panResponder.panHandlers}
+      data-slot='toast-item'
       onTouchStart={() => pauseToast(item.id)}
       onTouchEnd={() => resumeToast(item.id)}
       onTouchCancel={() => resumeToast(item.id)}
@@ -287,13 +288,16 @@ function ToastItem({
       accessibilityLiveRegion='assertive'
     >
       <TypographyContext value={toastVariants({ variant: item.type })}>
-        {icon && <Icon as={icon} />}
+        {icon && <Icon as={icon} data-slot='toast-item-icon' />}
 
-        <View className='min-w-0 flex-1'>
-          <Typography variant='labelLarge'>{item.title}</Typography>
+        <View data-slot='toast-item-content' className='min-w-0 flex-1'>
+          <Typography data-slot='toast-item-title' variant='labelLarge'>
+            {item.title}
+          </Typography>
 
           {item.description != null && (
             <Typography
+              data-slot='toast-item-description'
               variant='labelSmall'
               className='mt-1 text-muted-foreground dark:text-muted-foreground'
             >
@@ -320,14 +324,14 @@ function Toaster({
   return (
     <Portal name='toast'>
       <View
+        data-slot='toast'
         pointerEvents='box-none'
-        data-slot='toaster'
-        {...props}
         className={cn(
           'absolute right-4 left-4 z-50 gap-2',
           position === 'top' ? 'top-4' : 'bottom-4',
           className
         )}
+        {...props}
       >
         {toasts.map((item) => (
           <ToastItem

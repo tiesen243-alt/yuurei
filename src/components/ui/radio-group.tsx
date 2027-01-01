@@ -5,20 +5,19 @@ import { TouchableOpacity, View } from 'react-native'
 import { Typography } from '@/components/ui/typography'
 
 interface RadioGroupContextValue {
+  value?: string
   disabled?: boolean
   onValueChange: (value: string) => void
-  value?: string
 }
 
 const RadioGroupContext = React.createContext<RadioGroupContextValue | null>(
   null
 )
 
-interface RadioGroupProps extends React.ComponentProps<typeof View> {
-  defaultValue?: string
-  disabled?: boolean
-  onValueChange?: (value: string) => void | Promise<void>
-  value?: string
+function useRadioGroup() {
+  const context = React.use(RadioGroupContext)
+  if (!context) throw new Error('useRadioGroup must be used inside RadioGroup')
+  return context
 }
 
 function RadioGroup({
@@ -26,14 +25,16 @@ function RadioGroup({
   disabled,
   onValueChange,
   value,
+  className,
   ...props
-}: RadioGroupProps) {
+}: React.ComponentProps<typeof View> &
+  Partial<RadioGroupContextValue> & { defaultValue?: string }) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
   const selectedValue = value ?? uncontrolledValue
   const handleValueChange = React.useCallback(
-    async (nextValue: string) => {
+    (nextValue: string) => {
       if (value === undefined) setUncontrolledValue(nextValue)
-      await onValueChange?.(nextValue)
+      onValueChange?.(nextValue)
     },
     [onValueChange, value]
   )
@@ -48,7 +49,12 @@ function RadioGroup({
 
   return (
     <RadioGroupContext value={contextValue}>
-      <View {...props} data-slot='radio-group' accessibilityRole='radiogroup' />
+      <View
+        data-slot='radio-group'
+        accessibilityRole='radiogroup'
+        className={cn('gap-1', className)}
+        {...props}
+      />
     </RadioGroupContext>
   )
 }
@@ -68,30 +74,26 @@ function RadioGroupItem({
   accessibilityState,
   className,
   description,
-  disabled,
+  disabled: disabledProp,
   label,
-  value,
+  value: valueProp,
   ...props
 }: RadioGroupItemProps) {
-  const group = React.use(RadioGroupContext)
-  if (!group) {
-    throw new Error('RadioGroupItem must be rendered inside RadioGroup.')
-  }
+  const { value, disabled, onValueChange } = useRadioGroup()
 
-  const selected = group.value === value
-  const isDisabled = group.disabled === true ? true : disabled === true
+  const selected = value === valueProp
+  const isDisabled = disabled === true ? true : disabledProp === true
 
   return (
     <TouchableOpacity
-      {...props}
       data-slot='radio-group-item'
       activeOpacity={0.8}
       className={cn(
-        'min-h-12 flex-row items-center gap-2',
+        'flex-row items-center gap-2',
         isDisabled && 'opacity-40',
         className
       )}
-      onPress={() => group.onValueChange(value)}
+      onPress={() => onValueChange(valueProp)}
       disabled={isDisabled}
       accessibilityRole='radio'
       accessibilityLabel={accessibilityLabel ?? label}
@@ -101,6 +103,7 @@ function RadioGroupItem({
         checked: selected,
         disabled: isDisabled,
       }}
+      {...props}
     >
       <View className='size-10 items-center justify-center rounded-full'>
         <View

@@ -48,7 +48,6 @@ function Checkbox({
 
   return (
     <TouchableOpacity
-      {...props}
       data-slot='checkbox'
       activeOpacity={0.8}
       className={cn(
@@ -66,6 +65,7 @@ function Checkbox({
         checked: indeterminate ? 'mixed' : checked,
         ...(disabled === undefined ? {} : { disabled }),
       }}
+      {...props}
     >
       <View className='size-10 items-center justify-center rounded-full'>
         <View

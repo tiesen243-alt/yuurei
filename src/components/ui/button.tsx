@@ -132,11 +132,13 @@ function Button({
 
   accessibilityRole = 'button',
   accessibilityState,
+  accessibilityLabel,
   disabled,
 
   startIcon,
   endIcon,
   children,
+
   ...props
 }: ButtonProps) {
   const restingRadius =
@@ -183,7 +185,6 @@ function Button({
       value={cn(buttonTextVariants({ variant, size }), textClassName)}
     >
       <TouchableOpacity
-        {...props}
         data-slot='button'
         activeOpacity={0.8}
         className={cn(
@@ -203,7 +204,7 @@ function Button({
 
         accessibilityRole={accessibilityRole}
         accessibilityLabel={
-          props.accessibilityLabel ??
+          accessibilityLabel ??
           (typeof children === 'string' ? children : undefined)
         }
         accessibilityState={{
@@ -211,6 +212,7 @@ function Button({
           ...(disabled === undefined ? {} : { disabled }),
         }}
         disabled={disabled}
+        {...props}
       >
         {startIcon && <Icon as={startIcon} size={BUTTON_ICON_SIZES[size]} />}
 

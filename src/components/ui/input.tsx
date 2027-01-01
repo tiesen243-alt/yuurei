@@ -124,6 +124,7 @@ function Input({
   placeholderTextColorClassName: __,
 
   ref,
+  multiline,
   ...props
 }: InputProps) {
   const [focused, setFocused] = React.useState(false)
@@ -177,19 +178,19 @@ function Input({
             visible={hasFloatingLabel}
           />
           <TextInput
-            {...props}
             data-slot='input'
+            multiline={multiline}
             className={cn(
               'min-w-0 flex-1 px-4 text-base leading-6 text-foreground outline-none',
               hasFloatingLabel ? 'h-6 min-h-6 pt-5' : 'min-h-14',
-              props.multiline && 'mt-3',
+              multiline && 'mt-3',
               className
             )}
             value={value ?? uncontrolledValue}
             onChangeText={handleChangeText}
             onFocus={handleFocus}
             onBlur={handleBlur}
-            textAlignVertical={props.multiline ? 'top' : 'center'}
+            textAlignVertical={multiline ? 'top' : 'center'}
             placeholder={hasFloatingLabel ? undefined : (placeholder ?? label)}
             placeholderTextColorClassName='accent-muted-foreground'
             accessibilityLabel={accessibilityLabel ?? label ?? placeholder}
@@ -202,6 +203,7 @@ function Input({
               ...(invalid ? { invalid: true } : {}),
             }}
             editable={props.editable ?? !disabled}
+            {...props}
           />
         </View>
 

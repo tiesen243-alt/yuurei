@@ -21,8 +21,10 @@ interface AvatarContextValue {
 
 const AvatarContext = React.createContext<AvatarContextValue | null>(null)
 
-interface AvatarProps extends React.ComponentProps<typeof View> {
-  size?: AvatarSize
+function useAvatar() {
+  const context = React.use(AvatarContext)
+  if (!context) throw new Error('useAvatar must be rendered inside Avatar')
+  return context
 }
 
 function Avatar({
@@ -32,17 +34,17 @@ function Avatar({
   className,
   size = 'md',
   ...props
-}: AvatarProps) {
+}: React.ComponentProps<typeof View> & { size?: AvatarSize }) {
   const [imageLoaded, setImageLoaded] = React.useState(false)
-  const context = React.useMemo(
+
+  const memoizedValue = React.useMemo(
     () => ({ imageLoaded, setImageLoaded, size }),
     [imageLoaded, size]
   )
 
   return (
-    <AvatarContext value={context}>
+    <AvatarContext value={memoizedValue}>
       <View
-        {...props}
         data-slot='avatar'
         accessibilityLabel={accessibilityLabel}
         accessibilityRole={
@@ -53,6 +55,7 @@ function Avatar({
           AVATAR_SIZES[size],
           className
         )}
+        {...props}
       >
         {children}
       </View>
@@ -60,23 +63,17 @@ function Avatar({
   )
 }
 
-type AvatarImageProps = React.ComponentProps<typeof Image>
-
 function AvatarImage({
   className,
   onError,
   onLoad,
   source,
   ...props
-}: AvatarImageProps) {
-  const ctx = React.use(AvatarContext)
-  if (!ctx) throw new Error('AvatarImage must be rendered inside Avatar.')
-
-  const { imageLoaded, setImageLoaded } = ctx
+}: React.ComponentProps<typeof Image>) {
+  const { imageLoaded, setImageLoaded } = useAvatar()
 
   return (
     <Image
-      {...props}
       data-slot='avatar-image'
       accessible={false}
       className={cn(
@@ -93,33 +90,28 @@ function AvatarImage({
         setImageLoaded(false)
         onError?.(event)
       }}
+      {...props}
     />
   )
-}
-
-interface AvatarFallbackProps extends React.ComponentProps<typeof View> {
-  children: React.ReactNode
 }
 
 function AvatarFallback({
   children,
   className,
   ...props
-}: AvatarFallbackProps) {
-  const ctx = React.use(AvatarContext)
-  if (!ctx) throw new Error('AvatarFallback must be rendered inside Avatar.')
-
-  if (ctx.imageLoaded) return null
+}: React.ComponentProps<typeof View>) {
+  const { imageLoaded, size } = useAvatar()
+  if (imageLoaded) return null
 
   return (
     <View
-      {...props}
       data-slot='avatar-fallback'
       className={cn('absolute inset-0 items-center justify-center', className)}
+      {...props}
     >
       <Typography
-        variant={ctx.size === 'sm' ? 'labelMedium' : 'titleSmall'}
-        className='text-secondary-foreground'
+        variant={size === 'sm' ? 'labelMedium' : 'titleSmall'}
+        className='text-muted-foreground'
       >
         {children}
       </Typography>

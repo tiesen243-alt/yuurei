@@ -68,7 +68,6 @@ function Fab({
   return (
     <TypographyContext value={fabIconVariants({ variant, size })}>
       <TouchableOpacity
-        {...props}
         data-slot='fab'
         activeOpacity={0.8}
         className={cn(fabVariants({ variant, size }), className)}
@@ -79,6 +78,7 @@ function Fab({
           ...(disabled === undefined ? {} : { disabled }),
         }}
         disabled={disabled}
+        {...props}
       />
     </TypographyContext>
   )

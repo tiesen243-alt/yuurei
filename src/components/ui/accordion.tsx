@@ -21,15 +21,13 @@ interface AccordionContextValue {
   value: AccordionValue
 }
 
-interface AccordionItemContextValue {
-  disabled: boolean
-  open: boolean
-  value: string
-}
-
 const AccordionContext = React.createContext<AccordionContextValue | null>(null)
-const AccordionItemContext =
-  React.createContext<AccordionItemContextValue | null>(null)
+
+function useAccordion() {
+  const context = React.use(AccordionContext)
+  if (!context) throw new Error('useAccordion must be used inside Accordion')
+  return context
+}
 
 interface AccordionProps extends React.ComponentProps<typeof View> {
   defaultValue?: AccordionValue
@@ -44,6 +42,7 @@ function Accordion({
   onValueChange,
   type = 'single',
   value,
+  className,
   ...props
 }: AccordionProps) {
   const [uncontrolledValue, setUncontrolledValue] =
@@ -51,7 +50,8 @@ function Accordion({
       defaultValue ?? (type === 'multiple' ? [] : '')
     )
   const currentValue = value ?? uncontrolledValue
-  const contextValue = React.useMemo(
+
+  const memoizedValue = React.useMemo(
     () => ({
       type,
       value: currentValue,
@@ -73,14 +73,14 @@ function Accordion({
   )
 
   return (
-    <AccordionContext value={contextValue}>
+    <AccordionContext value={memoizedValue}>
       <View
-        {...props}
         data-slot='accordion'
         className={cn(
           'overflow-hidden rounded-xl border border-border',
-          props.className
+          className
         )}
+        {...props}
       >
         {children}
       </View>
@@ -88,30 +88,46 @@ function Accordion({
   )
 }
 
+interface AccordionItemContextValue {
+  disabled: boolean
+  open: boolean
+  value: string
+}
+
+const AccordionItemContext =
+  React.createContext<AccordionItemContextValue | null>(null)
+
+function useAccordionItem() {
+  const context = React.use(AccordionItemContext)
+  if (!context)
+    throw new Error('useAccordionItem must be used inside AccordionItem')
+  return context
+}
+
 function AccordionItem({
   children,
   disabled = false,
-  value,
+  value: valueProp,
+  className,
   ...props
 }: React.ComponentProps<typeof View> & { value: string; disabled?: boolean }) {
-  const accordion = React.use(AccordionContext)
-  if (!accordion)
-    throw new Error('AccordionItem must be rendered inside Accordion.')
-  const open = Array.isArray(accordion.value)
-    ? accordion.value.includes(value)
-    : accordion.value === value
+  const { value } = useAccordion()
+
+  const open = Array.isArray(value)
+    ? value.includes(valueProp)
+    : value === valueProp
 
   const memoizedValue = React.useMemo(
     () => ({ value, open, disabled }),
     [value, open, disabled]
-  )
+  ) as AccordionItemContextValue
 
   return (
     <AccordionItemContext value={memoizedValue}>
       <View
-        {...props}
         data-slot='accordion-item'
-        className={cn('bg-card', props.className, disabled && 'opacity-50')}
+        className={cn('bg-card', className, disabled && 'opacity-50')}
+        {...props}
       >
         {children}
       </View>
@@ -124,27 +140,26 @@ function AccordionTrigger({
   accessibilityLabel,
   children,
   className,
-  disabled,
+  disabled: disabledProp,
   onPress,
   ...props
 }: React.ComponentProps<typeof Pressable>) {
-  const accordion = React.use(AccordionContext)
-  const item = React.use(AccordionItemContext)
-  if (!accordion || !item)
-    throw new Error('AccordionTrigger must be rendered inside AccordionItem.')
-  const isDisabled = disabled ?? item.disabled
+  const { onValueChange } = useAccordion()
+  const { open, value, disabled } = useAccordionItem()
+
+  const isDisabled = disabledProp ?? disabled
 
   const rotateAnimation = useAnimatedValue(0)
 
   React.useEffect(() => {
-    const toValue = item.open ? 1 : 0
+    const toValue = open ? 1 : 0
     Animated.spring(rotateAnimation, {
       toValue,
       speed: 24,
       bounciness: 3,
       useNativeDriver: true,
     }).start()
-  }, [item.open, rotateAnimation])
+  }, [open, rotateAnimation])
 
   const rotateInterpolate = rotateAnimation.interpolate({
     inputRange: [0, 1],
@@ -153,7 +168,6 @@ function AccordionTrigger({
 
   return (
     <Pressable
-      {...props}
       data-slot='accordion-trigger'
       className={cn(
         'min-h-14 flex-row items-center justify-between gap-4 px-4 py-3',
@@ -162,7 +176,7 @@ function AccordionTrigger({
       disabled={isDisabled}
       onPress={(event) => {
         onPress?.(event)
-        if (!isDisabled) accordion.onValueChange(item.value)
+        if (!isDisabled) onValueChange(value)
       }}
       accessibilityRole='button'
       accessibilityLabel={
@@ -170,7 +184,8 @@ function AccordionTrigger({
         (typeof children === 'string' ? children : undefined)
       }
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: isDisabled, expanded: item.open }}
+      accessibilityState={{ disabled: isDisabled, expanded: open }}
+      {...props}
     >
       {typeof children === 'string' ? (
         <Typography variant='titleSmall' className='flex-1'>
@@ -194,33 +209,30 @@ function AccordionContent({
   className,
   ...props
 }: React.ComponentProps<typeof View>) {
-  const item = React.use(AccordionItemContext)
-
-  if (!item)
-    throw new Error('AccordionContent must be rendered inside AccordionItem.')
+  const { open } = useAccordionItem()
 
   const [contentHeight, setContentHeight] = React.useState(0)
   const height = useAnimatedValue(0)
 
   React.useEffect(() => {
     Animated.timing(height, {
-      toValue: item.open ? contentHeight : 0,
+      toValue: open ? contentHeight : 0,
       duration: 250,
       // oxlint-disable-next-line typescript/unbound-method
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }).start()
-  }, [item.open, contentHeight, height])
+  }, [open, contentHeight, height])
 
   return (
     <Animated.View
-      {...props}
       data-slot='accordion-content'
       style={{ height }}
       className={cn('overflow-hidden', className)}
-      accessibilityElementsHidden={!item.open}
-      importantForAccessibility={item.open ? 'auto' : 'no-hide-descendants'}
+      accessibilityElementsHidden={!open}
+      importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
       accessibilityLiveRegion='polite'
+      {...props}
     >
       <View
         className='absolute right-0 left-0 px-4 pb-4'

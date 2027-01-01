@@ -10,7 +10,6 @@ function Separator({
 }) {
   return (
     <View
-      {...props}
       data-slot='separator'
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
       role='separator'
@@ -20,6 +19,7 @@ function Separator({
         orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
         className
       )}
+      {...props}
     />
   )
 }

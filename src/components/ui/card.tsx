@@ -26,11 +26,6 @@ interface CardProps
   isPressable?: boolean
 }
 
-interface CardTextProps extends Omit<
-  React.ComponentProps<typeof Typography>,
-  'variant'
-> {}
-
 function Card({
   variant = 'elevated',
   className,
@@ -42,11 +37,11 @@ function Card({
   return (
     <TypographyContext value='text-sm text-card-foreground'>
       <Comp
-        {...props}
         data-slot='card'
         activeOpacity={0.8}
         accessibilityRole={isPressable ? 'button' : undefined}
         className={cn(cardVariants({ variant }), className)}
+        {...props}
       />
     </TypographyContext>
   )
@@ -58,34 +53,42 @@ function CardHeader({
 }: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='card-header'
       className={cn(
         'group/card-header @container/card-header gap-1 rounded-t-xl px-4',
         className
       )}
+      {...props}
     />
   )
 }
 
-function CardTitle({ className, ...props }: CardTextProps) {
+function CardTitle({
+  variant = 'titleMedium',
+  className,
+  ...props
+}: React.ComponentProps<typeof Typography>) {
   return (
     <Typography
-      {...props}
       data-slot='card-title'
-      variant='titleMedium'
+      variant={variant}
       className={cn('text-base leading-snug font-medium', className)}
+      {...props}
     />
   )
 }
 
-function CardDescription({ className, ...props }: CardTextProps) {
+function CardDescription({
+  variant = 'bodySmall',
+  className,
+  ...props
+}: React.ComponentProps<typeof Typography>) {
   return (
     <Typography
-      {...props}
       data-slot='card-description'
-      variant='bodySmall'
+      variant={variant}
       className={cn('text-sm text-muted-foreground', className)}
+      {...props}
     />
   )
 }
@@ -96,9 +99,9 @@ function CardContent({
 }: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='card-content'
       className={cn('px-4', className)}
+      {...props}
     />
   )
 }
@@ -109,9 +112,9 @@ function CardFooter({
 }: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='card-footer'
       className={cn('flex flex-row items-center rounded-b-xl px-4', className)}
+      {...props}
     />
   )
 }

@@ -1,0 +1,188 @@
+import { cn } from 'cn'
+import * as React from 'react'
+import { Modal, View } from 'react-native'
+
+import { Button } from '@/components/ui/button'
+import { Typography, TypographyContext } from '@/components/ui/typography'
+
+interface AlertDialogContextValue {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+const AlertDialogContext = React.createContext<AlertDialogContextValue | null>(
+  null
+)
+
+function useAlertDialog() {
+  const context = React.use(AlertDialogContext)
+  if (!context)
+    throw new Error('useAlertDialog must be used inside AlertDialog')
+  return context
+}
+
+function AlertDialog({
+  open: openProp,
+  onOpenChange,
+  children,
+}: Partial<AlertDialogContextValue> & { children: React.ReactNode }) {
+  const [internalOpen, setInternalOpen] = React.useState(false)
+  const open = openProp ?? internalOpen
+
+  const handleOpenChange = React.useCallback(
+    (nextOpen: boolean) => {
+      if (openProp === undefined) setInternalOpen(nextOpen)
+      onOpenChange?.(nextOpen)
+    },
+    [openProp, onOpenChange]
+  )
+
+  const memoizedValue = React.useMemo(
+    () => ({ open, onOpenChange: handleOpenChange }),
+    [open, handleOpenChange]
+  )
+
+  return (
+    <AlertDialogContext value={memoizedValue} data-slot='alert-dialog'>
+      {children}
+    </AlertDialogContext>
+  )
+}
+
+function AlertDialogTrigger({
+  onPress,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { onOpenChange } = useAlertDialog()
+
+  return (
+    <Button
+      data-slot='alert-dialog-trigger'
+      onPress={(event) => {
+        onOpenChange(true)
+        onPress?.(event)
+      }}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof View>) {
+  const { open, onOpenChange } = useAlertDialog()
+
+  return (
+    <Modal
+      data-slot='alert-dialog-portal'
+      visible={open}
+      animationType='fade'
+      onRequestClose={() => onOpenChange(false)}
+      accessibilityViewIsModal
+      transparent
+    >
+      <View
+        data-slot='alert-dialog-backdrop'
+        className='absolute flex-1 bg-black/10'
+      />
+
+      <View
+        className='flex-1 items-center justify-center'
+        accessibilityViewIsModal
+      >
+        <TypographyContext value='text-popover-foreground'>
+          <View
+            data-slot='alert-dialog-content'
+            className={cn(
+              'gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
+              className
+            )}
+            {...props}
+          />
+        </TypographyContext>
+      </View>
+    </Modal>
+  )
+}
+
+function AlertDialogHeader({
+  className,
+  ...props
+}: React.ComponentProps<typeof View>) {
+  return (
+    <View
+      data-slot='alert-dialog-header'
+      className={cn('gap-1.5', className)}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogFooter({
+  className,
+  ...props
+}: React.ComponentProps<typeof View>) {
+  return (
+    <View
+      data-slot='alert-dialog-footer'
+      className={cn('flex-row items-center justify-end', className)}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogTitle({
+  variant = 'titleMedium',
+  ...props
+}: React.ComponentProps<typeof Typography>) {
+  return (
+    <Typography data-slot='alert-dialog-title' variant={variant} {...props} />
+  )
+}
+
+function AlertDialogDescription({
+  variant = 'bodyMedium',
+  className,
+  ...props
+}: React.ComponentProps<typeof Typography>) {
+  return (
+    <Typography
+      data-slot='alert-dialog-description'
+      variant={variant}
+      className={cn('text-muted-foreground', className)}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogClose({
+  variant = 'tonal',
+  onPress,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { onOpenChange } = useAlertDialog()
+
+  return (
+    <Button
+      data-slot='alert-dialog-close'
+      variant={variant}
+      onPress={(event) => {
+        onOpenChange(false)
+        onPress?.(event)
+      }}
+      {...props}
+    />
+  )
+}
+
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogClose,
+}

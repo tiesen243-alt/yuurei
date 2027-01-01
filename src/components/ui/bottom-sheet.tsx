@@ -14,7 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Button } from '@/components/ui/button'
-import { Typography } from '@/components/ui/typography'
+import { Typography, TypographyContext } from '@/components/ui/typography'
 
 interface BottomSheetContextValue {
   onOpenChange: (open: boolean) => void
@@ -32,38 +32,31 @@ function useBottomSheet() {
   return context
 }
 
-interface BottomSheetProps {
-  children: React.ReactNode
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  open?: boolean
-}
-
 function BottomSheet({
-  children,
-  defaultOpen = false,
+  open: openProp,
   onOpenChange,
-  open,
-}: BottomSheetProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-
-  const isOpen = open ?? uncontrolledOpen
+  children,
+}: Partial<BottomSheetContextValue> & { children: React.ReactNode }) {
+  const [internalOpen, setInternalOpen] = React.useState(false)
+  const open = openProp ?? internalOpen
 
   const handleOpenChange = React.useCallback(
     (nextOpen: boolean) => {
-      if (open === undefined) setUncontrolledOpen(nextOpen)
+      if (openProp === undefined) setInternalOpen(nextOpen)
       onOpenChange?.(nextOpen)
     },
-    [open, onOpenChange]
+    [openProp, onOpenChange]
   )
 
-  const contextValue = React.useMemo(
-    () => ({ open: isOpen, onOpenChange: handleOpenChange }),
-    [isOpen, handleOpenChange]
+  const memoizedValue = React.useMemo(
+    () => ({ open, onOpenChange: handleOpenChange }),
+    [open, handleOpenChange]
   )
 
   return (
-    <BottomSheetContext value={contextValue}>{children}</BottomSheetContext>
+    <BottomSheetContext value={memoizedValue} data-slot='bottom-sheet'>
+      {children}
+    </BottomSheetContext>
   )
 }
 
@@ -71,24 +64,18 @@ function BottomSheetTrigger({
   onPress,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const ctx = useBottomSheet()
+  const { onOpenChange } = useBottomSheet()
 
   return (
     <Button
-      {...props}
       data-slot='bottom-sheet-trigger'
       onPress={(event) => {
+        onOpenChange(true)
         onPress?.(event)
-        ctx.onOpenChange(true)
       }}
+      {...props}
     />
   )
-}
-
-interface BottomSheetContentProps extends React.ComponentProps<typeof View> {
-  children: React.ReactNode
-  contentContainerClassName?: string
-  snapPoints?: readonly number[]
 }
 
 const DEFAULT_BOTTOM_SHEET_SNAP_POINTS = [0.33, 0.67, 0.9] as const
@@ -118,12 +105,11 @@ function findNearestSnapIndex(
 function BottomSheetContent({
   children,
   className,
-  contentContainerClassName,
   snapPoints = DEFAULT_BOTTOM_SHEET_SNAP_POINTS,
   style,
   ...props
-}: BottomSheetContentProps) {
-  const ctx = useBottomSheet()
+}: React.ComponentProps<typeof View> & { snapPoints?: readonly number[] }) {
+  const { open, onOpenChange } = useBottomSheet()
 
   const insets = useSafeAreaInsets()
   const { height: windowHeight, width: windowWidth } = useWindowDimensions()
@@ -154,14 +140,14 @@ function BottomSheetContent({
   const animatedHeight = useAnimatedValue(0)
   const overlayOpacity = useAnimatedValue(0)
 
-  const [rendered, setRendered] = React.useState(ctx.open)
+  const [rendered, setRendered] = React.useState(open)
 
-  const renderedRef = React.useRef(ctx.open)
+  const renderedRef = React.useRef(open)
   const longPressRef = React.useRef(false)
   const startHeightRef = React.useRef(0)
 
   React.useEffect(() => {
-    if (ctx.open) {
+    if (open) {
       renderedRef.current = true
       setRendered(true)
 
@@ -214,7 +200,7 @@ function BottomSheetContent({
       animatedHeight.stopAnimation()
       overlayOpacity.stopAnimation()
     }
-  }, [ctx.open, initialHeight, animatedHeight, overlayOpacity])
+  }, [open, initialHeight, animatedHeight, overlayOpacity])
 
   const animateToHeight = React.useCallback(
     (height: number) => {
@@ -238,14 +224,14 @@ function BottomSheetContent({
         const nextHeight = snapHeights[currentIndex + 1]
 
         if (nextHeight === undefined) {
-          if (closeAtMaximum) ctx.onOpenChange(false)
+          if (closeAtMaximum) onOpenChange(false)
           return
         }
 
         animateToHeight(nextHeight)
       })
     },
-    [animatedHeight, animateToHeight, ctx, snapHeights]
+    [animatedHeight, animateToHeight, onOpenChange, snapHeights]
   )
 
   const panResponder = React.useMemo(
@@ -309,40 +295,39 @@ function BottomSheetContent({
       data-slot='bottom-sheet-portal'
       visible={rendered}
       animationType='none'
-      onRequestClose={() => ctx.onOpenChange(false)}
+      onRequestClose={() => onOpenChange(false)}
       accessibilityViewIsModal
       statusBarTranslucent
       transparent
     >
-      <View className='flex-1 items-center justify-end'>
+      <View
+        data-slot='bottom-sheet-backdrop'
+        className='flex-1 items-center justify-end'
+      >
         <Animated.View
-          className='absolute inset-0 bg-black/30'
+          className='absolute inset-0 bg-black/10'
           style={{ opacity: overlayOpacity }}
         >
           <Pressable
             className='flex-1'
-            onPress={() => ctx.onOpenChange(false)}
+            onPress={() => onOpenChange(false)}
             accessible={false}
           />
         </Animated.View>
 
         <Animated.View
-          {...props}
           data-slot='bottom-sheet-content'
-          accessibilityViewIsModal
-          className={cn(
-            'absolute bottom-0 w-full max-w-160 overflow-hidden rounded-t-6xl border border-b-0 border-border bg-card pt-2 shadow-xl',
-            className
-          )}
+          className='absolute bottom-0 w-full max-w-160 overflow-hidden rounded-t-6xl border border-b-0 border-border bg-popover pt-2 shadow-xl'
           style={[
             {
               height: animatedHeight,
               width: windowWidth - (wideWindow ? 112 : 0),
-              maxWidth: 640,
               paddingBottom: Math.max(insets.bottom, 16),
             },
             style,
           ]}
+          accessibilityViewIsModal
+          {...props}
         >
           <View {...panResponder.panHandlers}>
             <Pressable
@@ -369,13 +354,12 @@ function BottomSheetContent({
 
           <ScrollView
             className='shrink'
-            contentContainerClassName={cn(
-              'gap-4 px-6 pb-4',
-              contentContainerClassName
-            )}
+            contentContainerClassName={cn('gap-4 px-6 pb-4', className)}
             keyboardShouldPersistTaps='handled'
           >
-            {children}
+            <TypographyContext value='text-popover-foreground'>
+              {children}
+            </TypographyContext>
           </ScrollView>
         </Animated.View>
       </View>
@@ -383,14 +367,15 @@ function BottomSheetContent({
   )
 }
 
-interface BottomSheetHeaderProps extends React.ComponentProps<typeof View> {}
-
-function BottomSheetHeader({ className, ...props }: BottomSheetHeaderProps) {
+function BottomSheetHeader({
+  className,
+  ...props
+}: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='bottom-sheet-header'
       className={cn('gap-1 pb-2', className)}
+      {...props}
     />
   )
 }
@@ -400,37 +385,34 @@ function BottomSheetTitle({
   ...props
 }: React.ComponentProps<typeof Typography>) {
   return (
-    <Typography {...props} data-slot='bottom-sheet-title' variant={variant} />
+    <Typography data-slot='bottom-sheet-title' variant={variant} {...props} />
   )
 }
 
-interface BottomSheetDescriptionProps extends Omit<
-  React.ComponentProps<typeof Typography>,
-  'variant'
-> {}
-
 function BottomSheetDescription({
+  variant = 'bodyMedium',
   className,
   ...props
-}: BottomSheetDescriptionProps) {
+}: React.ComponentProps<typeof Typography>) {
   return (
     <Typography
-      {...props}
       data-slot='bottom-sheet-description'
-      variant='bodyMedium'
+      variant={variant}
       className={cn('text-muted-foreground', className)}
+      {...props}
     />
   )
 }
 
-interface BottomSheetFooterProps extends React.ComponentProps<typeof View> {}
-
-function BottomSheetFooter({ className, ...props }: BottomSheetFooterProps) {
+function BottomSheetFooter({
+  className,
+  ...props
+}: React.ComponentProps<typeof View>) {
   return (
     <View
-      {...props}
       data-slot='bottom-sheet-footer'
       className={cn('flex-row justify-end gap-2 pt-2', className)}
+      {...props}
     />
   )
 }

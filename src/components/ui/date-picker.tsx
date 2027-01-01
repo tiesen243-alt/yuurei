@@ -75,7 +75,7 @@ const DatePickerContext = React.createContext<DatePickerContextValue | null>(
 
 function useDatePicker() {
   const context = React.useContext(DatePickerContext)
-  if (!context) throw new Error('useDatePicker must be used inside DatePicker.')
+  if (!context) throw new Error('useDatePicker must be used inside DatePicker')
   return context
 }
 
@@ -109,10 +109,8 @@ function selectDate(
   }
 
   const from = isDateRange(draft) ? draft.from : undefined
-
-  if (rangeTarget === 'from' || !from) {
+  if (rangeTarget === 'from' || !from)
     return { draft: { from: date, to: undefined }, rangeTarget: 'to' }
-  }
 
   return {
     draft: isBeforeDay(date, from)
@@ -201,7 +199,9 @@ function DatePicker({
   children,
 }: DatePickerProps) {
   if (!Number.isInteger(step) || step < 1 || step > 3599) {
-    throw new RangeError('DatePicker step must be an integer between 1 and 3599 seconds.')
+    throw new RangeError(
+      'DatePicker step must be an integer between 1 and 3599 seconds.'
+    )
   }
 
   // oxlint-disable-next-line react/hook-use-state
@@ -339,15 +339,12 @@ function DatePickerTrigger({
   size = 'md',
   className,
   children,
+  accessibilityHint,
+  accessibilityState,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
-  const {
-    mode,
-    disabled,
-    errorMessage,
-    supportingText,
-    handleOpenChange,
-  } = useDatePicker()
+  const { mode, disabled, errorMessage, supportingText, handleOpenChange } =
+    useDatePicker()
   const invalid = Boolean(errorMessage)
   const helperText = errorMessage ?? supportingText
 
@@ -356,7 +353,6 @@ function DatePickerTrigger({
   return (
     <View className='w-full gap-1'>
       <BottomSheetTrigger
-        {...props}
         data-slot='date-picker-trigger'
         disabled={disabled}
         variant={variant}
@@ -367,14 +363,13 @@ function DatePickerTrigger({
           invalid && 'border border-destructive',
           className
         )}
-        accessibilityHint={
-          props.accessibilityHint ?? errorMessage ?? supportingText
-        }
+        accessibilityHint={accessibilityHint ?? errorMessage ?? supportingText}
         accessibilityState={{
-          ...props.accessibilityState,
+          ...accessibilityState,
           ...(invalid ? { invalid: true } : {}),
         }}
         onPress={handleOpenChange}
+        {...props}
       >
         {children}
 
@@ -398,6 +393,7 @@ function DatePickerTrigger({
 
 function DatePickerValue({
   placeholder = 'Select date',
+  variant = 'labelSmall',
   ...props
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { mode, value, locale } = useDatePicker()
@@ -424,9 +420,10 @@ function DatePickerValue({
 
   return (
     <Typography
-      {...props}
       data-slot='date-picker-value'
+      variant={variant}
       className={isUnselected ? 'text-muted-foreground' : ''}
+      {...props}
     >
       {displayValue}
     </Typography>
@@ -441,9 +438,9 @@ function DatePickerContent({
 
   return (
     <BottomSheetContent
-      {...props}
       data-slot='date-picker-content'
       snapPoints={[...(mode === 'datetime' ? [0.8] : [0.6]), 0.9]}
+      {...props}
     >
       {children}
 
@@ -664,12 +661,12 @@ function TimeColumn({
 function DatePickerTime({
   title = 'Select time',
 }: Readonly<{ title?: string }>) {
-  const context = useDatePicker()
+  const { draft, today, step, setDraft } = useDatePicker()
 
-  const value = context.draft instanceof Date ? context.draft : context.today
+  const value = draft instanceof Date ? draft : today
 
-  const showSeconds = context.step < 60
-  const minuteStep = Math.max(1, Math.floor(context.step / 60))
+  const showSeconds = step < 60
+  const minuteStep = Math.max(1, Math.floor(step / 60))
 
   const updateTime = (
     unit: 'hours' | 'minutes' | 'seconds',
@@ -685,11 +682,13 @@ function DatePickerTime({
         next.setMinutes((value.getMinutes() + amount * minuteStep + 60) % 60)
         break
       case 'seconds':
-        next.setSeconds((value.getSeconds() + amount * context.step + 60) % 60)
+        next.setSeconds((value.getSeconds() + amount * step + 60) % 60)
+        break
+      default:
         break
     }
 
-    context.setDraft(next)
+    setDraft(next)
   }
 
   return (
@@ -763,10 +762,10 @@ function RangeField({
 function DatePickerDateRange({
   title = 'Select date range',
 }: Readonly<{ title?: string }>) {
-  const context = useDatePicker()
+  const { draft, rangeTarget } = useDatePicker()
 
-  const range = isDateRange(context.draft) ? context.draft : undefined
-  const selectedDate = range?.[context.rangeTarget]
+  const range = isDateRange(draft) ? draft : undefined
+  const selectedDate = range?.[rangeTarget]
 
   return (
     <>

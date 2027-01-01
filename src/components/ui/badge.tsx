@@ -53,7 +53,6 @@ export function Badge({
   return (
     <TypographyContext value={badgeTextVariants({ variant })}>
       <View
-        {...props}
         data-slot='badge'
         className={cn(
           badgeVariants({ variant }),
@@ -61,6 +60,7 @@ export function Badge({
           endIcon && 'pr-2',
           className
         )}
+        {...props}
       >
         {startIcon && <Icon as={startIcon} size={13} />}
         {children}
