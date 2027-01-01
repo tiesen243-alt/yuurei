@@ -80,6 +80,12 @@ const GROUPS = [
         icon: PlusIcon,
       },
       {
+        name: 'FAB menus',
+        description: 'Expandable groups of quick actions',
+        href: '/components/fab-menus',
+        icon: PlusIcon,
+      },
+      {
         name: 'Bottom sheets',
         description: 'Focused modal surfaces',
         href: '/components/bottom-sheets',
