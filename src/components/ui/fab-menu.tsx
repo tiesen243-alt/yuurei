@@ -61,7 +61,7 @@ function FabMenu({
         data-slot='fab-menu'
         className={cn('items-end gap-3', className)}
         {...props}
-       />
+      />
     </FabMenuContext>
   )
 }

@@ -542,10 +542,7 @@ export default function IndexScreen() {
 
       <FabMenu className='absolute right-5 bottom-5'>
         <FabMenuContent>
-          <FabMenuItem
-            icon={PlusIcon}
-            onPress={() => setCreateOpen(true)}
-          >
+          <FabMenuItem icon={PlusIcon} onPress={() => setCreateOpen(true)}>
             New task
           </FabMenuItem>
           <FabMenuItem
