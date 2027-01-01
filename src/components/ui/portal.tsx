@@ -20,15 +20,11 @@ const PortalContext = React.createContext<PortalContextValue | null>(null)
 function usePortal() {
   const context = React.use(PortalContext)
   if (!context)
-    throw new Error('Portal components must be used inside PortalProvider')
+    throw new Error('usePortal components must be used inside PortalProvider')
   return context
 }
 
-function PortalProvider({
-  name,
-  hostName = DEFAULT_PORTAL_HOST,
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+function PortalProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   const [map, setMap] = React.useState<PortalHostMap>(
     () => new Map([[DEFAULT_PORTAL_HOST, new Map<string, React.ReactNode>()]])
   )
@@ -68,9 +64,7 @@ function PortalProvider({
   return <PortalContext value={value}>{children}</PortalContext>
 }
 
-function PortalHost({
-  name = DEFAULT_PORTAL_HOST,
-}: { name?: string }) {
+function PortalHost({ name = DEFAULT_PORTAL_HOST }: { name?: string }) {
   const { map } = usePortal()
 
   const portalMap = map.get(name)

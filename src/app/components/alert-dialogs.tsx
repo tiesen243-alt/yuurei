@@ -4,6 +4,7 @@ import { View } from 'react-native'
 import { Showcase, ShowcaseSection } from '@/components/showcase'
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
@@ -12,13 +13,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { Typography } from '@/components/ui/typography'
 
 export default function AlertDialogsScreen() {
-  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-
   return (
     <Showcase
       title='Alert dialogs'
@@ -61,10 +59,7 @@ export default function AlertDialogsScreen() {
             </Typography>
           </View>
 
-          <AlertDialog
-            open={deleteDialogOpen}
-            onOpenChange={setDeleteDialogOpen}
-          >
+          <AlertDialog>
             <AlertDialogTrigger variant='outlined' size='md'>
               Delete project
             </AlertDialogTrigger>
@@ -80,15 +75,12 @@ export default function AlertDialogsScreen() {
 
               <AlertDialogFooter className='gap-2'>
                 <AlertDialogClose variant='text'>Cancel</AlertDialogClose>
-                <Button
+                <AlertDialogAction
                   variant='filled'
-                  onPress={() => {
-                    setDeleteDialogOpen(false)
-                    toast.success('Project deleted')
-                  }}
+                  onPress={() => toast.success('Project deleted')}
                 >
                   Delete
-                </Button>
+                </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

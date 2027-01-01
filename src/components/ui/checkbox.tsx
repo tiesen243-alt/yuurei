@@ -32,8 +32,8 @@ function Checkbox({
   accessibilityState,
   disabled,
 
-  description,
   label,
+  description,
   ...props
 }: CheckboxProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)

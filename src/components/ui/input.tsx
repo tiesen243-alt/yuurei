@@ -35,7 +35,6 @@ interface InputProps extends React.ComponentProps<typeof TextInput> {
   leading?: React.ReactNode
   trailing?: React.ReactNode
   variant?: VariantProps<typeof inputVariants>['variant']
-  containerClassName?: string
 }
 
 interface InputAdornmentProps {
@@ -45,36 +44,9 @@ interface InputAdornmentProps {
 }
 
 function InputAdornment({
-  variant = 'filled',
+  children,
   className,
-  containerClassName,
-
-  label,
-  errorMessage,
-  supportingText,
-
-  leading,
-  trailing,
-  placeholder,
-
-  value,
-  defaultValue,
-  disabled,
-
-  onBlur,
-  onChangeText,
-  onFocus,
-
-  accessibilityHint,
-  accessibilityLabel,
-  accessibilityState,
-
-  placeholderTextColor: _,
-  placeholderTextColorClassName: __,
-  ref,
-  multiline,
-
-  ...props
+  iconClassName,
 }: InputAdornmentProps) {
   if (!children) return null
 
@@ -122,10 +94,10 @@ function InputFloatingLabel({
   )
 }
 
+// oxlint-disable-next-line complexity
 function Input({
   variant = 'filled',
   className,
-  containerClassName,
 
   label,
   errorMessage,
@@ -138,6 +110,7 @@ function Input({
   value,
   defaultValue,
   disabled,
+  editable,
 
   onBlur,
   onChangeText,
@@ -189,10 +162,7 @@ function Input({
   return (
     <View ref={ref} className='w-full gap-1'>
       <View
-        className={cn(
-          inputVariants({ variant, focused, invalid, disabled }),
-          containerClassName
-        )}
+        className={cn(inputVariants({ variant, focused, invalid, disabled }))}
       >
         <InputAdornment className='pl-4' iconClassName={iconClasName}>
           {leading}
@@ -210,7 +180,7 @@ function Input({
             className={cn(
               'min-w-0 flex-1 px-4 text-base leading-6 text-foreground outline-none',
               hasFloatingLabel ? 'h-6 min-h-6 pt-5' : 'min-h-14',
-              multiline && 'mt-3',
+              hasFloatingLabel && multiline && 'mt-3',
               className
             )}
             value={value ?? uncontrolledValue}
@@ -229,7 +199,7 @@ function Input({
               ...(disabled === undefined ? {} : { disabled }),
               ...(invalid ? { invalid: true } : {}),
             }}
-            editable={props.editable ?? !disabled}
+            editable={editable ?? !disabled}
             {...props}
           />
         </View>

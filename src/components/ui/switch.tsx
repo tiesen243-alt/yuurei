@@ -33,8 +33,8 @@ function Switch({
   accessibilityState,
   disabled,
 
-  description,
   label,
+  description,
   ...props
 }: SwitchProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)

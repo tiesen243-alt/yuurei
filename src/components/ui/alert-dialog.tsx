@@ -92,18 +92,18 @@ function AlertDialogContent({
     >
       <View
         data-slot='alert-dialog-backdrop'
-        className='absolute flex-1 bg-black/10'
+        className='absolute inset-0 flex-1 bg-black/10'
       />
 
       <View
-        className='flex-1 items-center justify-center'
+        className='absolute inset-0 flex-1 items-center justify-center px-4'
         accessibilityViewIsModal
       >
         <TypographyContext value='text-popover-foreground'>
           <View
             data-slot='alert-dialog-content'
             className={cn(
-              'w-[90%] max-w-120 gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
+              'gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
               className
             )}
             accessibilityRole={accessibilityRole}
@@ -177,8 +177,28 @@ function AlertDialogDescription({
   )
 }
 
+function AlertDialogAction({
+  variant = 'filled',
+  onPress,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { onOpenChange } = useAlertDialog()
+
+  return (
+    <Button
+      data-slot='alert-dialog-action'
+      variant={variant}
+      onPress={(event) => {
+        onOpenChange(false)
+        onPress?.(event)
+      }}
+      {...props}
+    />
+  )
+}
+
 function AlertDialogClose({
-  variant = 'tonal',
+  variant = 'text',
   onPress,
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -205,5 +225,6 @@ export {
   AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogAction,
   AlertDialogClose,
 }

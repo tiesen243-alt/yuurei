@@ -52,7 +52,7 @@ function RadioGroup({
       <View
         data-slot='radio-group'
         accessibilityRole='radiogroup'
-        className={cn('gap-1', className)}
+        className={cn('gap-2', className)}
         {...props}
       />
     </RadioGroupContext>
@@ -91,7 +91,7 @@ function RadioGroupItem({
       data-slot='radio-group-item'
       activeOpacity={0.8}
       className={cn(
-        'flex-row items-center gap-2',
+        'flex-row items-center gap-3',
         isDisabled && 'opacity-40',
         className
       )}
@@ -107,18 +107,17 @@ function RadioGroupItem({
       }}
       {...props}
     >
-      <View className='size-10 items-center justify-center rounded-full'>
-        <View
-          className={cn(
-            'size-5 items-center justify-center rounded-full border-2',
-            selected ? 'border-primary' : 'border-muted-foreground'
-          )}
-        >
-          {selected ? (
-            <View className='size-2.5 rounded-full bg-primary' />
-          ) : null}
-        </View>
+      <View
+        className={cn(
+          'size-5 items-center justify-center rounded-full border-2',
+          selected ? 'border-primary' : 'border-muted-foreground'
+        )}
+      >
+        {selected ? (
+          <View className='size-2.5 rounded-full bg-primary' />
+        ) : null}
       </View>
+
       <View className='flex-1 gap-0.5'>
         <Typography variant='bodyLarge'>{label}</Typography>
         {description ? (

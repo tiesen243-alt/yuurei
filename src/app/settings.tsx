@@ -11,15 +11,15 @@ export default function SettingsScreen() {
   return (
     <ScrollView
       className='flex-1'
-      contentContainerClassName='container gap-4 py-4'
+      contentContainerClassName='container gap-6 py-4'
       contentContainerStyle={{ paddingTop: insets.top }}
     >
-      <View>
+      <View className='gap-3'>
         <Typography variant='headlineSmall'>Dark Mode</Typography>
         <ThemeSwitcher />
       </View>
 
-      <View>
+      <View className='gap-3'>
         <Typography variant='headlineSmall'>Version</Typography>
         <Typography>{Constants.expoConfig?.version}</Typography>
       </View>

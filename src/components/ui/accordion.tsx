@@ -156,9 +156,8 @@ function AccordionTrigger({
   const rotateAnimation = useAnimatedValue(0)
 
   React.useEffect(() => {
-    const toValue = open ? 1 : 0
     Animated.spring(rotateAnimation, {
-      toValue,
+      toValue: open ? 1 : 0,
       speed: 24,
       bounciness: 3,
       useNativeDriver: true,
@@ -198,6 +197,7 @@ function AccordionTrigger({
       ) : (
         <View className='flex-1'>{children as React.ReactNode}</View>
       )}
+
       <Animated.View
         className='size-10 items-center justify-center rounded-full'
         style={{ transform: [{ rotate: rotateInterpolate }] }}

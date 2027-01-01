@@ -34,7 +34,6 @@ function Avatar({
   accessibilityLabel,
   accessibilityRole,
 
-  children,
   ...props
 }: React.ComponentProps<typeof View> & { size?: AvatarSize }) {
   const [imageLoaded, setImageLoaded] = React.useState(false)
@@ -58,9 +57,7 @@ function Avatar({
           className
         )}
         {...props}
-      >
-        {children}
-      </View>
+       />
     </AvatarContext>
   )
 }

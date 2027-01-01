@@ -74,12 +74,6 @@ const GROUPS = [
         icon: MousePointerClickIcon,
       },
       {
-        name: 'Alert dialogs',
-        description: 'Important action confirmations',
-        href: '/components/alert-dialogs',
-        icon: AlertTriangleIcon,
-      },
-      {
         name: 'Floating action buttons',
         description: 'Prominent screen-level actions',
         href: '/components/fabs',
@@ -145,6 +139,12 @@ const GROUPS = [
     title: 'Feedback',
     description: 'Acknowledge actions and surface updates.',
     items: [
+      {
+        name: 'Alert dialogs',
+        description: 'Important action confirmations',
+        href: '/components/alert-dialogs',
+        icon: AlertTriangleIcon,
+      },
       {
         name: 'Toasts',
         description: 'Brief contextual notifications',
