@@ -26,7 +26,9 @@ function AlertDialog({
   open: openProp,
   onOpenChange,
   children,
-}: Partial<AlertDialogContextValue> & { children: React.ReactNode }) {
+}: Partial<Pick<AlertDialogContextValue, 'open' | 'onOpenChange'>> & {
+  children: React.ReactNode
+}) {
   const [internalOpen, setInternalOpen] = React.useState(false)
   const open = openProp ?? internalOpen
   const titleID = React.useId()
@@ -150,8 +152,8 @@ function AlertDialogTitle({
       data-slot='alert-dialog-title'
       variant={variant}
       accessibilityRole={accessibilityRole}
-      nativeID={titleID}
       {...props}
+      nativeID={titleID}
     />
   )
 }
