@@ -221,8 +221,8 @@ export default function ComponentsIndexScreen() {
               <Link key={component.name} href={component.href} asChild>
                 <Card
                   variant='outlined'
-                  isPressable
                   className='min-h-32 w-[48%] justify-between py-0'
+                  pressable
                 >
                   <View className='flex-1 gap-3 p-4'>
                     <View className='size-10 items-center justify-center rounded-2xl bg-secondary'>

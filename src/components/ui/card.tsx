@@ -23,23 +23,23 @@ const cardVariants = cva({
 
 interface CardProps
   extends React.ComponentProps<typeof View>, VariantProps<typeof cardVariants> {
-  isPressable?: boolean
+  pressable?: boolean
 }
 
 function Card({
   variant = 'elevated',
   className,
-  isPressable,
+  pressable,
   ...props
 }: CardProps) {
-  const Comp = isPressable ? TouchableOpacity : View
+  const Comp = pressable ? TouchableOpacity : View
 
   return (
     <TypographyContext value='text-sm text-card-foreground'>
       <Comp
         data-slot='card'
         activeOpacity={0.8}
-        accessibilityRole={isPressable ? 'button' : undefined}
+        accessibilityRole={pressable ? 'button' : undefined}
         className={cn(cardVariants({ variant }), className)}
         {...props}
       />
