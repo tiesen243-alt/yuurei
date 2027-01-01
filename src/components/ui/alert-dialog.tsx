@@ -55,13 +55,15 @@ function AlertDialog({
 
 function AlertDialogTrigger({
   onPress,
+  accessibilityState,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { onOpenChange } = useAlertDialog()
+  const { open, onOpenChange } = useAlertDialog()
 
   return (
     <Button
       data-slot='alert-dialog-trigger'
+      accessibilityState={{ ...accessibilityState, expanded: open }}
       onPress={(event) => {
         onOpenChange(true)
         onPress?.(event)
@@ -143,6 +145,7 @@ function AlertDialogFooter({
 function AlertDialogTitle({
   variant = 'titleMedium',
   accessibilityRole = 'header',
+  accessibilityLiveRegion = 'assertive',
   ...props
 }: React.ComponentProps<typeof Typography>) {
   const { titleID } = useAlertDialog()
@@ -152,6 +155,7 @@ function AlertDialogTitle({
       data-slot='alert-dialog-title'
       variant={variant}
       accessibilityRole={accessibilityRole}
+      accessibilityLiveRegion={accessibilityLiveRegion}
       {...props}
       nativeID={titleID}
     />
