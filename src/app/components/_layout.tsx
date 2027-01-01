@@ -17,6 +17,7 @@ export default function ComponentsLayout() {
         name='fabs'
         options={{ title: 'Floating action buttons' }}
       />
+      <Stack.Screen name='fab-menus' options={{ title: 'FAB menus' }} />
       <Stack.Screen name='radio-groups' options={{ title: 'Radio groups' }} />
       <Stack.Screen name='selects' options={{ title: 'Selects' }} />
       <Stack.Screen name='separators' options={{ title: 'Separators' }} />
