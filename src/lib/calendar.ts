@@ -65,10 +65,15 @@ export function formatDate(date: Date, locale = 'vi-VN') {
   }).format(date)
 }
 
-export function formatTime(date: Date, locale = 'vi-VN') {
+export function formatTime(
+  date: Date,
+  locale = 'vi-VN',
+  includeSeconds = false
+) {
   return new Intl.DateTimeFormat(locale, {
     hour: '2-digit',
     minute: '2-digit',
+    ...(includeSeconds ? { second: '2-digit' as const } : {}),
     hourCycle: 'h23',
   }).format(date)
 }
