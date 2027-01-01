@@ -14,11 +14,11 @@ const buttonVariants = cva({
   base: 'group/button inline-flex shrink-0 flex-row items-center justify-center gap-2 border border-transparent outline-none select-none focus:border-ring focus:ring-3 focus:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
   variants: {
     variant: {
-      elevated: 'bg-card shadow-sm',
+      elevated: 'bg-card shadow-sm active:bg-primary/10',
       filled: 'bg-primary',
       tonal: 'bg-secondary',
       outlined: 'border-border bg-transparent',
-      text: 'border-transparent bg-transparent',
+      text: 'border-transparent bg-transparent active:bg-primary/10',
     },
     size: {
       xs: 'h-8 px-3',

@@ -103,7 +103,7 @@ function AlertDialogContent({
           <View
             data-slot='alert-dialog-content'
             className={cn(
-              'gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
+              'gap-4 rounded-xl border border-border bg-popover p-4 shadow-sm',
               className
             )}
             accessibilityRole={accessibilityRole}
