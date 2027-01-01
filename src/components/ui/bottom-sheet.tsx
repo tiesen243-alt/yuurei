@@ -251,22 +251,32 @@ function BottomSheetContent({
 
         onPanResponderMove: (_, gesture) => {
           const minimumHeight = snapHeights[0] ?? initialHeight
-
+          const draggedHeight = startHeightRef.current - gesture.dy
           const nextHeight = Math.max(
-            minimumHeight,
-            Math.min(maximumHeight, startHeightRef.current - gesture.dy)
+            minimumHeight - 144,
+            Math.min(maximumHeight, draggedHeight)
           )
 
           animatedHeight.setValue(nextHeight)
         },
 
         onPanResponderRelease: (_, gesture) => {
+          const minimumHeight = snapHeights[0] ?? initialHeight
           const projectedHeight =
-            startHeightRef.current - gesture.dy - gesture.vy * 100
+            startHeightRef.current - gesture.dy - gesture.vy * 120
+          const isAtLowestSnap = startHeightRef.current <= minimumHeight + 24
+          const shouldClose =
+            projectedHeight < minimumHeight - 56 ||
+            (isAtLowestSnap && (gesture.dy > 112 || gesture.vy > 1.1))
+
+          if (shouldClose) {
+            onOpenChange(false)
+            return
+          }
 
           const nearestIndex = findNearestSnapIndex(
             snapHeights,
-            projectedHeight
+            Math.max(minimumHeight, projectedHeight)
           )
 
           animateToHeight(snapHeights[nearestIndex] ?? initialHeight)
