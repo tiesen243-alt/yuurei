@@ -17,12 +17,11 @@ interface FabMenuContextValue {
 const FabMenuContext = React.createContext<FabMenuContextValue | null>(null)
 
 function useFabMenu() {
-  const context = React.useContext(FabMenuContext)
-
-  if (!context) {
-    throw new Error('FabMenu compound components must be used inside FabMenu')
-  }
-
+  const context = React.use(FabMenuContext)
+  if (!context)
+    throw new Error(
+      'useFabMenu compound components must be used inside FabMenu'
+    )
   return context
 }
 
@@ -37,7 +36,6 @@ function FabMenu({
   defaultOpen = false,
   onOpenChange,
   className,
-  children,
   ...props
 }: FabMenuProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
@@ -52,26 +50,26 @@ function FabMenu({
     [isControlled, onOpenChange]
   )
 
-  const contextValue = React.useMemo(
+  const memoizedValue = React.useMemo(
     () => ({ open, setOpen }),
     [open, setOpen]
   )
 
   return (
-    <FabMenuContext value={contextValue}>
+    <FabMenuContext value={memoizedValue}>
       <View
         data-slot='fab-menu'
         className={cn('items-end gap-3', className)}
         {...props}
-      >
-        {children}
-      </View>
+       />
     </FabMenuContext>
   )
 }
 
-interface FabMenuTriggerProps
-  extends Omit<React.ComponentProps<typeof Fab>, 'icon'> {
+interface FabMenuTriggerProps extends Omit<
+  React.ComponentProps<typeof Fab>,
+  'icon'
+> {
   icon?: LucideIcon
   closeIcon?: LucideIcon
   closeAccessibilityLabel?: string
@@ -90,27 +88,24 @@ function FabMenuTrigger({
 
   return (
     <Fab
-      {...props}
+      data-slot='fab-menu-trigger'
       icon={open ? closeIcon : icon}
-      accessibilityLabel={
-        open ? closeAccessibilityLabel : accessibilityLabel
-      }
+      accessibilityLabel={open ? closeAccessibilityLabel : accessibilityLabel}
       accessibilityState={{ ...accessibilityState, expanded: open }}
       onPress={(event) => {
         onPress?.(event)
         setOpen(!open)
       }}
+      {...props}
     />
   )
 }
 
 function FabMenuContent({
   className,
-  children,
   ...props
 }: React.ComponentProps<typeof View>) {
   const { open } = useFabMenu()
-
   if (!open) return null
 
   return (
@@ -118,16 +113,8 @@ function FabMenuContent({
       data-slot='fab-menu-content'
       className={cn('items-end gap-3', className)}
       {...props}
-    >
-      {children}
-    </View>
+    />
   )
-}
-
-interface FabMenuItemProps
-  extends Omit<React.ComponentProps<typeof TouchableOpacity>, 'children'> {
-  icon: LucideIcon
-  children: React.ReactNode
 }
 
 function FabMenuItem({
@@ -139,7 +126,7 @@ function FabMenuItem({
   accessibilityLabel,
   accessibilityState,
   ...props
-}: FabMenuItemProps) {
+}: React.ComponentProps<typeof TouchableOpacity> & { icon: LucideIcon }) {
   const { setOpen } = useFabMenu()
 
   return (

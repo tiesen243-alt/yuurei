@@ -279,7 +279,7 @@ function DatePicker({
         )
       : selection.draft instanceof Date
 
-  const contextValue = React.useMemo<DatePickerContextValue>(
+  const memoizedValue = React.useMemo<DatePickerContextValue>(
     () => ({
       value,
       today,
@@ -328,7 +328,7 @@ function DatePicker({
   )
 
   return (
-    <DatePickerContext value={contextValue}>
+    <DatePickerContext value={memoizedValue}>
       <BottomSheet data-slot='date-picker' open={open} onOpenChange={setOpen}>
         {children}
       </BottomSheet>

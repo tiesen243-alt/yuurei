@@ -38,7 +38,7 @@ function RadioGroup({
     },
     [onValueChange, value]
   )
-  const contextValue = React.useMemo(
+  const memoizedValue = React.useMemo(
     () => ({
       value: selectedValue,
       disabled,
@@ -48,7 +48,7 @@ function RadioGroup({
   )
 
   return (
-    <RadioGroupContext value={contextValue}>
+    <RadioGroupContext value={memoizedValue}>
       <View
         data-slot='radio-group'
         accessibilityRole='radiogroup'
