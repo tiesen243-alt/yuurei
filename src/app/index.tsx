@@ -122,10 +122,22 @@ const PRIORITY_LABELS: Record<TaskPriority, string> = {
   high: 'High',
 }
 
-const PRIORITY_COLORS: Record<TaskPriority, string> = {
-  low: 'text-muted-foreground',
-  normal: 'text-primary',
-  high: 'text-destructive',
+const PRIORITY_STYLES: Record<TaskPriority, { dot: string; pill: string; text: string }> = {
+  low: {
+    dot: 'bg-muted-foreground',
+    pill: 'bg-muted',
+    text: 'text-muted-foreground',
+  },
+  normal: {
+    dot: 'bg-primary',
+    pill: 'bg-primary/10',
+    text: 'text-primary',
+  },
+  high: {
+    dot: 'bg-destructive',
+    pill: 'bg-destructive/10',
+    text: 'text-destructive',
+  },
 }
 
 export default function IndexScreen() {
@@ -391,16 +403,21 @@ export default function IndexScreen() {
                           onValueChange={(value) => toggleTask(task.id, value)}
                         />
                       </View>
-                      <View className='items-end gap-1'>
-                        <Badge variant='outlined'>
-                          <Typography>{task.category}</Typography>
+                      <View className='items-end gap-1.5'>
+                        <Badge variant='outlined' className='h-7 px-2.5'>
+                          <Typography variant='labelSmall'>{task.category}</Typography>
                         </Badge>
-                        <Typography
-                          variant='labelSmall'
-                          className={PRIORITY_COLORS[task.priority]}
+                        <View
+                          className={`flex-row items-center gap-1.5 rounded-full px-2.5 py-1 ${PRIORITY_STYLES[task.priority].pill}`}
                         >
-                          {PRIORITY_LABELS[task.priority]}
-                        </Typography>
+                          <View className={`size-1.5 rounded-full ${PRIORITY_STYLES[task.priority].dot}`} />
+                          <Typography
+                            variant='labelSmall'
+                            className={PRIORITY_STYLES[task.priority].text}
+                          >
+                            {PRIORITY_LABELS[task.priority]}
+                          </Typography>
+                        </View>
                       </View>
                       <Button
                         variant='text'
