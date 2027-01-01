@@ -71,7 +71,6 @@ import { Switch } from '@/components/ui/switch'
 import { toast } from '@/components/ui/toast'
 import { Typography } from '@/components/ui/typography'
 
-type TaskPriority = 'low' | 'normal' | 'high'
 type TaskCategory = 'Design' | 'Development' | 'Planning'
 
 interface Task {
@@ -79,7 +78,6 @@ interface Task {
   title: string
   description: string
   category: TaskCategory
-  priority: TaskPriority
   completed: boolean
 }
 
@@ -89,7 +87,6 @@ const INITIAL_TASKS: Task[] = [
     title: 'Polish the component showcase',
     description: 'Review spacing, states, and responsive behavior.',
     category: 'Design',
-    priority: 'high',
     completed: false,
   },
   {
@@ -97,7 +94,6 @@ const INITIAL_TASKS: Task[] = [
     title: 'Connect the settings flow',
     description: 'Make the preferences work across the app.',
     category: 'Development',
-    priority: 'normal',
     completed: false,
   },
   {
@@ -105,7 +101,6 @@ const INITIAL_TASKS: Task[] = [
     title: 'Prepare release notes',
     description: 'Summarize the latest improvements.',
     category: 'Planning',
-    priority: 'low',
     completed: true,
   },
 ]
@@ -114,30 +109,6 @@ const FILTER_OPTIONS = {
   all: 'All tasks',
   active: 'In progress',
   completed: 'Completed',
-}
-
-const PRIORITY_LABELS: Record<TaskPriority, string> = {
-  low: 'Low',
-  normal: 'Normal',
-  high: 'High',
-}
-
-const PRIORITY_STYLES: Record<TaskPriority, { dot: string; pill: string; text: string }> = {
-  low: {
-    dot: 'bg-muted-foreground',
-    pill: 'bg-muted',
-    text: 'text-muted-foreground',
-  },
-  normal: {
-    dot: 'bg-primary',
-    pill: 'bg-primary/10',
-    text: 'text-primary',
-  },
-  high: {
-    dot: 'bg-destructive',
-    pill: 'bg-destructive/10',
-    text: 'text-destructive',
-  },
 }
 
 export default function IndexScreen() {
@@ -149,8 +120,6 @@ export default function IndexScreen() {
   const [deleteOpen, setDeleteOpen] = React.useState(false)
   const [taskToDelete, setTaskToDelete] = React.useState<number | null>(null)
   const [draftTitle, setDraftTitle] = React.useState('')
-  const [draftPriority, setDraftPriority] =
-    React.useState<TaskPriority>('normal')
   const [draftCategory, setDraftCategory] =
     React.useState<TaskCategory>('Development')
   const [draftDueDate, setDraftDueDate] = React.useState(() => {
@@ -207,13 +176,11 @@ export default function IndexScreen() {
         title,
         description: `Due ${draftDueDate.toLocaleDateString()}`,
         category: draftCategory,
-        priority: draftPriority,
         completed: false,
       },
       ...current,
     ])
     setDraftTitle('')
-    setDraftPriority('normal')
     setDraftCategory('Development')
     setCreateOpen(false)
     toast.success('Task added to your project')
@@ -403,22 +370,9 @@ export default function IndexScreen() {
                           onValueChange={(value) => toggleTask(task.id, value)}
                         />
                       </View>
-                      <View className='items-end gap-1.5'>
-                        <Badge variant='outlined' className='h-7 px-2.5'>
-                          <Typography variant='labelSmall'>{task.category}</Typography>
-                        </Badge>
-                        <View
-                          className={`flex-row items-center gap-1.5 rounded-full px-2.5 py-1 ${PRIORITY_STYLES[task.priority].pill}`}
-                        >
-                          <View className={`size-1.5 rounded-full ${PRIORITY_STYLES[task.priority].dot}`} />
-                          <Typography
-                            variant='labelSmall'
-                            className={PRIORITY_STYLES[task.priority].text}
-                          >
-                            {PRIORITY_LABELS[task.priority]}
-                          </Typography>
-                        </View>
-                      </View>
+                      <Badge variant='outlined' className='h-7 px-2.5'>
+                        <Typography variant='labelSmall'>{task.category}</Typography>
+                      </Badge>
                       <Button
                         variant='text'
                         size='xs'
@@ -612,19 +566,6 @@ export default function IndexScreen() {
               <RadioGroupItem value='Design' label='Design' />
               <RadioGroupItem value='Development' label='Development' />
               <RadioGroupItem value='Planning' label='Planning' />
-            </RadioGroup>
-          </View>
-
-          <View className='gap-2'>
-            <Typography variant='titleSmall'>Priority</Typography>
-            <RadioGroup
-              accessibilityLabel='Task priority'
-              value={draftPriority}
-              onValueChange={(value) => setDraftPriority(value as TaskPriority)}
-            >
-              <RadioGroupItem value='low' label='Low' />
-              <RadioGroupItem value='normal' label='Normal' />
-              <RadioGroupItem value='high' label='High' />
             </RadioGroup>
           </View>
 
