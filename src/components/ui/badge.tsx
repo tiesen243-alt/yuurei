@@ -45,8 +45,10 @@ interface BadgeProps
 export function Badge({
   variant = 'elevated',
   className,
+
   startIcon,
   endIcon,
+
   children,
   ...props
 }: BadgeProps) {

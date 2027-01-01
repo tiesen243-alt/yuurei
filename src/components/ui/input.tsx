@@ -45,9 +45,36 @@ interface InputAdornmentProps {
 }
 
 function InputAdornment({
-  children,
+  variant = 'filled',
   className,
-  iconClassName,
+  containerClassName,
+
+  label,
+  errorMessage,
+  supportingText,
+
+  leading,
+  trailing,
+  placeholder,
+
+  value,
+  defaultValue,
+  disabled,
+
+  onBlur,
+  onChangeText,
+  onFocus,
+
+  accessibilityHint,
+  accessibilityLabel,
+  accessibilityState,
+
+  placeholderTextColor: _,
+  placeholderTextColorClassName: __,
+  ref,
+  multiline,
+
+  ...props
 }: InputAdornmentProps) {
   if (!children) return null
 
@@ -76,9 +103,9 @@ function InputSupportingText({
 }
 
 function InputFloatingLabel({
-  invalid,
   label,
   visible,
+  invalid,
 }: Readonly<{ label?: string; invalid: boolean; visible: boolean }>) {
   if (!visible || !label) return null
 

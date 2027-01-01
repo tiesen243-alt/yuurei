@@ -22,9 +22,9 @@ function useRadioGroup() {
 
 function RadioGroup({
   defaultValue,
+  value,
   disabled,
   onValueChange,
-  value,
   className,
   ...props
 }: React.ComponentProps<typeof View> &
@@ -69,14 +69,16 @@ interface RadioGroupItemProps extends React.ComponentProps<
 }
 
 function RadioGroupItem({
+  className,
+
   accessibilityHint,
   accessibilityLabel,
   accessibilityState,
-  className,
-  description,
   disabled: disabledProp,
-  label,
+
   value: valueProp,
+  label,
+  description,
   ...props
 }: RadioGroupItemProps) {
   const { value, disabled, onValueChange } = useRadioGroup()

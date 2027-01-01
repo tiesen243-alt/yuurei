@@ -103,10 +103,11 @@ function findNearestSnapIndex(
 }
 
 function BottomSheetContent({
-  children,
-  className,
   snapPoints = DEFAULT_BOTTOM_SHEET_SNAP_POINTS,
+  className,
   style,
+
+  children,
   ...props
 }: React.ComponentProps<typeof View> & { snapPoints?: readonly number[] }) {
   const { open, onOpenChange } = useBottomSheet()

@@ -186,16 +186,19 @@ interface DatePickerProps extends Partial<
 
 function DatePicker({
   mode = 'date',
-  value: valueProp,
-  defaultValue,
   step = 1,
-  onValueChange,
   min,
   max,
   locale = 'en-US',
+
+  defaultValue,
+  value: valueProp,
+  onValueChange,
+
   disabled = false,
   errorMessage,
   supportingText,
+
   children,
 }: DatePickerProps) {
   if (!Number.isInteger(step) || step < 1 || step > 3599) {
@@ -338,9 +341,11 @@ function DatePickerTrigger({
   shape = 'square',
   size = 'md',
   className,
-  children,
+
   accessibilityHint,
   accessibilityState,
+
+  children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
   const { mode, disabled, errorMessage, supportingText, handleOpenChange } =
@@ -392,8 +397,8 @@ function DatePickerTrigger({
 }
 
 function DatePickerValue({
-  placeholder = 'Select date',
   variant = 'labelSmall',
+  placeholder = 'Select date',
   ...props
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { mode, value, locale } = useDatePicker()
@@ -464,6 +469,8 @@ function DatePickerContent({
 
 const CalendarDay = ({
   day,
+  locale,
+
   isStart,
   isEnd,
   inRange,
@@ -472,7 +479,7 @@ const CalendarDay = ({
   isToday,
   sameMonth,
   disabled,
-  locale,
+
   onSelect,
 }: Readonly<
   ReturnType<typeof getDayState> & {
@@ -623,8 +630,8 @@ function DatePickerDate({
 }
 
 function TimeColumn({
-  value,
   label,
+  value,
   onStep,
 }: Readonly<{
   value: number
@@ -733,8 +740,8 @@ function DatePickerTime({
 }
 
 function RangeField({
-  target,
   label,
+  target,
 }: Readonly<{ target: RangeTarget; label: string }>) {
   const { draft, locale, rangeTarget, setRangeTarget } = useDatePicker()
   const date = isDateRange(draft) ? draft[target] : undefined

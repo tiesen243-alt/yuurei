@@ -19,18 +19,21 @@ interface CheckboxProps extends React.ComponentProps<typeof TouchableOpacity> {
 }
 
 function Checkbox({
+  className,
+
+  defaultValue = false,
+  value,
+  indeterminate = false,
+  onPress,
+  onValueChange,
+
   accessibilityHint,
   accessibilityLabel,
   accessibilityState,
-  className,
-  defaultValue = false,
-  description,
   disabled,
-  indeterminate = false,
+
+  description,
   label,
-  onPress,
-  onValueChange,
-  value,
   ...props
 }: CheckboxProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)

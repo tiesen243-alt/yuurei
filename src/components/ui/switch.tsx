@@ -21,17 +21,20 @@ interface SwitchProps extends React.ComponentProps<typeof TouchableOpacity> {
 }
 
 function Switch({
+  className,
+
+  defaultValue = false,
+  value,
+  onPress,
+  onValueChange,
+
   accessibilityHint,
   accessibilityLabel,
   accessibilityState,
-  className,
-  defaultValue = false,
-  description,
   disabled,
+
+  description,
   label,
-  onPress,
-  onValueChange,
-  value,
   ...props
 }: SwitchProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)

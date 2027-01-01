@@ -57,10 +57,12 @@ interface SelectProps<TType extends SelectType = 'single'>
 
 function Select<TType extends SelectType = 'single'>({
   type = 'single' as TType,
+  options,
+
   defaultValue,
   value: valueProp,
   onValueChange,
-  options,
+
   errorMessage,
   supportingText,
   ...props
@@ -113,9 +115,11 @@ function SelectTrigger({
   shape = 'square',
   size = 'md',
   className,
-  children,
+
   accessibilityHint,
   accessibilityState,
+
+  children,
   ...props
 }: React.ComponentProps<typeof BottomSheetTrigger>) {
   const { errorMessage, supportingText } = useSelect()
@@ -162,8 +166,8 @@ function SelectTrigger({
 }
 
 function SelectValue({
-  placeholder = 'Select an option',
   variant = 'labelSmall',
+  placeholder = 'Select an option',
   ...props
 }: React.ComponentProps<typeof Typography> & { placeholder?: string }) {
   const { value, options } = useSelect()

@@ -28,11 +28,13 @@ function useAvatar() {
 }
 
 function Avatar({
+  size = 'md',
+  className,
+
   accessibilityLabel,
   accessibilityRole,
+
   children,
-  className,
-  size = 'md',
   ...props
 }: React.ComponentProps<typeof View> & { size?: AvatarSize }) {
   const [imageLoaded, setImageLoaded] = React.useState(false)
@@ -65,9 +67,11 @@ function Avatar({
 
 function AvatarImage({
   className,
-  onError,
-  onLoad,
   source,
+
+  onLoad,
+  onError,
+
   ...props
 }: React.ComponentProps<typeof Image>) {
   const { imageLoaded, setImageLoaded } = useAvatar()
@@ -96,8 +100,8 @@ function AvatarImage({
 }
 
 function AvatarFallback({
-  children,
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof View>) {
   const { imageLoaded, size } = useAvatar()

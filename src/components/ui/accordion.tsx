@@ -37,12 +37,14 @@ interface AccordionProps extends React.ComponentProps<typeof View> {
 }
 
 function Accordion({
-  children,
-  defaultValue,
-  onValueChange,
   type = 'single',
-  value,
   className,
+
+  defaultValue,
+  value,
+  onValueChange,
+
+  children,
   ...props
 }: AccordionProps) {
   const [uncontrolledValue, setUncontrolledValue] =
@@ -105,10 +107,10 @@ function useAccordionItem() {
 }
 
 function AccordionItem({
-  children,
-  disabled = false,
   value: valueProp,
+  disabled = false,
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof View> & { value: string; disabled?: boolean }) {
   const { value } = useAccordion()
@@ -136,12 +138,14 @@ function AccordionItem({
 }
 
 function AccordionTrigger({
+  className,
+  onPress,
+
   accessibilityHint,
   accessibilityLabel,
-  children,
-  className,
   disabled: disabledProp,
-  onPress,
+
+  children,
   ...props
 }: React.ComponentProps<typeof Pressable>) {
   const { onValueChange } = useAccordion()
@@ -205,8 +209,8 @@ function AccordionTrigger({
 }
 
 function AccordionContent({
-  children,
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof View>) {
   const { open } = useAccordionItem()

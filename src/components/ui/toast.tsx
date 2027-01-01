@@ -174,8 +174,8 @@ const springConfig = {
 } as const
 
 function ToastItem({
-  toast: item,
   position,
+  toast: item,
   onDismiss,
 }: Readonly<{
   toast: ToastData
