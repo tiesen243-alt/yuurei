@@ -28,7 +28,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import {
   BottomSheet,
@@ -205,8 +205,8 @@ export default function IndexScreen() {
     <>
       <ScrollView
         className='flex-1 bg-background'
-        contentContainerClassName='container gap-6 px-5 pt-5 pb-36'
-        contentContainerStyle={{ paddingTop: insets.top + 20 }}
+        contentContainerStyle={{ paddingTop: insets.top }}
+        contentContainerClassName='container gap-6 px-5 pb-36'
         showsVerticalScrollIndicator={false}
       >
         <View className='flex-row items-center justify-between gap-4'>
@@ -224,7 +224,12 @@ export default function IndexScreen() {
           </View>
           <View className='size-12 items-center justify-center rounded-full bg-secondary'>
             <Avatar size='lg'>
-              <AvatarFallback>TI</AvatarFallback>
+              <AvatarImage
+                source={{
+                  uri: 'https://2.gravatar.com/avatar/f281d67bbfadb56753d7a8dcc6370d8b79c65e225219880371928ddccabb9c13?size=256&d=initials',
+                }}
+              />
+              <AvatarFallback>Ti</AvatarFallback>
             </Avatar>
           </View>
         </View>
@@ -531,8 +536,7 @@ export default function IndexScreen() {
       </ScrollView>
 
       <Fab
-        className='absolute right-5'
-        style={{ bottom: Math.max(insets.bottom, 16) + 16 }}
+        className='absolute right-5 bottom-5'
         accessibilityLabel='Create a new task'
         onPress={() => setCreateOpen(true)}
       >
