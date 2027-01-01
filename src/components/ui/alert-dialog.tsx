@@ -101,7 +101,7 @@ function AlertDialogContent({
           <View
             data-slot='alert-dialog-content'
             className={cn(
-              'w-[calc(100%-2rem)] max-w-120 gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
+              'w-[90%] max-w-120 gap-4 rounded-xl bg-popover p-4 ring-1 ring-foreground/10 outline-none',
               className
             )}
             accessibilityRole={accessibilityRole}
